@@ -275,6 +275,11 @@ body.clean #bookLb{display:none}
 #pro .skip,#epi .skip{background:url(img_place_bg.png) center/100% 100% no-repeat}
 #pro p.date{color:#2b2219!important}
 
+#intro .card::before{content:"";position:absolute;inset:6% 4% 4%;background:radial-gradient(ellipse at center,rgba(236,227,208,.82) 0%,rgba(236,227,208,.7) 55%,rgba(236,227,208,0) 78%);z-index:-1}
+#intro .card{isolation:isolate}
+#intro h1,#intro .sub,#intro dt,#intro dd,#intro h2{text-shadow:none}
+#intro h1{color:#120b06}#intro .sub,#intro h2{color:#2b2219;font-weight:700}#intro dt,#intro dd{color:#120b06;font-weight:700}
+
 @media(max-width:600px){#intro h1{font-size:30px}#intro dl{font-size:14px}#pro p{font-size:18px}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
