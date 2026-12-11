@@ -113,7 +113,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--parch);overflow:
 .btn[aria-current=true]{color:#4a3828;border-bottom:0;cursor:default;position:relative}.btn[aria-current=true]::before{content:""}.btn[aria-current=true]::after{content:" · 지금 여기";font-size:12px;font-weight:500;opacity:.8}
 .redact{display:inline-block;background:var(--ink);height:.95em;vertical-align:-1px}
 .x{position:absolute;right:1%;top:1%;font:inherit;font-size:26px;width:44px;height:44px;border:0;background:none;color:var(--parch);text-shadow:0 1px 3px #000;cursor:pointer;z-index:2}
-#load{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:var(--bg);font-size:15px;letter-spacing:.1em;transition:opacity .6s}
+#load{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:var(--bg);font-size:15px;letter-spacing:.1em;transition:opacity .6s}
 #load.off{opacity:0;pointer-events:none}
 #bar{width:min(320px,70vw);height:2px;background:#3a2a1a}#bar i{display:block;height:100%;width:0;background:var(--brass)}
 #nar{position:fixed;left:50%;bottom:16%;transform:translate(-50%,10px);max-width:min(560px,86vw);padding:16px 26px 12px;text-align:center;opacity:0;transition:opacity .6s,transform .6s;pointer-events:none;box-shadow:0 4px 12px #000c;z-index:40}#nar.on{opacity:1;transform:translate(-50%,0)}#nar p{margin:0;font-size:17px;line-height:1.6;font-weight:600;color:#2b2219}#nar small{display:block;margin-top:6px;font-size:13px;color:#4a3828}.btn.locked{opacity:.45;cursor:default;border-bottom-style:dashed}.btn.locked::before{content:""}
@@ -310,6 +310,8 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 
 #docBtn .lb,#bookLb{font-size:15.5px!important;padding:5px 10px 5px 12px!important;background:rgba(14,9,5,.55)!important}
 #bookLb{left:14px!important;bottom:12px!important}
+/* 라벨 연하게 */
+#docBtn .lb,#bookLb,#portrait .plb{opacity:.8;background:rgba(14,9,5,.4)!important}
 kbd{min-width:22px;height:22px;font-size:12px}
 #place{transform:translateX(-50%) scale(1.25);transform-origin:top center}
 #portrait .plb{position:absolute;left:50%;top:100%;margin-top:8px;transform:translateX(-50%) rotate(-2.5deg);white-space:nowrap;font:700 12px "EB Garamond","Nanum Myeongjo",serif;letter-spacing:.06em;color:#ece3d0;background:rgba(14,9,5,.55);padding:3px 8px;border-radius:3px}
@@ -328,8 +330,8 @@ body.clean #portrait .plb{display:none}
  <span class="lb">보고서 <kbd>E</kbd></span><span class="n typed" id="docN"></span></button>
 <div id="portrait"><canvas id="pc"></canvas><div class="cap"><span class="hand">No. 25</span><b id="pct">0%</b></div><div class="plb">마지막 소녀의 초상</div></div>
 
-<div id="bookLb" aria-hidden="true">장부 <kbd>Q</kbd></div>
-<button id="book" type="button" aria-label="장부 들기"><img id="bkImg" src="img_hand_closed.png" alt=""><svg id="bk" viewBox="0 0 340 300" aria-hidden="true"></svg></button>
+<div id="bookLb" aria-hidden="true">수첩 <kbd>Q</kbd></div>
+<button id="book" type="button" aria-label="수첩 들기"><img id="bkImg" src="img_hand_closed.png" alt=""><svg id="bk" viewBox="0 0 340 300" aria-hidden="true"></svg></button>
 <div id="cross"></div><div id="aim" aria-live="polite"></div>
 <div class="veil" id="noteV"><div id="note" role="dialog" aria-modal="true"><div class="ph" id="nPh"></div><div class="stamp" id="nStamp">기록됨</div><div class="tx"><div class="no typed" id="nNo"></div><h2 id="nT"></h2><p id="nP"></p></div><button type="button" id="nX">닫기 <kbd>E</kbd></button></div></div>
 <div class="veil" id="repV"><div id="report" role="dialog" aria-modal="true"><button class="x" id="rX" aria-label="닫기">×</button>
@@ -349,7 +351,7 @@ body.clean #portrait .plb{display:none}
 <li><span class="k">W</span><span class="k">A</span><span class="k">S</span><span class="k">D</span><em>이동</em></li>
 <li><span class="k wide">마우스</span><em>시점 전환</em></li>
 <li><span class="k wide">클릭</span><em>단서 수집</em></li>
-<li><span class="k">Q</span><em>장부 들기 / 내리기</em></li>
+<li><span class="k">Q</span><em>수첩 들기 / 내리기</em></li>
 <li><span class="k">E</span><em>보고서 열기 / 닫기</em></li>
 <li><span class="k wide">Esc</span><em>시점 고정 해제</em></li>
 </ul>
@@ -402,7 +404,7 @@ const PLACES = [
    { id:"c6", kind:"s", name:"입구의 숲 냄새", p:[4.5,1.2,1.5], r:0.45, t:"고사리와 젖은 나무, 버섯 냄새가 바람에 실려 들어온다. 마을의 연기 냄새도, 사람의 땀 냄새도 여기까지는 닿지 않는다." },
    { id:"c7", kind:"o", name:"바위 틈의 종이", p:[4.15,0.6,1.5], r:0.3, t:"바위 틈에 접힌 종이 한 장이 끼워져 있다. 빗물에 번졌지만 몇 줄은 읽힌다. \"파리, 발디니 향수점. 위 사람은 이 가게의 견습공으로 일하였음을 증명함.\"" }
  ]},
- { id:"baldini", floors:[{tag:"1층", file:"/_blob/f7649c725d01a6066dfd5943fa25e8a7", local:"spz/baldini1.zip", start:[6.0,1.1,8.2], yaw:0, band:[.45,1.3], spd:.6, tone:[0.10,0.95], stair:{p:[7.45,0.85,7.4], r:0.45, to:1, msg:"안쪽 문 너머 계단을 올라 2층으로", hint:"안쪽 문 너머에 2층으로 가는 계단이 있다"}}, {tag:"2층"}], desc:"파리 · 향수와 향료를 팔던 가게", link:"b15", nar:"이 향들이 처음 시작된 거리로 가 봐야겠다.", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
+ { id:"baldini", floors:[{tag:"1층", file:"/_blob/f7649c725d01a6066dfd5943fa25e8a7", local:"spz/baldini1.zip", start:[6.0,1.1,8.2], yaw:0, band:[.45,1.3], spd:.6, tone:[0.10,0.95], stair:{p:[7.45,0.85,7.4], r:0.45, to:1, msg:"안쪽 문 너머 계단을 올라 2층으로", hint:"안쪽 문 너머에 2층으로 가는 계단이 있다"}}, {tag:"2층", wall:[-3.03,-2.48,-0.8,-0.6], stair:{p:[-3.15,1.0,-2.57], r:0.55, to:0, msg:"계단을 내려가 1층으로"}}], desc:"파리 · 향수와 향료를 팔던 가게", link:"b15", nar:"이 향들이 처음 시작된 거리로 가 봐야겠다.", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
    line:["장부의 주인은 이 가게의 ", "", "로 처음 향을 뽑아냈다. 그리고 ", "", "을 맡고 그대로 다시 만들어 냈다. 그런데 ", "", "은 이 가게의 향이 아니었다. 그 향이 처음 났던 곳, ", "", "(으)로 가 봐야 한다."], ans:[["b11"],["b10"],["b15"],["@marais"]], need:["o","s","s","p"],
    clues:[
    { id:"b1", f:0, kind:"s", name:"제비꽃 향기의 물", p:[5.25,0.85,8.8], r:0.5, t:"왜가리 모양 분수의 부리에서 제비꽃 향이 밴 물이 한 방울씩 떨어진다." },
@@ -534,8 +536,8 @@ function unzipStored(buf){const v=new DataView(buf);if(v.getUint32(0,true)!==0x0
  const size=v.getUint32(22,true),n=v.getUint16(26,true),x=v.getUint16(28,true),s=30+n+x;return buf.slice(s,s+(size||buf.byteLength-s));}
 /* 충돌: 눈높이 아래 몸이 지나가는 높이의 점 밀도로 막힌 칸을 만든다 */
 const COL={cell:.1,r:1,min:22};let grid=null;
-let fence=null;
-function buildGrid(m,P){fence=P.fence||null;if(fence){grid=null;return;}const pts=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
+let fence=null,wall=null;
+function buildGrid(m,P){fence=P.fence||null;wall=P.wall||null;if(fence){grid=null;return;}const pts=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
  const BD0=0;m.forEachSplat((i,c,sc,q,op)=>{const BD=P.band||[.25,1.75];if(c.y<BD[0]||c.y>BD[1]||(op!==undefined&&op<.25))return;pts.push(c.x,c.z);
   if(c.x<x0)x0=c.x;if(c.x>x1)x1=c.x;if(c.z<z0)z0=c.z;if(c.z>z1)z1=c.z;});
  const C=COL.cell,W=Math.ceil((x1-x0)/C)+1,H=Math.ceil((z1-z0)/C)+1,cnt=new Uint16Array(W*H);
@@ -552,7 +554,7 @@ function buildGrid(m,P){fence=P.fence||null;if(fence){grid=null;return;}const pt
  while(st.length){const k=st.pop(),x=k%W,z=(k/W)|0;for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,zz=z+dz;if(xx<0||zz<0||xx>=W||zz>=H)continue;const j=zz*W+xx;if(!room[j]&&!big[j]){room[j]=1;st.push(j);}}}
  const roomD=dil(room,CL-COL.r);for(let k=0;k<W*H;k++)if(!roomD[k])blk[k]=1;
  let n=0;for(const b of blk)n+=b;grid={x0,z0,W,H,blk,ratio:n/(W*H)};}
-function blocked(x,z){if(fence)return Math.hypot(x-fence[0],z-fence[1])>fence[2];if(!grid)return false;const gx=Math.floor((x-grid.x0)/COL.cell),gz=Math.floor((z-grid.z0)/COL.cell);
+function blocked(x,z){if(wall&&(x-wall[0])*wall[2]+(z-wall[1])*wall[3]>0)return true;if(fence)return Math.hypot(x-fence[0],z-fence[1])>fence[2];if(!grid)return false;const gx=Math.floor((x-grid.x0)/COL.cell),gz=Math.floor((z-grid.z0)/COL.cell);
  if(gx<0||gz<0||gx>=grid.W||gz>=grid.H)return true;return grid.blk[gz*grid.W+gx]===1;}
 function robustBox(m){const xs=[],zs=[];m.forEachSplat((i,c)=>{if(i%40===0){xs.push(c.x);zs.push(c.z);}});
  const q=(a,f)=>{a.sort((x,y)=>x-y);return a[Math.floor(f*(a.length-1))];};return{x0:q(xs,.03),x1:q(xs,.97),z0:q(zs,.03),z1:q(zs,.97)};}
@@ -640,7 +642,7 @@ function buildTags(){while(tagScene.children.length){const m=tagScene.children.p
 
 /* ---------- 장부 들기/내리기 ---------- */
 let dimT=0;
-function toggleBook(){if(S.overlay)return;S.up=!S.up;$("book").classList.toggle("up",S.up);$("book").setAttribute("aria-label",S.up?"장부 내리기":"장부 들기");drawBook();}
+function toggleBook(){if(S.overlay)return;S.up=!S.up;$("book").classList.toggle("up",S.up);$("book").setAttribute("aria-label",S.up?"수첩 내리기":"수첩 들기");drawBook();}
 $("book").addEventListener("click",toggleBook);
 
 /* ---------- 단서 고르기 (투명 구에 광선) ---------- */
@@ -784,7 +786,7 @@ const PRO=[
  {img:"pro/5.png",lines:["장부에는 향의 이름만이 빼곡했다.","장부를 들어 올리자, 보이지 않던 향들이 점처럼 떠올랐다.","이 장부의 주인이 소녀들을 죽이고 있다면, 다음 소녀의 향도 여기 어딘가에 적혀 있을 것이다."]},
  {img:"pro/6.png",lines:["종이에는 꽃 기름 냄새가 배어 있었다.","그라스에서 이 냄새가 나는 곳은 향수 공방뿐이다. 나는 그곳부터 가 보기로 했다.","단서가 하나 모일 때마다, 아직 이름 모를 그 소녀의 모습을 조금씩 그려 나가기로 했다."]}];
 let proI=-1,proL=0,proFlip=false;const SKIP=/[?&](skip|clean|all|end|epi|go=)/.test(location.search);
-function proEnd(){if(!$("pro"))return;$("pro").classList.remove("on");S.overlay=false;setTimeout(()=>{$("pro")&&$("pro").remove();},50);setTimeout(()=>toast("Q : 장부 들기"),600);}
+function proEnd(){if(!$("pro"))return;$("pro").classList.remove("on");S.overlay=false;setTimeout(()=>{$("pro")&&$("pro").remove();},50);}
 function proNext(){const P0=PRO[proI];
  if(P0&&proL<P0.lines.length){const p=document.createElement("p");p.textContent=P0.lines[proL];if(P0.date&&proL===0)p.className="date";$("proCap").appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add("on")));proL++;return;}
  proI++;if(proI>=PRO.length){proEnd();return;}
