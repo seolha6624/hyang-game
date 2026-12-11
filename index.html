@@ -113,6 +113,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--parch);overflow:
 #load{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:var(--bg);font-size:15px;letter-spacing:.1em;transition:opacity .6s}
 #load.off{opacity:0;pointer-events:none}
 #bar{width:min(320px,70vw);height:2px;background:#3a2a1a}#bar i{display:block;height:100%;width:0;background:var(--brass)}
+#nar{position:fixed;left:50%;bottom:16%;transform:translate(-50%,10px);max-width:min(560px,86vw);padding:16px 26px 12px;text-align:center;opacity:0;transition:opacity .6s,transform .6s;pointer-events:none;box-shadow:0 4px 12px #000c;z-index:40}#nar.on{opacity:1;transform:translate(-50%,0)}#nar p{margin:0;font-size:17px;line-height:1.6;font-weight:600;color:#2b2219}#nar small{display:block;margin-top:6px;font-size:13px;color:#4a3828}.btn.locked{opacity:.45;cursor:default;border-bottom-style:dashed}.btn.locked::before{content:""}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:7px 16px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;box-shadow:0 3px 8px #000c}
 #toast.on{opacity:1}
 @media(max-width:760px){#placeName{font-size:13px}#place{top:92px}#spread{grid-template-columns:1fr}.rings{display:none}#portrait canvas{width:80px}#docBtn svg{width:60px;height:54px}}
@@ -167,11 +168,12 @@ body.clean #bookLb{display:none}
 <div id="bookLb" aria-hidden="true">수첩 · Q</div>
 <button id="book" type="button" aria-label="장부 들기"><img id="bkImg" src="img_hand_closed.png" alt=""><svg id="bk" viewBox="0 0 340 300" aria-hidden="true"></svg></button>
 <div id="cross"></div>
-<div class="veil" id="noteV"><div id="note" role="dialog" aria-modal="true"><div class="ph" id="nPh"></div><div class="stamp" id="nStamp">기록됨</div><div class="tx"><div class="no typed" id="nNo"></div><h2 id="nT"></h2><p id="nP"></p></div><button type="button" id="nX">닫기</button></div></div>
+<div class="veil" id="noteV"><div id="note" role="dialog" aria-modal="true"><div class="ph" id="nPh"></div><div class="stamp" id="nStamp">기록됨</div><div class="tx"><div class="no typed" id="nNo"></div><h2 id="nT"></h2><p id="nP"></p></div><button type="button" id="nX">닫기 · E</button></div></div>
 <div class="veil" id="repV"><div id="report" role="dialog" aria-modal="true"><button class="x" id="rX" aria-label="닫기">×</button>
  <div id="spread"></div><div id="scrollHint">아래로 내려서 이동 ↓</div></div></div>
 <div id="load"><span id="ltxt">불러오는 중</span><div id="bar"><i></i></div></div>
 <div id="toast" class="paper"></div>
+<div id="nar" class="paper" role="status" aria-live="polite"><p id="narT"></p><small id="narS"></small></div>
 <script type="module">
 import * as THREE from "three";
 import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
@@ -180,7 +182,7 @@ import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
    kind "o" = 장부를 내렸을 때 보이는 것, "s" = 장부를 들었을 때 보이는 것.
    p = 공간 안 위치, r = 클릭 범위(투명 구). 위치는 손으로 고칠 수 있음. */
 const PLACES = [
- { id:"workshop", name:"그라스 향수 공방", file:"/_blob/7713c30d1ff27e36f581d4bd308a8029", local:"spz/workshop.zip", start:[0,1.5,0.4], yaw:0, tone:[0.10,0.98],
+ { id:"workshop", close:7, link:"w14", nar:"사람 냄새를 담은 병이다. 이 냄새를 처음 만든 곳을 찾아가야겠다.", name:"그라스 향수 공방", file:"/_blob/7713c30d1ff27e36f581d4bd308a8029", local:"spz/workshop.zip", start:[0,1.5,0.4], yaw:0, tone:[0.10,0.98],
    line:["이 공방에서 본 것은", "", "이고, 남아 있던 것은", "", "이다."],
    clues:[
    { id:"w1", kind:"o", name:"기름 솥", p:[-0.3,0.75,-3.0], r:.55, t:"큰 구리 솥에 녹은 기름이 차 있다. 흰 꽃이 둥둥 떠 있다. 옆에 긴 나무 주걱과 삽이 있다." },
@@ -198,7 +200,7 @@ const PLACES = [
    { id:"w13", kind:"o", name:"기름 적신 헝겊", p:[0.98,1.3,1.4], r:.3, t:"올리브유에 젖은 헝겊이 꽃을 감싸고 있다." },
    { id:"w14", kind:"s", name:"라벨 없는 작은 병들", p:[2.63,1.82,0.98], r:.45, t:"라벨 없는 작은 병들. 하나는 치즈와 식초가 섞인 사람 냄새, 하나는 땀 냄새, 하나는 묽은 우유와 무른 나무 냄새, 하나는 역겨운 입냄새가 난다. 꽃 공방에서 왜 이런 냄새를 만들었는지 모르겠다." }
  ]},
- { id:"lab", close:5, name:"후작의 실험실", file:"/_blob/6d60c987826eeac577e8c9ca37ad6aeb", local:"spz/lab.zip", start:[0,1.5,3], yaw:0, tone:[0.10,0.82],
+ { id:"lab", link:"l7", nar:"같은 제비꽃 향을 파는 가게가 있다. 그곳으로 가 봐야겠다.", close:5, name:"후작의 실험실", file:"/_blob/6d60c987826eeac577e8c9ca37ad6aeb", local:"spz/lab.zip", start:[0,1.5,3], yaw:0, tone:[0.10,0.82],
    line:["이 실험실에서 본 것은", "", "이고, 남아 있던 것은", "", "이다."],
    clues:[
    { id:"l1", kind:"o", name:"가문비나무 상자", p:[0,1.3,0.97], r:.6, t:"사람 하나가 겨우 들어갈 만한 나무 상자다. 널빤지 사이에 틈이 거의 없다. 꼭대기의 나무 관이 천장을 뚫고 올라간다." },
@@ -216,7 +218,7 @@ const PLACES = [
    { id:"l13", kind:"o", name:"꽃 그림과 마른 치즈", p:[2.8,2.9,1.61], r:.45, t:"꽃과 동물을 섞은 듯한 이상한 그림. 옆 접시에 마른 하얀 치즈 조각이 있다." },
    { id:"l14", kind:"s", name:"옷에 남은 냄새", p:[2.77,0.9,3.4], r:.45, t:"새 옷감, 벨벳, 구두 밑창의 아교, 싸구려 향수 냄새가 난다. 이상하게도 이 옷을 입었던 사람의 몸 냄새는 전혀 나지 않는다." }
  ]},
- { id:"baldini", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
+ { id:"baldini", link:null, nar:"이 향들이 처음 시작된 거리로 가 봐야겠다.", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
    line:["이 향수점에서 본 것은", "", "이고, 남아 있던 것은", "", "이다."],
    clues:[
    { id:"b1", kind:"s", name:"제비꽃 향기의 물", p:[0.86,1.4,-1.1], r:0.35, t:"왜가리 부리에서 떨어지는 제비꽃 향기의 물." },
@@ -230,7 +232,7 @@ const PLACES = [
    { id:"b9", kind:"s", name:"포푸리 접시", p:[-0.62,0.89,0.5], r:0.3, t:"포푸리 꽃잎을 담는 접시." },
    { id:"b10", kind:"s", name:"향수 묻은 손수건", p:[0.48,0.86,-1.36], r:0.3, t:"손수건에 묻은 〈사랑과 영혼〉 향수 냄새. 감귤, 로즈메리, 장미유, 오렌지 꽃, 리메텐, 패랭이꽃, 머스크, 재스민, 포도주 주정, 안식향." }
  ]},
- { id:"marais", name:"마레 거리", file:"/_blob/01a585f8d7a6d829a99d746cf9c0ea32", local:"spz/marais.zip", start:[0,1.5,0], yaw:0, tone:[0.10,0.95],
+ { id:"marais", link:null, nar:"이제 그라스로 돌아가야 한다.", name:"마레 거리", file:"/_blob/01a585f8d7a6d829a99d746cf9c0ea32", local:"spz/marais.zip", start:[0,1.5,0], yaw:0, tone:[0.10,0.95],
    line:["이 거리에서 본 것은", "", "이고, 남아 있던 것은", "", "이다."],
    clues:[
    { id:"m1", kind:"o", name:"빈 거리", p:[-4.21,0.4,-5.49], r:0.6, t:"길에는 인적이 없었고 건물들은 텅 비어 조용했다. 사람들이 모두 저 아래 강가에서 불꽃놀이를 하고 있었던 것이다." },
@@ -250,9 +252,14 @@ const PLACES = [
  ]}
 ];
 const TOTAL = PLACES.reduce((n,p)=>n+p.clues.length,0);
+let narT;function narrate(t,sub){$("narT").textContent=t;$("narS").textContent=sub||"";$("nar").classList.add("on");clearTimeout(narT);narT=setTimeout(()=>$("nar").classList.remove("on"),5200);}
+function unlockCheck(){const i=S.place,P=PLACES[i],nx=i+1;if(!P||nx>=PLACES.length||S.open[nx])return;
+ const got=P.clues.filter(c=>S.found[c.id]).length;const linkOk=!P.link||S.found[P.link];
+ if(linkOk&&got>=Math.ceil(P.clues.length/2)){S.open[nx]=true;setTimeout(()=>narrate(P.nar,"보고서(E)에서 "+PLACES[nx].name+"(으)로 갈 수 있다"),900);}}
 const DITHER = { height:432, lo:0.18, hi:0.64 };
 const EYE=1.5, WALK=1.6, RUN=3.2;
-const S = { place:-1, up:false, found:{}, order:[], fill:{}, sel:null, overlay:false, loading:false };
+const S = { open:{0:true}, place:-1, up:false, found:{}, order:[], fill:{}, sel:null, overlay:false, loading:false };
+if(/[?&]all/.test(location.search))PLACES.forEach((_,i)=>S.open[i]=true);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
@@ -309,7 +316,7 @@ async function fetchBytes(url){if(cache[url])return cache[url];const r=await fet
 function unzipStored(buf){const v=new DataView(buf);if(v.getUint32(0,true)!==0x04034b50)return buf;
  const size=v.getUint32(22,true),n=v.getUint16(26,true),x=v.getUint16(28,true),s=30+n+x;return buf.slice(s,s+(size||buf.byteLength-s));}
 /* 충돌: 눈높이 아래 몸이 지나가는 높이의 점 밀도로 막힌 칸을 만든다 */
-const COL={cell:.1,r:2,min:10,close:7};let grid=null;
+const COL={cell:.1,r:1,min:22};let grid=null;
 function buildGrid(m,P){const pts=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
  m.forEachSplat((i,c,sc,q,op)=>{if(c.y<.25||c.y>1.75||(op!==undefined&&op<.25))return;pts.push(c.x,c.z);
   if(c.x<x0)x0=c.x;if(c.x>x1)x1=c.x;if(c.z<z0)z0=c.z;if(c.z>z1)z1=c.z;});
@@ -321,7 +328,8 @@ function buildGrid(m,P){const pts=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
  const sx=((P.start[0]-x0)/C)|0,sz=((P.start[2]-z0)/C)|0;for(let dz=-4;dz<=4;dz++)for(let dx=-4;dx<=4;dx++){const xx=sx+dx,zz=sz+dz;if(xx>=0&&zz>=0&&xx<W&&zz<H)blk[zz*W+xx]=0;}
  /* 문처럼 뚫린 곳을 막기: 벽을 크게 부풀려 틈을 닫은 뒤 시작점에서 닿는 방만 걸을 수 있게 */
  const dil=(src,R)=>{const o=new Uint8Array(W*H);for(let z=0;z<H;z++)for(let x=0;x<W;x++){if(!src[z*W+x])continue;for(let dz=-R;dz<=R;dz++)for(let dx=-R;dx<=R;dx++){if(dx*dx+dz*dz>R*R+1)continue;const xx=x+dx,zz=z+dz;if(xx>=0&&zz>=0&&xx<W&&zz<H)o[zz*W+xx]=1;}}return o;};
- const CL=P.close||COL.close;const big=dil(raw,CL);for(let dz=-3;dz<=3;dz++)for(let dx=-3;dx<=3;dx++){const xx=sx+dx,zz=sz+dz;if(xx>=0&&zz>=0&&xx<W&&zz<H)big[zz*W+xx]=0;}
+ if(!P.close){let n=0;for(const b of blk)n+=b;grid={x0,z0,W,H,blk,ratio:n/(W*H)};return;}
+ const CL=P.close;const big=dil(raw,CL);for(let dz=-3;dz<=3;dz++)for(let dx=-3;dx<=3;dx++){const xx=sx+dx,zz=sz+dz;if(xx>=0&&zz>=0&&xx<W&&zz<H)big[zz*W+xx]=0;}
  const room=new Uint8Array(W*H),st=[sz*W+sx];room[sz*W+sx]=1;
  while(st.length){const k=st.pop(),x=k%W,z=(k/W)|0;for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,zz=z+dz;if(xx<0||zz<0||xx>=W||zz>=H)continue;const j=zz*W+xx;if(!room[j]&&!big[j]){room[j]=1;st.push(j);}}}
  const roomD=dil(room,CL-COL.r);for(let k=0;k<W*H;k++)if(!roomD[k])blk[k]=1;
@@ -424,12 +432,12 @@ function hit(cx,cy){if(S.place<0||S.loading)return null;
   tmp.set(...c.p);const sph=new THREE.Sphere(tmp,c.r);const pt=ray.ray.intersectSphere(sph,new THREE.Vector3());
   if(pt){const d=pt.distanceTo(camera.position);if(d<bd&&d<7){bd=d;best=c;}}}
  return best;}
-function openNote(c){S.overlay=true;exitLock();const first=!S.found[c.id];
+function openNote(c){S.overlay=true;for(const k in keys)keys[k]=false;const first=!S.found[c.id];
  if(first){S.found[c.id]=true;S.order.push(c.id);progress();toast("보고서에 붙임");buildTags();}
  $("nT").textContent=c.name;$("nPh").style.backgroundImage="url(clue/"+c.id+".png)";
  $("nNo").textContent="증거 No. "+String(S.order.indexOf(c.id)+1).padStart(2,"0")+"  ·  "+PLACES[S.place].name;
  $("nP").textContent=c.t;$("nStamp").style.display=first?"none":"block";$("noteV").classList.add("on");$("nX").focus();}
-function closeAll(){$("noteV").classList.remove("on");$("repV").classList.remove("on");S.overlay=false;S.sel=null;}
+function closeAll(){if($("noteV").classList.contains("on"))unlockCheck();$("noteV").classList.remove("on");$("repV").classList.remove("on");S.overlay=false;S.sel=null;}
 $("nX").addEventListener("click",closeAll);$("rX").addEventListener("click",closeAll);
 for(const v of document.querySelectorAll(".veil"))v.addEventListener("click",e=>{if(e.target===v)closeAll();});
 let toastT;function toast(s){$("toast").textContent=s;$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),1400);}
@@ -446,14 +454,14 @@ function renderReport(){
   <div class="rphoto"><canvas id="rp"></canvas><div class="cap"><span>No. 25</span><b>${Math.round(n/TOTAL*100)}%</b></div></div>
   <div style="text-align:center"><img class="confimg" src="img_conf.png" alt="기밀"></div>`;
  let R="";
- PLACES.forEach((P)=>{const got=P.clues.filter(c=>S.found[c.id]);
+ PLACES.forEach((P,pi)=>{if(!S.open[pi])return;const got=P.clues.filter(c=>S.found[c.id]);
   R+=`<div class="pl"><h3>${esc(P.name)} <small class="typed">${got.length} / ${P.clues.length}</small></h3><div class="line"><span class="tag">임시 문장</span>`;
   let b=0;for(const part of P.line){if(part===""){const key=P.id+":"+b,cid=S.fill[key],c=cid&&P.clues.find(x=>x.id===cid);
      R+=`<span class="blank ${c?"":"empty"}" data-k="${key}" data-need="${b===1?"s":""}" role="button" tabindex="0">${c?esc(c.name):"＿"}</span>`;b++;}
    else R+=esc(part);}
   R+=`</div><div class="slips">`+(got.length?got.map(c=>{const used=Object.values(S.fill).includes(c.id);
     return `<button type="button" class="slip ${c.kind==="s"?"scent":""} ${used?"used":""} ${S.sel===c.id?"sel":""}" draggable="true" data-id="${c.id}">${esc(c.name)}</button>`;}).join(""):`<span class="none">아직 찾은 것 없음</span>`)+`</div></div>`;});
- R+=`<h3>다른 곳으로</h3><div class="travel">`+PLACES.map((P,i)=>`<button type="button" class="btn" data-go="${i}" aria-current="${i===S.place}">${esc(P.name)}</button>`).join("")+`</div>`;
+ R+=`<h3>다른 곳으로</h3><div class="travel">`+PLACES.map((P,i)=>S.open[i]?`<button type="button" class="btn" data-go="${i}" aria-current="${i===S.place}">${esc(P.name)}</button>`:`<span class="btn locked" aria-disabled="true">아직 모르는 곳</span>`).join("")+`</div>`;
  $("spread").innerHTML=`<section>${L}</section><section>${R}</section><div class="rings">${[8,30,52,74,92].map(p=>`<i style="top:${p}%"></i>`).join("")}</div>`;
  drawPortrait($("rp"),n/TOTAL);hintCheck();}
 function hintCheck(){const sp=$("spread").querySelector("section:last-of-type");if(!sp)return;$("scrollHint").classList.toggle("off",sp.scrollHeight-sp.clientHeight-sp.scrollTop<8);}
@@ -474,7 +482,7 @@ $("spread").addEventListener("drop",e=>{const bl=e.target.closest(".blank");if(!
 const keys={};
 addEventListener("keydown",e=>{
  if(e.code==="Escape"){if(S.overlay)closeAll();return;}
- if(e.code==="KeyE"){e.preventDefault();S.overlay&&$("repV").classList.contains("on")?closeAll():(!S.overlay&&openReport());return;}
+ if(e.code==="KeyE"){e.preventDefault();if($("noteV").classList.contains("on")){closeAll();return;}S.overlay&&$("repV").classList.contains("on")?closeAll():(!S.overlay&&openReport());return;}
  if(S.overlay)return;if(e.code==="KeyQ"){toggleBook();return;}keys[e.code]=true;});
 addEventListener("keyup",e=>{keys[e.code]=false;});addEventListener("blur",()=>{for(const k in keys)keys[k]=false;});
 const locked=()=>document.pointerLockElement===canvas;
@@ -482,7 +490,7 @@ function exitLock(){if(locked())document.exitPointerLock();for(const k in keys)k
 document.addEventListener("pointerlockchange",()=>$("cross").classList.toggle("on",locked()));
 let drag=null,mouse={x:innerWidth/2,y:innerHeight/2};
 const look=(dx,dy,s)=>{camera.rotation.y-=dx*s;camera.rotation.x=Math.max(-1.3,Math.min(1.3,camera.rotation.x-dy*s));};
-canvas.addEventListener("pointerdown",e=>{if(S.overlay)return;drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointerdown",e=>{if($("noteV").classList.contains("on")){closeAll();return;}if(S.overlay)return;drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener("pointermove",e=>{mouse={x:e.clientX,y:e.clientY};if(locked()){look(e.movementX,e.movementY,.0022);return;}
  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;look(dx,dy,.004);drag.x=e.clientX;drag.y=e.clientY;});
 canvas.addEventListener("pointerup",e=>{if(!drag)return;const moved=drag.moved;drag=null;if(moved||S.overlay)return;
