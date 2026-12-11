@@ -262,6 +262,19 @@ body.clean #bookLb{display:none}
 .saybar .who{position:absolute;left:5.8%;top:2%;width:13%;height:22%;display:flex;align-items:center;justify-content:center;color:#ece3d0;font-weight:700;font-size:14px}
 .saybar .line{position:absolute;left:4%;right:7%;top:34%;bottom:12%;display:flex;align-items:center;font-size:18px;font-weight:600}
 
+/* 12-11 수정: 시작 화면 = 두루마리, 프롤로그 = 원래 전체 그림 */
+#intro{background:#0b0705 url(img_pro_bg.png) center/cover no-repeat;image-rendering:pixelated}
+#intro .card{position:absolute;left:50%;top:50%;width:calc(max(100vw,177.78vh)*.54);height:calc(max(56.25vw,100vh)*.66);transform:translate(-50%,-50%);padding:0 4%;box-sizing:border-box;justify-content:center;background:none;filter:none;image-rendering:auto}
+#intro h1,#intro .sub,#intro dt,#intro dd,#intro h2{text-shadow:0 0 6px rgba(236,227,208,.8)}
+#intro dd{color:#2b2219;font-weight:600}
+#pro{background:#0b0705}
+#pro .stage{left:0;top:0;width:100%;height:100%;transform:none}
+#pro .stage .pimg{inset:0;width:auto;height:auto;mix-blend-mode:normal;box-shadow:none}
+#pro .stage .pimg.on{opacity:1}
+#pro p,#epi p{color:#17100a!important;font-weight:700;font-size:20px}
+#pro .skip,#epi .skip{background:url(img_place_bg.png) center/100% 100% no-repeat}
+#pro p.date{color:#2b2219!important}
+
 @media(max-width:600px){#intro h1{font-size:30px}#intro dl{font-size:14px}#pro p{font-size:18px}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
