@@ -165,11 +165,12 @@ body.clean #bookLb{display:none}
 #end .ph{position:relative;width:min(300px,38vw);aspect-ratio:174/220;background:url(img_frame.png) center/100% 100% no-repeat;image-rendering:pixelated;transform:rotate(-2deg);isolation:isolate}
 #end .ph canvas{position:absolute;left:11.5%;top:8.2%;width:78%;height:71.8%;image-rendering:pixelated;z-index:-1}
 #end .ph .cap{position:absolute;left:14%;right:14%;bottom:6%;display:flex;justify-content:space-between;align-items:baseline;font-size:16px;color:#2b2219}
+#end .bottle{width:min(130px,16vw);image-rendering:pixelated;align-self:center;margin-top:min(14vh,120px);opacity:0;transition:opacity 2.4s}#end .bottle.on{opacity:1}
 #end .rec{display:flex;flex-direction:column;gap:10px;max-width:360px}
 #end .rec h2{margin:0 0 6px;font-size:15px;font-weight:700;color:#b9a78a;letter-spacing:.06em}
 #end .rec p{margin:0;font-size:21px;line-height:1.5;opacity:0;transition:opacity 1.4s}#end .rec p.on{opacity:1}
 #end .rec button{align-self:flex-start;margin-top:18px;font:inherit;font-size:15px;font-weight:700;color:#120c08;background:#e6dcc6;border:0;padding:9px 26px;cursor:pointer;opacity:0;transition:opacity 1s}#end .rec button.on{opacity:1}
-@media(max-width:700px){#end{flex-direction:column}#end .ph{width:min(220px,60vw)}}
+@media(max-width:700px){#end{flex-direction:column}#end .ph{width:min(220px,60vw)}#end .bottle{align-self:center;margin:0;width:80px}}
 /* 시작 안내 + 프롤로그 */
 #intro{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:#120c08;color:#e6dcc6;transition:opacity .8s}
 #intro.off{opacity:0;pointer-events:none}
@@ -210,7 +211,7 @@ body.clean #bookLb{display:none}
 <button type="button" id="inGo">시작하기</button></div></div>
 <div id="pro" aria-live="polite"><p id="proT"></p><small>클릭하거나 스페이스를 누르면 넘어가요</small></div>
 <div id="end" role="dialog" aria-modal="true" aria-label="수사 기록"><div class="ph"><canvas id="endC"></canvas><div class="cap"><span>No. 25</span><b>100%</b></div></div>
-<div class="rec"><h2>수사 기록 · 마지막 장</h2><p>향 추출 완료.</p><p>로르 리시, 사망.</p><p>라 나풀 여관, 어젯밤.</p><button type="button" id="endR">처음부터 다시</button></div></div>
+<img class="bottle" src="img_bottle.png" alt="향수병"><div class="rec"><h2>수사 기록 · 마지막 장</h2><p>향 추출 완료.</p><p>로르 리시, 사망.</p><p>라 나풀 여관, 어젯밤.</p><button type="button" id="endR">처음부터 다시</button></div></div>
 <div id="load"><span id="ltxt">불러오는 중</span><div id="bar"><i></i></div></div>
 <div id="toast" class="paper"></div>
 <div id="nar" class="paper" role="status" aria-live="polite"><p id="narT"></p><small id="narS"></small></div>
@@ -577,7 +578,7 @@ drawBook();progress();go(0);
 let ended=false;
 function showEnd(){if(ended)return;ended=true;S.overlay=true;exitLock();closeAll();S.overlay=true;
  const e=$("end");e.classList.add("on");drawPortrait($("endC"),1);requestAnimationFrame(()=>e.classList.add("show"));
- const ps=e.querySelectorAll(".rec p");ps.forEach((p,i)=>setTimeout(()=>p.classList.add("on"),2600+i*1700));
+ setTimeout(()=>e.querySelector(".bottle").classList.add("on"),1400);const ps=e.querySelectorAll(".rec p");ps.forEach((p,i)=>setTimeout(()=>p.classList.add("on"),2600+i*1700));
  setTimeout(()=>$("endR").classList.add("on"),2600+ps.length*1700+600);}
 $("endR").addEventListener("click",()=>location.reload());
 if(/[?&]end/.test(location.search))setTimeout(showEnd,500);
