@@ -104,6 +104,9 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--parch);overflow:
 .slip:nth-child(2n){transform:rotate(1.2deg)}.slip:nth-child(3n){transform:rotate(-1.4deg)}
 .slip.scent{background:#e4d3ae;font-style:italic}
 .slip.sel{background:var(--ink);color:var(--parch)}.slip.used{opacity:.45}
+.slip.place{background:#ddd0b3}.slip.place small{display:block;font-size:10px;opacity:.7;font-style:normal}
+.okb{font:inherit;margin-top:8px;padding:5px 12px;background:transparent;border:0;border-bottom:1.5px solid var(--ink);color:var(--ink);cursor:pointer;font-weight:700}.okb.shake{animation:sh .3s}
+.okh{margin-top:6px;font-size:11.5px;opacity:.6}.okd{margin-top:6px;font-size:12px;color:#8a281e;font-weight:700;letter-spacing:.1em}
 .none{font-size:14px;color:var(--sepia);font-style:italic}
 .travel{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
 .btn{font:inherit;font-size:14.5px;font-weight:600;min-height:40px;padding:6px 4px 4px;background:none;color:#2b2219;border:0;border-bottom:1.5px solid #2b2219;cursor:pointer;margin-right:14px}.btn::before{content:"→ ";opacity:.7}.btn:hover{color:#4a3828;border-color:#4a3828}
@@ -223,93 +226,71 @@ import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
    kind "o" = 장부를 내렸을 때 보이는 것, "s" = 장부를 들었을 때 보이는 것.
    p = 공간 안 위치, r = 클릭 범위(투명 구). 위치는 손으로 고칠 수 있음. */
 const PLACES = [
- { id:"workshop", close:7, link:"w14", nar:"사람 냄새를 담은 병이다. 이 냄새를 처음 만든 곳을 찾아가야겠다.", name:"그라스 향수 공방", file:"/_blob/7713c30d1ff27e36f581d4bd308a8029", local:"spz/workshop.zip", start:[0,1.5,0.4], yaw:0, tone:[0.10,0.98],
-   line:["이 공방에서는 ", "", "에서 꽃의 향을 기름에 옮겨 담았다. 그런데 ", "", "에서는 꽃이 아니라 사람의 냄새가 났다."], ans:[["w1", "w3", "w13", "w11"], ["w14"]], need:["o", "s"],
+ { id:"workshop", desc:"그라스 · 꽃 향을 기름에 담는 공방", close:7, link:"w14", nar:"사람 냄새를 담은 병이다. 이 냄새를 처음 만든 곳을 찾아가야겠다.", name:"그라스 향수 공방", file:"/_blob/7713c30d1ff27e36f581d4bd308a8029", local:"spz/workshop.zip", start:[0,1.5,0.4], yaw:0, tone:[0.10,0.98],
+   line:["이 공방에서는 ", "", "에서 꽃의 향을 기름에 옮겨 담았다. 그런데 ", "", "에서는 꽃이 아니라 사람의 냄새가 났다. 사람의 몸과 공기를 연구하던 곳, ", "", "(으)로 가 봐야 한다."], ans:[["w1", "w3"], ["w14"], ["@lab"]], need:["o", "s", "p"],
    clues:[
    { id:"w1", kind:"o", name:"기름 솥", p:[-0.3,0.75,-3.0], r:.55, t:"큰 구리 솥에 녹은 기름이 차 있다. 흰 꽃이 둥둥 떠 있다. 옆에 긴 나무 주걱과 삽이 있다." },
-   { id:"w2", kind:"o", name:"작은 증류기", p:[-2.43,1.24,-2.65], r:.4, t:"작은 구리 증류기. 불은 아주 약하다. 옆에 술 냄새 나는 병이 있다." },
    { id:"w3", kind:"o", name:"유리판 선반", p:[2.6,1.4,-2.48], r:.6, t:"유리판마다 하얀 기름이 발라져 있고, 그 위에 흰 꽃이 펴져 있다." },
    { id:"w4", kind:"o", name:"잠긴 지하실 문", p:[2.05,1.15,-3.9], r:.55, t:"무거운 나무 문에 자물쇠와 빗장이 걸려 있다." },
-   { id:"w5", kind:"o", name:"라벨 붙은 항아리", p:[2.7,2.6,-2.5], r:.45, t:"봉인된 항아리. 종이 라벨에 꽃 이름이 적혀 있다." },
    { id:"w6", kind:"o", name:"장부", p:[-2.1,0.78,-2.0], r:.4, t:"꽃 이름, 품질, 양이 날짜별로 적혀 있다. 글씨는 모두 같은 사람의 것이다." },
    { id:"w7", kind:"s", name:"솥 위의 향", p:[-0.3,1.0,-3.0], r:.45, t:"돼지기름의 느끼한 냄새 위로 꽃향기가 무겁게 덮여 있다. 가장자리의 꽃은 이미 향이 다 빠져 아무 냄새도 나지 않는다." },
-   { id:"w8", kind:"s", name:"유리판의 향", p:[2.5,1.6,-2.4], r:.5, t:"뜨거운 솥 냄새와 달리 꽃향이 맑고 달다. 기름에서 나는 향이 꽃에서 나는 향과 거의 똑같다." },
-   { id:"w9", kind:"s", name:"끈으로 묶은 향수병", p:[-0.62,2.03,-3.18], r:.4, t:"밀랍으로 봉하고 끈으로 묶었는데도, 병 가까이 가면 코가 아플 만큼 강한 꽃향이 난다." },
-   { id:"w10", kind:"s", name:"문손잡이의 쇠 냄새", p:[1.7,0.95,-3.9], r:.35, t:"쇠기름 냄새 아래로 차가운 쇠 냄새가 희미하지만 분명하게 난다. 꽃 공방에서 날 냄새가 아니다." },
-   { id:"w11", kind:"o", name:"커다란 체", p:[-1.3,0.6,-2.82], r:.4, t:"기름을 거르는 큰 체. 시든 꽃잎이 엉겨 붙어 있다." },
-   { id:"w12", kind:"o", name:"나사형 압착기", p:[1.35,1.05,1.15], r:.5, t:"나무로 된 무거운 압착기. 밑에 짓눌린 꽃 찌꺼기가 쌓여 있다." },
-   { id:"w13", kind:"o", name:"기름 적신 헝겊", p:[0.98,1.3,1.4], r:.3, t:"올리브유에 젖은 헝겊이 꽃을 감싸고 있다." },
-   { id:"w14", kind:"s", name:"라벨 없는 작은 병들", p:[2.63,1.82,0.98], r:.45, t:"라벨 없는 작은 병들. 하나는 치즈와 식초가 섞인 사람 냄새, 하나는 땀 냄새, 하나는 묽은 우유와 무른 나무 냄새, 하나는 역겨운 입냄새가 난다. 꽃 공방에서 왜 이런 냄새를 만들었는지 모르겠다." }
+   { id:"w10", kind:"s", name:"문손잡이의 쇠 냄새", p:[1.7,0.95,-3.9], r:.35, t:"쇠기름 냄새 아래로 차가운 쇠 냄새가 희미하지만 분명하게 난다." },
+   { id:"w14", kind:"s", name:"라벨 없는 작은 병들", p:[2.63,1.82,0.98], r:.45, t:"라벨 없는 작은 병들. 하나는 치즈와 식초가 섞인 사람 냄새, 하나는 땀 냄새, 하나는 묽은 우유와 무른 나무 냄새, 하나는 역겨운 입냄새가 난다." }
  ]},
- { id:"lab", link:"l7", nar:"같은 제비꽃 향을 파는 가게가 있다. 그곳으로 가 봐야겠다.", close:5, name:"후작의 실험실", file:"/_blob/6d60c987826eeac577e8c9ca37ad6aeb", local:"spz/lab.zip", start:[0,1.5,3], yaw:0, tone:[0.10,0.82],
-   line:["후작의 실험실에서 그는 ", "", "에 들어가 지냈다. 그런데 ", "", " 어디에도 그 사람의 몸 냄새는 없었다."], ans:[["l1", "l2", "l9"], ["l14", "l6"]], need:["o", "s"],
+ { id:"lab", desc:"몽펠리에 · 사람의 몸과 공기를 연구하던 후작의 방", link:"l7", nar:"같은 제비꽃 향을 파는 가게가 있다. 그곳으로 가 봐야겠다.", close:5, name:"후작의 실험실", file:"/_blob/6d60c987826eeac577e8c9ca37ad6aeb", local:"spz/lab.zip", start:[0,1.5,3], yaw:0, tone:[0.10,0.82],
+   line:["후작의 실험실에서 그는 ", "", "에 들어가 지냈다. 그런데 ", "", " 어디에도 그의 몸 냄새는 없었다. 같은 제비꽃 향을 팔던 곳, ", "", "(으)로 가 봐야 한다."], ans:[["l1", "l2", "l9"], ["l14", "l6"], ["@baldini"]], need:["o", "s", "p"],
    clues:[
    { id:"l1", kind:"o", name:"가문비나무 상자", p:[0,1.3,0.97], r:.6, t:"사람 하나가 겨우 들어갈 만한 나무 상자다. 널빤지 사이에 틈이 거의 없다. 꼭대기의 나무 관이 천장을 뚫고 올라간다." },
-   { id:"l2", kind:"o", name:"옆쪽 이중문", p:[1.14,1.16,0.94], r:.4, t:"상자 옆에 작은 문이 두 겹으로 달려 있다. 사람이 드나들기엔 너무 작다. 물건을 넣어 주는 구멍 같다." },
-   { id:"l3", kind:"o", name:"두꺼운 원고", p:[-2.75,0.95,1.02], r:.4, t:"손으로 쓴 원고 묶음. 땅에서 독한 기운이 올라온다는 그림, 높이 있을수록 좋다는 표가 있다." },
-   { id:"l4", kind:"o", name:"화장 도구", p:[-2.42,0.85,0.44], r:.35, t:"흰 가루 상자, 빨간 색연필, 검은 숯 연필. 얼굴에 쓰는 것들이다." },
-   { id:"l5", kind:"o", name:"빈 그릇 쟁반", p:[2.76,1.04,0.93], r:.4, t:"빈 그릇이 놓여 있다. 수프 그릇, 파이 접시, 빵 부스러기, 빈 포도주 잔, 우유 단지." },
+   { id:"l2", kind:"o", name:"옆쪽 이중문", p:[1.14,1.16,0.94], r:.4, t:"상자 옆에 작은 문이 두 겹으로 달려 있다. 손 하나가 겨우 들어갈 만한 크기다." },
    { id:"l6", kind:"s", name:"상자 안의 공기", p:[0,0.9,0.96], r:.45, t:"문을 열면 서늘한 바람이 위에서 내려온다. 흙냄새는 전혀 나지 않는다. 안쪽 판자에 옷감 냄새가 희미하게 배어 있다." },
    { id:"l7", kind:"s", name:"제비꽃 향수 병", p:[3.35,1.8,0.26], r:.4, t:"마개를 열면 제비꽃 향이 아주 희미하게 올라온다. 꽃보다는 뿌리에 가까운, 축축한 흙 같은 단내가 끝에 남는다." },
-   { id:"l8", kind:"s", name:"창가의 손수건", p:[-3.4,2.0,-0.27], r:.45, t:"창문 아래에 걸린 레이스 손수건. 제비꽃 향이 배어 있다. 누군가 창밖으로 던진 것 같다." },
-   { id:"l9", kind:"o", name:"바닥 가죽 통풍구", p:[0,0.35,0.96], r:.3, t:"상자 안 바닥에 가죽으로 된 네모난 구멍이 있다. 위에서 들어온 공기가 여기로 빠져나가게 만든 것 같다." },
-   { id:"l10", kind:"o", name:"멈춘 환풍기", p:[-0.12,3.1,-0.09], r:.45, t:"관에 나무 바퀴가 달려 있다. 손으로 돌리는 손잡이가 있다. 지금은 먼지가 앉아 멈춰 있다." },
+   { id:"l9", kind:"o", name:"바닥 가죽 통풍구", p:[0,0.35,0.96], r:.3, t:"상자 안 바닥에 가죽으로 된 네모난 구멍이 있다." },
    { id:"l11", kind:"o", name:"맞춤 옷 한 벌", p:[2.77,0.9,3.4], r:.45, t:"새것에 가까운 신사 옷이다. 흰 비단 셔츠, 청색 재킷과 바지, 우단 조끼, 비단 양말. 의자 밑에 붉은 굽 구두가 있다." },
-   { id:"l12", kind:"o", name:"큰 거울", p:[-2.47,1.3,3.89], r:.55, t:"사람 키만 한 금테 거울이다." },
-   { id:"l13", kind:"o", name:"꽃 그림과 마른 치즈", p:[2.8,2.9,1.61], r:.45, t:"꽃과 동물을 섞은 듯한 이상한 그림. 옆 접시에 마른 하얀 치즈 조각이 있다." },
-   { id:"l14", kind:"s", name:"옷에 남은 냄새", p:[2.77,0.9,3.4], r:.45, t:"새 옷감, 벨벳, 구두 밑창의 아교, 싸구려 향수 냄새가 난다. 이상하게도 이 옷을 입었던 사람의 몸 냄새는 전혀 나지 않는다." }
+   { id:"l14", kind:"s", name:"옷에 남은 냄새", p:[2.77,0.9,3.4], r:.45, t:"새 옷감, 벨벳, 구두 밑창의 아교, 싸구려 향수 냄새가 난다. 입었던 사람의 몸 냄새는 나지 않는다." }
  ]},
- { id:"baldini", link:null, nar:"이 향들이 처음 시작된 거리로 가 봐야겠다.", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
+ { id:"baldini", desc:"파리 · 향수와 향료를 팔던 가게", link:null, nar:"이 향들이 처음 시작된 거리로 가 봐야겠다.", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
    line:["그는 발디니의 가게에서 ", "", "로 처음 향을 뽑아냈다. 그리고 ", "", "을 맡고 그대로 다시 만들어 냈다."], ans:[["b11"],["b10"]], need:["o","s"],
    clues:[
    { id:"b1", kind:"s", name:"제비꽃 향기의 물", p:[0.86,1.4,-1.1], r:0.35, t:"왜가리 부리에서 떨어지는 제비꽃 향기의 물." },
-   { id:"b2", kind:"s", name:"히말라야 삼나무 상자", p:[-0.76,1.6,-2.23], r:0.3, t:"히말라야산 삼나무로 만든 상자와 관." },
-   { id:"b3", kind:"s", name:"서랍 속 향료", p:[-0.96,0.96,-2.21], r:0.25, t:"아니스의 씨, 계피, 당밀 시럽, 리큐르 술, 과즙, 사이프러스, 말라가, 코린트 포도주, 꿀, 커피, 홍차, 말리거나 설탕에 절인 과일, 무화과, 봉봉과자, 초콜릿, 밤, 카퍼와 오이와 양파가 든 상자, 마리나데에 담은 다랑어." },
-   { id:"b4", kind:"s", name:"라벤더 주머니", p:[-1.43,1.97,-2.67], r:0.35, t:"라벤더가 들은 방향제 주머니." },
    { id:"b5", kind:"s", name:"사향 냄새 카펫", p:[-2.86,0.3,-2.98], r:0.5, t:"백 년이 넘도록 방 안을 향기로 가득 채웠던 사향 냄새가 나는 카펫." },
-   { id:"b6", kind:"s", name:"선반 위의 재스민", p:[-3.32,1.94,-0.85], r:0.35, t:"철제 선반 위에 놓인 재스민." },
-   { id:"b7", kind:"s", name:"장미 향의 미약", p:[-2.44,1.69,-0.05], r:0.22, t:"장미 향의 미약." },
-   { id:"b8", kind:"s", name:"발삼 향유 유리병", p:[-2.2,1.69,0.25], r:0.22, t:"안식향이 나는 발삼 향유 유리병." },
-   { id:"b9", kind:"s", name:"포푸리 접시", p:[-0.62,0.89,0.5], r:0.3, t:"포푸리 꽃잎을 담는 접시." },
    { id:"b10", kind:"s", name:"향수 묻은 손수건", p:[0.48,0.86,-1.36], r:0.3, t:"손수건에 묻은 〈사랑과 영혼〉 향수 냄새. 감귤, 로즈메리, 장미유, 오렌지 꽃, 리메텐, 패랭이꽃, 머스크, 재스민, 포도주 주정, 안식향." },
    { id:"b11", kind:"o", name:"구리 증류기", p:[0.87,1.1,-1.05], r:0.4, t:"구석의 구리 증류기. 관 끝에서 물이 한 방울씩 떨어진다. 꽃잎 찌꺼기 옆에 유리 조각과 놋쇠 조각도 버려져 있다." },
    { id:"b12", kind:"o", name:"막자사발", p:[-2.43,0.99,-0.9], r:0.3, t:"향료를 빻던 막자사발. 바닥에 갈색 가루가 말라붙어 있다." },
    { id:"b13", kind:"o", name:"처방 쪽지", p:[-2.3,0.9,-0.59], r:0.3, t:"향수 처방이 빼곡히 적힌 종이. 향료 이름과 숫자가 줄지어 있다. 글씨는 가게 주인의 것이다." },
    { id:"b14", kind:"o", name:"유리병 선반", p:[-2.43,1.44,-0.03], r:0.5, t:"크고 작은 유리병이 빽빽하다. 병마다 다른 향료가 들어 있다. 저울이나 계량 잔은 보이지 않는다." }
  ]},
- { id:"marais", link:null, nar:"이제 그라스로 돌아가야 한다.", name:"마레 거리", file:"/_blob/01a585f8d7a6d829a99d746cf9c0ea32", local:"spz/marais.zip", start:[0,1.5,0], yaw:0, tone:[0.10,0.95],
-   line:["모두가 강가에 나가 있던 밤, ", "", " 너머에서 향이 흘러나왔다. ", "", "와 섞인 그 향은 한 소녀에게서 나고 있었다."], ans:[["m3", "m2", "m4"], ["m7"]], need:["o", "s"],
+ { id:"marais", desc:"파리 · 강가 축제가 있던 밤의 뒷골목", link:null, nar:"이제 그라스로 돌아가야 한다.", name:"마레 거리", file:"/_blob/01a585f8d7a6d829a99d746cf9c0ea32", local:"spz/marais.zip", start:[0,1.5,0], yaw:0, tone:[0.10,0.95],
+   line:["모두가 강가에 나가 있던 밤, ", "", " 너머에서 향이 흘러나왔다. ", "", "와 섞인 그 향은 한 소녀에게서 나고 있었다."], ans:[["m3", "m4"], ["m7"]], need:["o", "s"],
    clues:[
    { id:"m1", kind:"o", name:"빈 거리", p:[-4.21,0.4,-5.49], r:0.6, t:"길에는 인적이 없었고 건물들은 텅 비어 조용했다. 사람들이 모두 저 아래 강가에서 불꽃놀이를 하고 있었던 것이다." },
-   { id:"m2", kind:"o", name:"좁은 골목 벽", p:[-1.23,1.8,1.2], r:0.5, t:"그곳은 훨씬 더 어두컴컴했으며 팔을 뻗지도 못할 정도로 좁은 골목이었다." },
    { id:"m3", kind:"o", name:"뒤뜰로 가는 통로", p:[-0.12,1.85,-5.74], r:0.6, t:"야트막한 통로가 뒤뜰로 이어지고 있었다." },
    { id:"m4", kind:"o", name:"나무 지붕", p:[1.74,2.33,-2.05], r:0.5, t:"담 위로 나무 지붕이 비스듬히 덮여 있었다." },
-   { id:"m5", kind:"o", name:"횃불", p:[4.03,2.47,1.38], r:0.4, t:"비명소리와 함께 횃불이 밝혀졌으며 야간 순찰원이 왔다." },
    { id:"m6", kind:"s", name:"뒤뜰에서 흘러나온 향", p:[-0.1,1.5,-5.2], r:0.5, t:"그리고 그 모든 성분들이 결합되어 향수처럼 향기를 퍼뜨리고 있었다. (67쪽)" },
    { id:"m7", kind:"s", name:"자두 냄새", p:[0.45,1.1,-5.6], r:0.4, t:"그녀는 왼손으로 바구니에서 자두를 꺼내서는 칼로 꼭지를 잘라 내고 씨를 제거한 후 통 속에 집어 넣었다. (66쪽)" },
    { id:"m8", kind:"s", name:"꺼진 촛불 냄새", p:[-0.55,1.7,-5.95], r:0.4, t:"그런 후에야 그는 일어서서 촛불을 끄고 방을 나왔다. (69쪽)" }
  ]},
- { id:"exec", name:"그라스 처형장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95],
+ { id:"exec", desc:"그라스 · 쿠르 광장", name:"그라스 처형장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95],
    line:["사람들은 ", "", "까지 챙겨 광장에 모였다. 그러나 그들이 맡은 것은 그의 냄새가 아니었다. 그것은 ", "", "에 불과했다."], ans:[["e2"], ["e8"]], need:["o", "s"],
    clues:[
    { id:"e1", kind:"o", name:"법원 2층 창문", p:[-43.38,4.39,-20.35], r:1.2, t:"재판장은 그르누이를 감방에서 끌어내 법원 2층 창문을 통해 보여 주기로 결정했다." },
    { id:"e2", kind:"o", name:"방석과 포도주", p:[-30.36,0.56,-31.12], r:0.6, t:"그들은 의자나 받침대는 물론 방석과 음식, 포도주를 싸들고 아이들까지 동반하고 있었다." },
    { id:"e3", kind:"o", name:"비어 있는 한가운데", p:[-38,0.4,-30], r:1.0, t:"쿠르 광장의 중앙 부분, 바리케이드를 쳐서 막아 놓은 그 자리만 도넛의 한가운데처럼 빈 공간이 남아 있었다." },
    { id:"e4", kind:"s", name:"바람에 실린 오렌지꽃 향", p:[-34,1.8,-27], r:0.8, t:"그라스의 분지로부터 오렌지꽃 향기가 부드러운 바람에 실려왔다. 날씨는 따뜻했고, 믿을 수 없을 정도로 고요했다." },
-   { id:"e5", kind:"o", name:"경감의 마차", p:[-23.62,0.66,-16.51], r:0.8, t:"드루아트 거리를 따라 두 줄로 된 말이 이끄는 마차가 달려왔다. 경감의 마차였다." },
    { id:"e6", kind:"s", name:"막대기에 걸린 옷과 머리카락", p:[-38,1.7,-30], r:1.0, t:"스물다섯 벌의 옷과 스물다섯 개의 머리카락 뭉치가 허수아비처럼 막대기에 걸려 교회 맞은편 광장에 진열되었다. (340쪽)" },
-   { id:"e7", kind:"s", name:"기념 과자", p:[-29.6,1.1,-31.6], r:0.6, t:"빵 장수들은 기념 과자를 구워 냈다. (345쪽)" },
    { id:"e8", kind:"s", name:"향기의 가면", p:[-36.8,1.4,-28.8], r:0.9, t:"그러나 그것은 향기의 가면, 도둑질한 향기에 불과했다. (360쪽)" }
  ]}
 ];
 const TOTAL = PLACES.reduce((n,p)=>n+p.clues.length,0);
 let narT;function narrate(t,sub){$("narT").textContent=t;$("narS").textContent=sub||"";$("nar").classList.add("on");clearTimeout(narT);narT=setTimeout(()=>$("nar").classList.remove("on"),5200);}
-function unlockCheck(){const i=S.place,P=PLACES[i],nx=i+1;if(!P||nx>=PLACES.length||S.open[nx])return;
- const got=P.clues.filter(c=>S.found[c.id]).length;const linkOk=!P.link||S.found[P.link];
- if(linkOk&&got>=Math.ceil(P.clues.length/2)){S.open[nx]=true;setTimeout(()=>narrate(P.nar,"보고서(E)에서 "+PLACES[nx].name+"(으)로 갈 수 있다"),900);}}
+function unlockCheck(){}
+function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
+ if(!P.ans.every((a,k)=>a.includes(S.fill[P.id+":"+k]))){toast("맞지 않는 칸이 있다");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
+ S.done[P.id]=true;renderReport();const nx=pi+1;
+ if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서 아래 '다른 곳으로'에서 "+PLACES[nx].name+"(으)로 갈 수 있다"),300);}}
+ else if(!ended)setTimeout(showEnd,900);}
 const DITHER = { height:432, lo:0.18, hi:0.64 };
 const EYE=1.5, WALK=1.6, RUN=3.2;
-const S = { open:{0:true}, place:-1, up:false, found:{}, order:[], fill:{}, sel:null, overlay:false, loading:false };
+const S = { done:{}, open:{0:true}, place:-1, up:false, found:{}, order:[], fill:{}, sel:null, overlay:false, loading:false };
 if(/[?&]all/.test(location.search))PLACES.forEach((_,i)=>S.open[i]=true);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -352,8 +333,25 @@ function buildDots(P){
  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("seed",new THREE.Float32BufferAttribute(seed,3));g.setAttribute("rad",new THREE.Float32BufferAttribute(rad,1));
  dots=new THREE.Points(g,dotMat);dots.frustumCulled=false;dotScene.add(dots);
 }
+/* 다음 장소를 가리키는 향 줄기: 장부를 들었을 때만, 시작 자리에서 연결 단서까지 흘러감 */
+const trailMat=new THREE.ShaderMaterial({transparent:true,depthTest:false,
+ uniforms:{time:{value:0},alpha:{value:0},px:{value:3}},
+ vertexShader:`attribute float u;attribute vec3 seed;uniform float time,px;varying float a;varying float sd;
+  void main(){vec3 p=position+vec3(sin(time*.8+seed.x*9.)*.06,sin(time*1.1+seed.y*7.)*.05,cos(time*.7+seed.z*8.)*.06);
+   float w=fract(u*5.-time*.35);a=smoothstep(0.,.25,w)*(1.-smoothstep(.45,1.,w))*1.3;sd=fract(seed.x*5.1+seed.y*2.3);
+   vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=px*1.1;gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform float alpha;varying float a;varying float sd;void main(){if(a*alpha<sd*.8+.1)discard;gl_FragColor=vec4(.95,.92,.85,1.);}`});
+let trail=null;
+function buildTrail(P){if(trail){dotScene.remove(trail);trail.geometry.dispose();trail=null;}
+ const L=P.link&&P.clues.find(c=>c.id===P.link);if(!L)return;
+ const a=new THREE.Vector3(P.start[0]-Math.sin(P.yaw)*1.2,1.1,P.start[2]-Math.cos(P.yaw)*1.2),b=new THREE.Vector3(...L.p);
+ const mid=a.clone().lerp(b,.5);mid.y+=.6;const curve=new THREE.QuadraticBezierCurve3(a,mid,b);
+ const pos=[],us=[],sd=[],N=900;for(let i=0;i<N;i++){const u=Math.random(),q=curve.getPoint(u),r=.18*(1-u*.5);
+  pos.push(q.x+(Math.random()-.5)*r,q.y+(Math.random()-.5)*r,q.z+(Math.random()-.5)*r);us.push(u);sd.push(Math.random(),Math.random(),Math.random());}
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("u",new THREE.Float32BufferAttribute(us,1));g.setAttribute("seed",new THREE.Float32BufferAttribute(sd,3));
+ trail=new THREE.Points(g,trailMat);trail.frustumCulled=false;dotScene.add(trail);}
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
- const ih=Math.min(DITHER.height,h),iw=Math.round(ih*w/h);rt.setSize(iw,ih);post.uniforms.res.value.set(iw,ih);dotMat.uniforms.px.value=Math.max(1.,h/ih*renderer.getPixelRatio()*.9);}
+ const ih=Math.min(DITHER.height,h),iw=Math.round(ih*w/h);rt.setSize(iw,ih);post.uniforms.res.value.set(iw,ih);dotMat.uniforms.px.value=Math.max(1.,h/ih*renderer.getPixelRatio()*.9);trailMat.uniforms.px.value=dotMat.uniforms.px.value;}
 addEventListener("resize",resize);resize();
 
 /* ---------- 장소 불러오기 ---------- */
@@ -396,7 +394,7 @@ async function go(i){
   $("ltxt").textContent="불러오는 중";
   const next=new SplatMesh({fileBytes:bytes,fileName:P.id+".spz"});await next.initialized;
   if(mesh){scene.remove(mesh);mesh.dispose?.();}mesh=next;scene.add(mesh);bounds=robustBox(mesh);buildGrid(mesh,P);
-  camera.position.set(...P.start);camera.rotation.set(0,P.yaw,0);post.uniforms.lo.value=P.tone[0];post.uniforms.hi.value=P.tone[1];buildDots(P);buildTags();$("load").classList.add("off");
+  camera.position.set(...P.start);camera.rotation.set(0,P.yaw,0);post.uniforms.lo.value=P.tone[0];post.uniforms.hi.value=P.tone[1];buildDots(P);buildTrail(P);buildTags();$("load").classList.add("off");
  }catch(e){console.error(e);$("ltxt").textContent=P.name+"을(를) 불러오지 못함";}
  S.loading=false;
 }
@@ -488,7 +486,7 @@ function openNote(c){S.overlay=true;for(const k in keys)keys[k]=false;const firs
  $("nT").textContent=c.name;$("nPh").style.backgroundImage="url(clue/"+c.id+".png)";
  $("nNo").textContent="증거 No. "+String(S.order.indexOf(c.id)+1).padStart(2,"0")+"  ·  "+PLACES[S.place].name;
  $("nP").textContent=c.t;$("nStamp").style.display=first?"none":"block";$("noteV").classList.add("on");$("nX").focus();}
-function closeAll(){if($("noteV").classList.contains("on")){unlockCheck();if(S.order.length>=TOTAL&&!ended)setTimeout(showEnd,1200);}$("noteV").classList.remove("on");$("repV").classList.remove("on");S.overlay=!!document.querySelector("#intro:not(.off),#pro.on");S.sel=null;}
+function closeAll(){if($("noteV").classList.contains("on")){unlockCheck();}$("noteV").classList.remove("on");$("repV").classList.remove("on");S.overlay=!!document.querySelector("#intro:not(.off),#pro.on");S.sel=null;}
 $("nX").addEventListener("click",closeAll);$("rX").addEventListener("click",closeAll);
 for(const v of document.querySelectorAll(".veil"))v.addEventListener("click",e=>{if(e.target===v)closeAll();});
 let toastT;function toast(s){$("toast").textContent=s;$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),1400);}
@@ -506,26 +504,29 @@ function renderReport(){
   <div style="text-align:center"><img class="confimg" src="img_conf.png" alt="기밀"></div>`;
  let R="";
  PLACES.forEach((P,pi)=>{if(!S.open[pi])return;const got=P.clues.filter(c=>S.found[c.id]);
-  R+=`<div class="pl"><h3>${esc(P.name)} <small class="typed">${got.length} / ${P.clues.length}</small></h3><div class="line ${P.ans.every((a,k)=>a.includes(S.fill[P.id+":"+k]))?"done":""}">`;
-  let b=0;for(const part of P.line){if(part===""){const key=P.id+":"+b,cid=S.fill[key],c=cid&&P.clues.find(x=>x.id===cid);
+  R+=`<div class="pl"><h3>${esc(P.name)} <small class="typed">${got.length} / ${P.clues.length}</small></h3><div class="line ${S.done[P.id]?"done":""}">`;
+  let b=0;for(const part of P.line){if(part===""){const key=P.id+":"+b,cid=S.fill[key],c=cid&&(cid[0]==="@"?{name:PLACES.find(x=>"@"+x.id===cid).name}:P.clues.find(x=>x.id===cid));
      R+=`<span class="blank ${c?"":"empty"}" data-k="${key}" data-need="${P.need[b]}" role="button" tabindex="0">${c?esc(c.name):"＿"}</span>`;b++;}
    else R+=esc(part);}
-  R+=`</div><div class="slips">`+(got.length?got.map(c=>{const used=Object.values(S.fill).includes(c.id);
+  const allFilled=P.ans.every((a,k)=>S.fill[P.id+":"+k]);
+  R+=`</div>`+(S.done[P.id]?`<div class="okd typed">확인됨</div>`:(allFilled?`<button type="button" class="okb" data-ok="${pi}">이대로 확인</button>`:`<div class="okh">빈칸을 모두 채우면 확인할 수 있다</div>`));
+  if(P.need.includes("p")&&!S.done[P.id])R+=`<div class="slips">`+PLACES.filter(x=>x.id!==P.id).map(x=>{const id="@"+x.id;return `<button type="button" class="slip place ${S.sel===id?"sel":""} ${Object.values(S.fill).includes(id)?"used":""}" draggable="true" data-id="${id}" title="${esc(x.desc)}">${esc(x.name)}<small>${esc(x.desc)}</small></button>`;}).join("")+`</div>`;
+  R+=`<div class="slips">`+(got.length?got.map(c=>{const used=Object.values(S.fill).includes(c.id);
     return `<button type="button" class="slip ${c.kind==="s"?"scent":""} ${used?"used":""} ${S.sel===c.id?"sel":""}" draggable="true" data-id="${c.id}">${esc(c.name)}</button>`;}).join(""):`<span class="none">아직 찾은 것 없음</span>`)+`</div></div>`;});
  R+=`<h3>다른 곳으로</h3><div class="travel">`+PLACES.map((P,i)=>S.open[i]?`<button type="button" class="btn" data-go="${i}" aria-current="${i===S.place}">${esc(P.name)}</button>`:`<span class="btn locked" aria-disabled="true">아직 모르는 곳</span>`).join("")+`</div>`;
  $("spread").innerHTML=`<section>${L}</section><section>${R}</section><div class="rings">${[8,30,52,74,92].map(p=>`<i style="top:${p}%"></i>`).join("")}</div>`;
  drawPortrait($("rp"),n/TOTAL);hintCheck();}
 function hintCheck(){const sp=$("spread").querySelector("section:last-of-type");if(!sp)return;$("scrollHint").classList.toggle("off",sp.scrollHeight-sp.clientHeight-sp.scrollTop<8);}
-function placeInto(key,need,id){const pl=PLACES.find(p=>key.startsWith(p.id+":")),c=pl&&pl.clues.find(x=>x.id===id);
+function placeInto(key,need,id){const pl=PLACES.find(p=>key.startsWith(p.id+":")),c=pl&&id&&id[0]!=="@"&&pl.clues.find(x=>x.id===id);
  const el=$("spread").querySelector(`[data-k="${key}"]`);
- if(!c){return;}const bi=+key.split(":")[1];const bad=m=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);toast(m);};
+ if(S.done[pl&&pl.id]){toast("이미 확인한 문장이다");return;}if(id&&id[0]==="@"){if(need!=="p"){const el2=$("spread").querySelector(`[data-k="${key}"]`);el2.classList.add("shake");setTimeout(()=>el2.classList.remove("shake"),300);toast("이 칸에는 장소가 아니라 단서가 들어가요");return;}for(const k in S.fill)if(S.fill[k]===id&&k.startsWith(pl.id+":"))delete S.fill[k];S.fill[key]=id;S.sel=null;renderReport();return;}
+ if(!c){return;}const bi=+key.split(":")[1];if(need==="p")return (el.classList.add("shake"),setTimeout(()=>el.classList.remove("shake"),300),toast("이 칸에는 장소 카드가 들어가요"));const bad=m=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);toast(m);};
  if(need==="s"&&c.kind!=="s")return bad("이 칸에는 향(장부를 들고 모은 것)만 들어가요");
  if(need==="o"&&c.kind!=="o")return bad("이 칸에는 물건(장부를 내리고 모은 것)만 들어가요");
- if(!pl.ans[bi].includes(id))return bad("이 칸에는 맞지 않아요");
- for(const k in S.fill)if(S.fill[k]===id)delete S.fill[k];S.fill[key]=id;S.sel=null;renderReport();}
-$("spread").addEventListener("click",e=>{const s=e.target.closest(".slip"),bl=e.target.closest(".blank"),g=e.target.closest("[data-go]");
+  for(const k in S.fill)if(S.fill[k]===id)delete S.fill[k];S.fill[key]=id;S.sel=null;renderReport();}
+$("spread").addEventListener("click",e=>{const s=e.target.closest(".slip"),bl=e.target.closest(".blank"),g=e.target.closest("[data-go]"),ok=e.target.closest("[data-ok]");if(ok){confirmPlace(+ok.dataset.ok);return;}
  if(s){S.sel=S.sel===s.dataset.id?null:s.dataset.id;renderReport();}
- else if(bl){if(S.sel)placeInto(bl.dataset.k,bl.dataset.need,S.sel);else if(S.fill[bl.dataset.k]){delete S.fill[bl.dataset.k];renderReport();}}
+ else if(bl){if(S.sel)placeInto(bl.dataset.k,bl.dataset.need,S.sel);else if(S.fill[bl.dataset.k]&&!S.done[bl.dataset.k.split(":")[0]]){delete S.fill[bl.dataset.k];renderReport();}}
  else if(g){closeAll();go(+g.dataset.go);}});
 $("spread").addEventListener("scroll",hintCheck,true);
 $("spread").addEventListener("dragstart",e=>{const s=e.target.closest(".slip");if(s)e.dataTransfer.setData("text/plain",s.dataset.id);});
@@ -565,12 +566,12 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
   camera.position.y=EYE;}
  if((hoverT+=dt)>.12){hoverT=0;const h=!S.overlay&&(locked()?hit(innerWidth/2,innerHeight/2):hit(mouse.x,mouse.y));
   canvas.classList.toggle("hot",!!h&&!locked());$("cross").classList.toggle("hot",!!h);}
- dimT+=((S.up?1:0)-dimT)*Math.min(1,dt*5);post.uniforms.dim.value=dimT;dotMat.uniforms.alpha.value=dimT;dotMat.uniforms.time.value=t;
+ dimT+=((S.up?1:0)-dimT)*Math.min(1,dt*5);post.uniforms.dim.value=dimT;dotMat.uniforms.alpha.value=dimT;dotMat.uniforms.time.value=t;trailMat.uniforms.alpha.value=S.found[(PLACES[S.place]||{}).link]?0:dimT;trailMat.uniforms.time.value=t;
  renderer.setRenderTarget(rt);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(postScene,postCam);
  renderer.autoClear=false;if(dimT>.05)renderer.render(dotScene,camera);if(dimT<.95&&tagScene.children.length){for(const m of tagScene.children)m.material.opacity=1-dimT;renderer.render(tagScene,camera);}renderer.autoClear=true;
 });
 
-window.__g={drawPortrait,grid:()=>grid,blocked,S,go,hit,camera,openReport,toggleBook,openNote,PLACES,get ready(){return!!mesh&&!S.loading;}};
+window.__g={confirmPlace,placeInto,openReport,renderReport,drawPortrait,grid:()=>grid,blocked,S,go,hit,camera,openReport,toggleBook,openNote,PLACES,get ready(){return!!mesh&&!S.loading;}};
 if(new URLSearchParams(location.search).has('clean'))document.body.classList.add('clean');
 drawBook();progress();go(0);
 
