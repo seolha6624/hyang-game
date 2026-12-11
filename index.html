@@ -280,6 +280,20 @@ body.clean #bookLb{display:none}
 #intro h1,#intro .sub,#intro dt,#intro dd,#intro h2{text-shadow:none}
 #intro h1{color:#120b06}#intro .sub,#intro h2{color:#2b2219;font-weight:700}#intro dt,#intro dd{color:#120b06;font-weight:700}
 
+/* 타이틀 화면 재구성 */
+#intro .card{gap:0;align-items:center;text-align:center}
+#intro .kick{font-size:13px;letter-spacing:.32em;color:#4a3828;font-weight:700;margin-bottom:10px}
+#intro h1{font-size:64px!important;font-weight:900;letter-spacing:.12em;line-height:1;margin:0;color:#120b06}
+#intro .orn{display:flex;align-items:center;gap:12px;width:min(320px,60%);margin:16px 0 10px;color:#4a3828}
+#intro .orn i{flex:1;height:1px;background:#4a3828}#intro .orn b{font-size:10px}
+#intro .sub{margin:0 0 26px!important;font-size:15px;letter-spacing:.18em;color:#2b2219;font-weight:700}
+#intro ul.keys{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(2,auto);gap:12px 44px;justify-content:center;text-align:left}
+#intro ul.keys li{display:flex;align-items:center;gap:6px}
+#intro .k{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;border:1.5px solid #2b2219;border-bottom-width:3px;border-radius:4px;font-size:12px;font-weight:800;color:#120b06;background:rgba(236,227,208,.6);font-family:"EB Garamond","Nanum Myeongjo",serif}
+#intro .k.wide{min-width:52px}
+#intro ul.keys em{font-style:normal;font-size:15px;font-weight:700;color:#120b06;margin-left:6px}
+#intro button{font-size:19px!important;letter-spacing:.3em;padding:16px 60px 16px 66px!important}
+
 @media(max-width:600px){#intro h1{font-size:30px}#intro dl{font-size:14px}#pro p{font-size:18px}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
@@ -306,9 +320,18 @@ body.clean #bookLb{display:none}
 <p>본 게임은 이용자의 개인정보를 수집하거나 외부로 전송하지 않습니다.</p>
 <button type="button" id="wGo">확인</button></div></div>
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="inH"><div class="card">
-<h1 id="inH">향의 장부</h1><div class="sub">파트리크 쥐스킨트 《향수》 원작 수사 게임</div>
-<h2>조작</h2><dl><dt>W A S D</dt><dd>이동</dd><dt>마우스</dt><dd>시점 전환 (화면 클릭 시 시점 고정)</dd><dt>클릭</dt><dd>조준점을 대상에 맞춘 뒤 클릭하여 단서 수집</dd><dt>Q</dt><dd>장부 들기 / 내리기</dd><dt>E</dt><dd>보고서 열기 / 닫기, 단서 카드 닫기</dd><dt>Esc</dt><dd>시점 고정 해제</dd></dl>
-
+<div class="kick">파트리크 쥐스킨트 《향수》 원작</div>
+<h1 id="inH">향의 장부</h1>
+<div class="orn" aria-hidden="true"><i></i><b>◆</b><i></i></div>
+<div class="sub">마지막 소녀를 찾는 수사</div>
+<ul class="keys">
+<li><span class="k">W</span><span class="k">A</span><span class="k">S</span><span class="k">D</span><em>이동</em></li>
+<li><span class="k wide">마우스</span><em>시점 전환</em></li>
+<li><span class="k wide">클릭</span><em>단서 수집</em></li>
+<li><span class="k">Q</span><em>장부 들기 / 내리기</em></li>
+<li><span class="k">E</span><em>보고서 열기 / 닫기</em></li>
+<li><span class="k wide">Esc</span><em>시점 고정 해제</em></li>
+</ul>
 <button type="button" id="inGo">시작하기</button></div></div>
 <div id="pro" aria-live="polite"><div class="stage"><div class="pimg" id="pA"></div><div class="pimg" id="pB"></div></div><div class="bar"><div class="cap" id="proCap"></div><button type="button" class="nx" id="proNx" aria-label="다음">▼</button></div><button type="button" class="skip" id="proSkip">건너뛰기 ▸▸</button></div>
 <div id="end" role="dialog" aria-modal="true" aria-label="수사 기록"><div class="ph"><canvas id="endC"></canvas><div class="cap"><span>No. 25</span><b>100%</b></div></div>
