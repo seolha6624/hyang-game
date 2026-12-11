@@ -204,6 +204,32 @@ body.clean #bookLb{display:none}
 #epi small{position:fixed;bottom:22px;left:0;right:0;text-align:center;font-size:13px;color:#8a7458}
 #epi{z-index:80}#epi .fin{position:absolute;inset:0;background:#0b0705;opacity:0;transition:opacity 2.4s;pointer-events:none;display:flex;align-items:center;justify-content:center}#epi .fin.on{opacity:1;pointer-events:auto}
 #epi .fin button{outline:none;font:inherit;font-size:15px;background:none;border:0;border-bottom:1px solid #8a7458;color:#e6dcc6;cursor:pointer;opacity:0;transition:opacity 1.5s 1.8s}#epi .fin.on button{opacity:1}
+
+
+/* 시작 화면: 유진 님 종이 이미지 */
+#intro{background:radial-gradient(ellipse at center,#2a1d13 0%,#120c08 70%)}
+#intro .card{position:relative;width:min(680px,100%);padding:60px 112px 50px 88px;gap:14px;color:#2b2219;background:url(img_note.png) center/100% 100% no-repeat;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6));transform:rotate(-.6deg)}
+#intro h1{color:#2b2219;font-size:44px}
+#intro .sub{color:#4a3828}
+#intro h2{color:#4a3828;border-bottom:1px solid #8a7458;font-size:14.5px}
+#intro dt{color:#2b2219}#intro dd{color:#4a3828}
+#intro p.small{color:#4a3828;font-size:14px}
+#intro h2.warnh{display:flex;align-items:center;gap:8px}
+#intro img.warn{width:26px;height:auto;image-rendering:pixelated}
+#intro button{color:#2b2219;background:url(img_place_bg.png) center/100% 100% no-repeat;padding:14px 46px;font-size:17px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#intro button:hover{transform:translateY(-1px)}
+#intro button:focus,#intro button:focus-visible{outline:none}
+@media(max-height:760px){#intro .card{padding:40px 52px 30px;gap:10px}#intro h1{font-size:34px}#intro dl{font-size:14px}}
+/* 프롤로그 글: 종이 띠 */
+#pro .shade{background:linear-gradient(180deg,#0b070500 55%,#0b070599 85%,#0b0705cc 100%)}
+#pro .cap{bottom:58px;gap:0}
+#pro .cap{width:min(860px,calc(100% - 48px));left:50%;right:auto;transform:translateX(-50%);padding:22px 48px;background:url(img_place_bg.png) center/100% 100% no-repeat;filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));transition:opacity .6s}
+#pro .cap:empty{opacity:0}
+#pro p{color:#2b2219;text-shadow:none;font-size:20px;font-weight:600}
+#pro p+p{margin-top:6px}
+#pro p.date{color:#4a3828!important;text-shadow:none}
+#pro .skip{color:#e6dcc6;border-bottom-color:#e6dcc6}
+
 @media(max-width:600px){#intro h1{font-size:30px}#intro dl{font-size:14px}#pro p{font-size:18px}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
@@ -226,7 +252,7 @@ body.clean #bookLb{display:none}
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="inH"><div class="card">
 <h1 id="inH">향의 장부</h1><div class="sub">쥐스킨트 《향수》를 바탕으로 한 수사 게임</div>
 <h2>조작</h2><dl><dt>W A S D</dt><dd>걷기</dd><dt>마우스</dt><dd>둘러보기 (화면을 한 번 클릭하면 마우스가 시점에 고정돼요)</dd><dt>클릭</dt><dd>가운데 점을 물건에 맞추고 클릭하면 단서를 모아요</dd><dt>Q</dt><dd>장부를 들고 내리기 · 들면 향이 점으로 보여요</dd><dt>E</dt><dd>보고서 열고 닫기 · 단서 카드 닫기</dd><dt>Esc</dt><dd>마우스 고정 풀기</dd></dl>
-<h2>플레이 전에</h2><p class="small">3D 공간을 걸어 다니는 게임이라 어지러우면 잠시 쉬어 주세요. 소설 속 연쇄 살인을 다루며, 폭력을 직접 보여 주지는 않지만 죽음과 신체 훼손을 암시하는 글이 나와요. 이 게임은 어떤 개인정보도 저장하거나 보내지 않아요.</p>
+<h2 class="warnh"><img src="img_warn.png" alt="" class="warn">플레이 전에</h2><p class="small">3D 공간을 걸어 다니는 게임이라 어지러우면 잠시 쉬어 주세요. 소설 속 연쇄 살인을 다루며, 폭력을 직접 보여 주지는 않지만 죽음과 신체 훼손을 암시하는 글이 나와요. 이 게임은 어떤 개인정보도 저장하거나 보내지 않아요.</p>
 <button type="button" id="inGo">시작하기</button></div></div>
 <div id="pro" aria-live="polite"><div class="pimg" id="pA"></div><div class="pimg" id="pB"></div><div class="shade"></div><div class="cap" id="proCap"></div><button type="button" class="skip" id="proSkip">건너뛰기</button><small>클릭하거나 스페이스를 누르면 넘어가요</small></div>
 <div id="end" role="dialog" aria-modal="true" aria-label="수사 기록"><div class="ph"><canvas id="endC"></canvas><div class="cap"><span>No. 25</span><b>100%</b></div></div>
