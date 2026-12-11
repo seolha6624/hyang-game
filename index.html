@@ -359,8 +359,8 @@ const PLACES = [
    { id:"w10", kind:"s", name:"문손잡이의 쇠 냄새", p:[1.7,0.95,-3.9], r:.35, t:"쇠기름 냄새 아래로 차가운 쇠 냄새가 희미하지만 분명하게 난다." },
    { id:"w14", kind:"s", name:"라벨 없는 작은 병들", p:[2.63,1.82,0.98], r:.45, t:"라벨 없는 작은 병들. 하나는 치즈와 식초가 섞인 사람 냄새, 하나는 땀 냄새, 하나는 묽은 우유와 무른 나무 냄새, 하나는 역겨운 입냄새가 난다. 한 병의 목에 종이가 감겨 있다. \"몽펠리에에서 처음 만든 것과 같게.\" 글씨가 주운 장부의 글씨와 같다." }
  ]},
- { id:"lab", desc:"몽펠리에 · 사람의 몸과 공기를 연구하던 귀족의 실험실", link:"l7", nar:"같은 제비꽃 향을 파는 가게가 있다. 그곳으로 가 봐야겠다.", close:5, name:"후작의 실험실", file:"/_blob/6d60c987826eeac577e8c9ca37ad6aeb", local:"spz/lab.zip", start:[0,1.5,3], yaw:0, tone:[0.10,0.82],
-   line:["장부의 주인은 한때 이 실험실의 ", "", " 안에서 지냈다. 그런데 ", "", " 어디에도 그의 몸 냄새는 없었다. 같은 제비꽃 향을 팔던 곳, ", "", "(으)로 가 봐야 한다."], ans:[["l1", "l2", "l9"], ["l14", "l6"], ["@baldini"]], need:["o", "s", "p"],
+ { id:"lab", desc:"몽펠리에 · 사람의 몸과 공기를 연구하던 귀족의 실험실", link:"l14", nar:"그가 칠 년을 숨어 살았다는 산속의 굴로 가 봐야겠다.", close:5, name:"후작의 실험실", file:"/_blob/6d60c987826eeac577e8c9ca37ad6aeb", local:"spz/lab.zip", start:[0,1.5,3], yaw:0, tone:[0.10,0.82],
+   line:["장부의 주인은 한때 이 실험실의 ", "", " 안에서 지냈다. 그런데 ", "", " 어디에도 그의 몸 냄새는 없었다. 그는 이곳에 오기 전 ", "", "에서 홀로 살았다."], ans:[["l1", "l2", "l9"], ["l14", "l6"], ["@cave"]], need:["o", "s", "p"],
    clues:[
    { id:"l1", kind:"o", name:"가문비나무 상자", p:[0,1.3,0.97], r:.6, t:"사람 하나가 겨우 들어갈 만한 나무 상자다. 널빤지 사이에 틈이 거의 없다. 꼭대기의 나무 관이 천장을 뚫고 올라간다." },
    { id:"l2", kind:"o", name:"옆쪽 이중문", p:[1.14,1.16,0.94], r:.4, t:"상자 옆에 작은 문이 두 겹으로 달려 있다. 손 하나가 겨우 들어갈 만한 크기다." },
@@ -369,7 +369,17 @@ const PLACES = [
    { id:"l8", kind:"s", name:"창가의 손수건", p:[-3.4,2.0,-0.27], r:.45, t:"창문 아래에 걸린 레이스 손수건. 제비꽃 향이 배어 있다. 누군가 창밖으로 던진 것 같다." },
    { id:"l9", kind:"o", name:"바닥 가죽 통풍구", p:[0,0.35,0.96], r:.3, t:"상자 안 바닥에 가죽으로 된 네모난 구멍이 있다." },
    { id:"l11", kind:"o", name:"맞춤 옷 한 벌", p:[2.77,0.9,3.4], r:.45, t:"새것에 가까운 신사 옷이다. 흰 비단 셔츠, 청색 재킷과 바지, 우단 조끼, 비단 양말. 의자 밑에 붉은 굽 구두가 있다." },
-   { id:"l14", kind:"s", name:"옷에 남은 냄새", p:[2.77,0.9,3.4], r:.45, t:"새 옷감, 벨벳, 구두 밑창의 아교, 싸구려 향수 냄새가 난다. 입었던 사람의 몸 냄새는 나지 않는다. 주머니에 실험 기록 한 장이 접혀 있다. \"이 사내의 몸에서는 아무 냄새도 나지 않는다.\"" }
+   { id:"l14", kind:"s", name:"옷에 남은 냄새", p:[2.77,0.9,3.4], r:.45, t:"새 옷감, 벨벳, 구두 밑창의 아교, 싸구려 향수 냄새가 난다. 입었던 사람의 몸 냄새는 나지 않는다. 주머니에 실험 기록 한 장이 접혀 있다. \"이 사내의 몸에서는 아무 냄새도 나지 않는다. 칠 년 동안 플롱 뒤 캉탈 산속의 굴에서 홀로 살다 내려왔다고 한다.\"" }
+ ]},
+ { id:"cave", desc:"플롱 뒤 캉탈 · 사람이 닿지 않는 산속의 굴", link:"c7", nar:"증명서에 적힌 파리의 향수 가게로 가 봐야겠다.", name:"플롱 뒤 캉탈 동굴", file:"/_blob/d23e0418057046bbe2de045f5c5079df", local:"spz/cave.zip", start:[3.9,1.1,3.0], yaw:0, fence:[4.0,2.5,1.3], spd:.6, tone:[0.10,0.95],
+   line:["장부의 주인은 몇 해 동안 이 굴의 ", "", "에서 홀로 지냈다. 그런데 그가 누웠던 자리에는 ", "", "만 남아 있었다. 그 전에 그는 ", "", "에서 일했다."], ans:[["c2","c1"],["c5"],["@baldini"]], need:["o","s","p"],
+   clues:[
+   { id:"c1", kind:"o", name:"젖은 바위벽", p:[4.7,0.9,3.0], r:0.4, t:"바위를 타고 물이 가늘게 흘러내린다. 아래쪽 돌은 반들반들하게 닳아 있다. 누군가 오랫동안 이곳에 입을 대고 물을 받아 마신 자국이다." },
+   { id:"c2", kind:"o", name:"굴 안쪽의 맨바닥", p:[3.9,0.78,3.7], r:0.4, t:"굴 가장 깊은 곳, 바닥 흙이 사람 몸 모양으로 눌려 있다. 몇 해 동안 한 사람이 같은 자리에 웅크려 누워 지낸 자국이다." },
+   { id:"c3", kind:"o", name:"껍질이 벗겨진 뿌리", p:[3.56,0.72,2.68], r:0.3, t:"입구 쪽 나무뿌리의 껍질이 군데군데 벗겨져 있다. 주변 바위의 이끼도 뜯겨 나갔다. 이곳에서 먹을 것은 이것뿐이었던 것 같다." },
+   { id:"c5", kind:"s", name:"아무 냄새도 없는 자리", p:[3.9,0.9,3.6], r:0.35, t:"누웠던 자리에 코를 대 본다. 흙과 이끼, 젖은 돌 냄새뿐이다. 몇 해를 사람이 살았는데도, 사람의 냄새는 한 점도 남아 있지 않다." },
+   { id:"c6", kind:"s", name:"입구의 숲 냄새", p:[4.5,1.2,1.5], r:0.45, t:"고사리와 젖은 나무, 버섯 냄새가 바람에 실려 들어온다. 마을의 연기 냄새도, 사람의 땀 냄새도 여기까지는 닿지 않는다." },
+   { id:"c7", kind:"o", name:"바위 틈의 종이", p:[4.15,0.6,1.5], r:0.3, t:"바위 틈에 접힌 종이 한 장이 끼워져 있다. 빗물에 번졌지만 몇 줄은 읽힌다. \"파리, 발디니 향수점. 위 사람은 이 가게의 견습공으로 일하였음을 증명함.\"" }
  ]},
  { id:"baldini", floors:[{tag:"1층", file:"/_blob/f7649c725d01a6066dfd5943fa25e8a7", local:"spz/baldini1.zip", start:[6.0,1.1,8.2], yaw:0, band:[.45,1.3], spd:.6, tone:[0.10,0.95], stair:{p:[7.45,0.85,7.4], r:0.45, to:1, msg:"안쪽 문 너머 계단을 올라 2층으로", hint:"안쪽 문 너머에 2층으로 가는 계단이 있다"}}, {tag:"2층"}], desc:"파리 · 향수와 향료를 팔던 가게", link:"b15", nar:"이 향들이 처음 시작된 거리로 가 봐야겠다.", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
    line:["장부의 주인은 이 가게의 ", "", "로 처음 향을 뽑아냈다. 그리고 ", "", "을 맡고 그대로 다시 만들어 냈다. 그런데 ", "", "은 이 가게의 향이 아니었다. 그 향이 처음 났던 곳, ", "", "(으)로 가 봐야 한다."], ans:[["b11"],["b10"],["b15"],["@marais"]], need:["o","s","s","p"],
@@ -493,7 +503,8 @@ function unzipStored(buf){const v=new DataView(buf);if(v.getUint32(0,true)!==0x0
  const size=v.getUint32(22,true),n=v.getUint16(26,true),x=v.getUint16(28,true),s=30+n+x;return buf.slice(s,s+(size||buf.byteLength-s));}
 /* 충돌: 눈높이 아래 몸이 지나가는 높이의 점 밀도로 막힌 칸을 만든다 */
 const COL={cell:.1,r:1,min:22};let grid=null;
-function buildGrid(m,P){const pts=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
+let fence=null;
+function buildGrid(m,P){fence=P.fence||null;if(fence){grid=null;return;}const pts=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
  const BD0=0;m.forEachSplat((i,c,sc,q,op)=>{const BD=P.band||[.25,1.75];if(c.y<BD[0]||c.y>BD[1]||(op!==undefined&&op<.25))return;pts.push(c.x,c.z);
   if(c.x<x0)x0=c.x;if(c.x>x1)x1=c.x;if(c.z<z0)z0=c.z;if(c.z>z1)z1=c.z;});
  const C=COL.cell,W=Math.ceil((x1-x0)/C)+1,H=Math.ceil((z1-z0)/C)+1,cnt=new Uint16Array(W*H);
@@ -510,7 +521,7 @@ function buildGrid(m,P){const pts=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
  while(st.length){const k=st.pop(),x=k%W,z=(k/W)|0;for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,zz=z+dz;if(xx<0||zz<0||xx>=W||zz>=H)continue;const j=zz*W+xx;if(!room[j]&&!big[j]){room[j]=1;st.push(j);}}}
  const roomD=dil(room,CL-COL.r);for(let k=0;k<W*H;k++)if(!roomD[k])blk[k]=1;
  let n=0;for(const b of blk)n+=b;grid={x0,z0,W,H,blk,ratio:n/(W*H)};}
-function blocked(x,z){if(!grid)return false;const gx=Math.floor((x-grid.x0)/COL.cell),gz=Math.floor((z-grid.z0)/COL.cell);
+function blocked(x,z){if(fence)return Math.hypot(x-fence[0],z-fence[1])>fence[2];if(!grid)return false;const gx=Math.floor((x-grid.x0)/COL.cell),gz=Math.floor((z-grid.z0)/COL.cell);
  if(gx<0||gz<0||gx>=grid.W||gz>=grid.H)return true;return grid.blk[gz*grid.W+gx]===1;}
 function robustBox(m){const xs=[],zs=[];m.forEachSplat((i,c)=>{if(i%40===0){xs.push(c.x);zs.push(c.z);}});
  const q=(a,f)=>{a.sort((x,y)=>x-y);return a[Math.floor(f*(a.length-1))];};return{x0:q(xs,.03),x1:q(xs,.97),z0:q(zs,.03),z1:q(zs,.97)};}
