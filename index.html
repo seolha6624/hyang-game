@@ -371,16 +371,16 @@ const PLACES = [
    { id:"l11", kind:"o", name:"맞춤 옷 한 벌", p:[2.77,0.9,3.4], r:.45, t:"새것에 가까운 신사 옷이다. 흰 비단 셔츠, 청색 재킷과 바지, 우단 조끼, 비단 양말. 의자 밑에 붉은 굽 구두가 있다." },
    { id:"l14", kind:"s", name:"옷에 남은 냄새", p:[2.77,0.9,3.4], r:.45, t:"새 옷감, 벨벳, 구두 밑창의 아교, 싸구려 향수 냄새가 난다. 입었던 사람의 몸 냄새는 나지 않는다. 주머니에 실험 기록 한 장이 접혀 있다. \"이 사내의 몸에서는 아무 냄새도 나지 않는다.\"" }
  ]},
- { id:"baldini", desc:"파리 · 향수와 향료를 팔던 가게", link:"b15", nar:"이 향들이 처음 시작된 거리로 가 봐야겠다.", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
+ { id:"baldini", floors:[{tag:"1층", file:"/_blob/f7649c725d01a6066dfd5943fa25e8a7", local:"spz/baldini1.zip", start:[6.0,1.1,8.2], yaw:0, band:[.45,1.3], spd:.6, tone:[0.10,0.95], stair:{p:[7.45,0.85,7.4], r:0.45, to:1, msg:"안쪽 문 너머 계단을 올라 2층으로", hint:"안쪽 문 너머에 2층으로 가는 계단이 있다"}}, {tag:"2층"}], desc:"파리 · 향수와 향료를 팔던 가게", link:"b15", nar:"이 향들이 처음 시작된 거리로 가 봐야겠다.", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
    line:["장부의 주인은 이 가게의 ", "", "로 처음 향을 뽑아냈다. 그리고 ", "", "을 맡고 그대로 다시 만들어 냈다. 그런데 ", "", "은 이 가게의 향이 아니었다. 그 향이 처음 났던 곳, ", "", "(으)로 가 봐야 한다."], ans:[["b11"],["b10"],["b15"],["@marais"]], need:["o","s","s","p"],
    clues:[
-   { id:"b1", kind:"s", name:"제비꽃 향기의 물", p:[0.86,1.4,-1.1], r:0.35, t:"왜가리 모양 분수의 부리에서 제비꽃 향이 밴 물이 한 방울씩 떨어진다." },
-   { id:"b5", kind:"s", name:"사향 냄새 카펫", p:[-2.86,0.3,-2.98], r:0.5, t:"백 년이 넘도록 방 안을 향기로 가득 채웠던 사향 냄새가 나는 카펫." },
+   { id:"b1", f:0, kind:"s", name:"제비꽃 향기의 물", p:[5.25,0.85,8.8], r:0.5, t:"왜가리 모양 분수의 부리에서 제비꽃 향이 밴 물이 한 방울씩 떨어진다." },
+   { id:"b5", f:0, kind:"s", name:"사향 냄새 카펫", p:[6.08,0.35,7.44], r:0.5, t:"백 년이 넘도록 방 안을 향기로 가득 채웠던 사향 냄새가 나는 카펫." },
    { id:"b10", kind:"s", name:"유행 향수가 묻은 손수건", p:[0.48,0.86,-1.36], r:0.3, t:"손수건에 그 무렵 파리에서 유행하던 향수가 묻어 있다. 감귤, 로즈메리, 장미, 오렌지 꽃, 패랭이꽃, 머스크, 재스민이 겹겹이 섞인 냄새다." },
    { id:"b11", kind:"o", name:"구리 증류기", p:[0.87,1.1,-1.05], r:0.4, t:"구석의 구리 증류기. 관 끝에서 물이 한 방울씩 떨어진다. 꽃잎 찌꺼기 옆에 유리 조각과 놋쇠 조각도 버려져 있다." },
    { id:"b12", kind:"o", name:"막자사발", p:[-2.43,0.99,-0.9], r:0.3, t:"향료를 빻던 막자사발. 바닥에 갈색 가루가 말라붙어 있다." },
    { id:"b13", kind:"o", name:"처방 쪽지", p:[-2.3,0.9,-0.59], r:0.3, t:"향수 처방이 빼곡히 적힌 종이. 글씨가 두 가지다. 위쪽은 가게 주인의 글씨다. 그 아래 고쳐 쓴 숫자들은 주운 장부의 글씨와 같다." },
-   { id:"b14", kind:"o", name:"유리병 선반", p:[-2.43,1.44,-0.03], r:0.5, t:"크고 작은 유리병이 빽빽하다. 병마다 다른 향료가 들어 있다. 저울이나 계량 잔은 보이지 않는다." },
+   { id:"b14", f:0, kind:"o", name:"유리병 선반", p:[5.2,1.33,5.3], r:0.5, t:"크고 작은 유리병이 빽빽하다. 병마다 다른 향료가 들어 있다. 저울이나 계량 잔은 보이지 않는다." },
    { id:"b15", kind:"s", name:"섞여 있는 낯선 향", p:[-1.7,1.3,-2.6], r:0.35, t:"향료 냄새들 사이로 결이 다른 향 하나가 희미하게 섞여 있다. 잘 익은 자두, 갓 구운 빵, 따뜻한 살갗 같은 냄새다. 가게 어디에도 이 향을 담은 병은 없다. 대신 구석의 종이에 장부와 같은 글씨로 한 줄이 적혀 있다. \"마레 거리. 그날의 향.\"" }
  ]},
  { id:"marais", desc:"파리 · 과일을 손질하던 소녀가 있던 뒷골목", link:"m9", nar:"이제 그라스로 돌아가야 한다.", name:"마레 거리", file:"/_blob/01a585f8d7a6d829a99d746cf9c0ea32", local:"spz/marais.zip", start:[0,1.5,0], yaw:0, tone:[0.10,0.95],
@@ -415,7 +415,7 @@ function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
  else if(!ended)setTimeout(showEnd,900);}
 const DITHER = { height:432, lo:0.18, hi:0.64 };
 const EYE=1.5, WALK=1.6, RUN=3.2;
-const S = { done:{}, open:{0:true}, place:-1, up:false, found:{}, order:[], fill:{}, sel:null, overlay:false, loading:false };
+const S = { done:{}, open:{0:true}, place:-1, floor:0, up:false, found:{}, order:[], fill:{}, sel:null, overlay:false, loading:false };
 if(/[?&]all/.test(location.search))PLACES.forEach((_,i)=>S.open[i]=true);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -450,10 +450,12 @@ const dotMat=new THREE.ShaderMaterial({transparent:true,depthTest:false,
    a=pow(1.-ph,1.4)*1.35;sd=fract(seed.x*7.31+seed.z*3.7);vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=px*(1.+(1.-ph)*.5);gl_Position=projectionMatrix*mv;}`,
  fragmentShader:`uniform float alpha;varying float a;varying float sd;void main(){if(a*alpha<sd*.9+.05)discard;gl_FragColor=vec4(.95,.92,.85,1.);}`});
 let dots=null;
+function floorOf(P){return P.floors?Object.assign({},P,P.floors[S.floor]||{}):P;}
+function curClues(){const P=PLACES[S.place];if(!P)return[];return P.floors?P.clues.filter(c=>(c.f??1)===S.floor):P.clues;}
 function buildDots(P){
  if(dots){dotScene.remove(dots);dots.geometry.dispose();}
  const pos=[],seed=[],rad=[];
- for(const c of P.clues){ if(c.kind!=="s")continue; const n=260;
+ for(const c of (P.floors?P.clues.filter(c=>(c.f??1)===S.floor):P.clues)){ if(c.kind!=="s")continue; const n=260;
   for(let i=0;i<n;i++){const u=Math.cbrt(Math.random())*c.r*.7,th=Math.random()*6.283,cp=2*Math.random()-1,sp=Math.sqrt(1-cp*cp);pos.push(c.p[0]+u*sp*Math.cos(th),c.p[1]+u*cp*.6,c.p[2]+u*sp*Math.sin(th));seed.push(Math.random(),Math.random(),Math.random());rad.push(c.r);}}
  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("seed",new THREE.Float32BufferAttribute(seed,3));g.setAttribute("rad",new THREE.Float32BufferAttribute(rad,1));
  dots=new THREE.Points(g,dotMat);dots.frustumCulled=false;dotScene.add(dots);
@@ -468,7 +470,7 @@ const trailMat=new THREE.ShaderMaterial({transparent:true,depthTest:false,
  fragmentShader:`uniform float alpha;varying float a;varying float sd;void main(){if(a*alpha<sd*.8+.1)discard;gl_FragColor=vec4(.95,.92,.85,1.);}`});
 let trail=null;
 function buildTrail(P){if(trail){dotScene.remove(trail);trail.geometry.dispose();trail=null;}
- const L=P.link&&P.clues.find(c=>c.id===P.link);if(!L)return;
+ const L=P.link&&curClues().find(c=>c.id===P.link);if(!L)return;
  const a=new THREE.Vector3(P.start[0]-Math.sin(P.yaw)*1.2,1.1,P.start[2]-Math.cos(P.yaw)*1.2),b=new THREE.Vector3(...L.p);
  const mid=a.clone().lerp(b,.5);mid.y+=.6;const curve=new THREE.QuadraticBezierCurve3(a,mid,b);
  const pos=[],us=[],sd=[],N=900;for(let i=0;i<N;i++){const u=Math.random(),q=curve.getPoint(u),r=.18*(1-u*.5);
@@ -492,7 +494,7 @@ function unzipStored(buf){const v=new DataView(buf);if(v.getUint32(0,true)!==0x0
 /* 충돌: 눈높이 아래 몸이 지나가는 높이의 점 밀도로 막힌 칸을 만든다 */
 const COL={cell:.1,r:1,min:22};let grid=null;
 function buildGrid(m,P){const pts=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
- m.forEachSplat((i,c,sc,q,op)=>{if(c.y<.25||c.y>1.75||(op!==undefined&&op<.25))return;pts.push(c.x,c.z);
+ const BD0=0;m.forEachSplat((i,c,sc,q,op)=>{const BD=P.band||[.25,1.75];if(c.y<BD[0]||c.y>BD[1]||(op!==undefined&&op<.25))return;pts.push(c.x,c.z);
   if(c.x<x0)x0=c.x;if(c.x>x1)x1=c.x;if(c.z<z0)z0=c.z;if(c.z>z1)z1=c.z;});
  const C=COL.cell,W=Math.ceil((x1-x0)/C)+1,H=Math.ceil((z1-z0)/C)+1,cnt=new Uint16Array(W*H);
  for(let i=0;i<pts.length;i+=2){const gx=((pts[i]-x0)/C)|0,gz=((pts[i+1]-z0)/C)|0;const k=gz*W+gx;if(cnt[k]<65535)cnt[k]++;}
@@ -512,14 +514,15 @@ function blocked(x,z){if(!grid)return false;const gx=Math.floor((x-grid.x0)/COL.
  if(gx<0||gz<0||gx>=grid.W||gz>=grid.H)return true;return grid.blk[gz*grid.W+gx]===1;}
 function robustBox(m){const xs=[],zs=[];m.forEachSplat((i,c)=>{if(i%40===0){xs.push(c.x);zs.push(c.z);}});
  const q=(a,f)=>{a.sort((x,y)=>x-y);return a[Math.floor(f*(a.length-1))];};return{x0:q(xs,.03),x1:q(xs,.97),z0:q(zs,.03),z1:q(zs,.97)};}
-async function go(i){
- if(S.loading||i===S.place)return;S.loading=true;S.place=i;const P=PLACES[i];
- $("placeName").textContent=P.name;$("load").classList.remove("off");$("bar").firstChild.style.width="0";$("ltxt").textContent="불러오는 중";
+function goFloor(f){const P=PLACES[S.place];toast(floorOf(P).stair.msg);go(S.place,f);}
+async function go(i,fl){
+ if(S.loading||(i===S.place&&(fl??0)===S.floor))return;S.loading=true;S.place=i;S.floor=fl??0;const P=floorOf(PLACES[i]);S.spd=P.spd||1;
+ $("placeName").textContent=P.name+(P.tag?" · "+P.tag:"");$("load").classList.remove("off");$("bar").firstChild.style.width="0";$("ltxt").textContent="불러오는 중";
  try{let raw;if(/claude/.test(location.hostname)){raw=await fetchBytes(P.file);}else{try{raw=await fetchBytes(P.local);}catch(e){raw=await fetchBytes(P.file);}}const bytes=unzipStored(raw);
   $("ltxt").textContent="불러오는 중";
   const next=new SplatMesh({fileBytes:bytes,fileName:P.id+".spz"});await next.initialized;
   if(mesh){scene.remove(mesh);mesh.dispose?.();}mesh=next;scene.add(mesh);bounds=robustBox(mesh);buildGrid(mesh,P);
-  camera.position.set(...P.start);camera.rotation.set(0,P.yaw,0);post.uniforms.lo.value=P.tone[0];post.uniforms.hi.value=P.tone[1];buildDots(P);buildTrail(P);buildTags();$("load").classList.add("off");
+  camera.position.set(...P.start);camera.rotation.set(0,P.yaw,0);post.uniforms.lo.value=P.tone[0];post.uniforms.hi.value=P.tone[1];buildDots(P);buildTrail(P);buildTags();$("load").classList.add("off");if(P.stair&&P.stair.hint)setTimeout(()=>toast(P.stair.hint),900);
  }catch(e){console.error(e);$("ltxt").textContent=P.name+"을(를) 불러오지 못함";}
  S.loading=false;
 }
@@ -589,7 +592,7 @@ function tagTex(no){const c=document.createElement("canvas");c.width=160;c.heigh
    D[j]=PAL[q][0];D[j+1]=PAL[q][1];D[j+2]=PAL[q][2];D[j+3]=255;}g.putImageData(d,0,0);}
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.NearestFilter;return t;}
 function buildTags(){while(tagScene.children.length){const m=tagScene.children.pop();m.material.map.dispose();m.material.dispose();}
- if(S.place<0)return;for(const c of PLACES[S.place].clues){if(c.kind!=="o"||!S.found[c.id])continue;
+ if(S.place<0)return;for(const c of curClues()){if(c.kind!=="o"||!S.found[c.id])continue;
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex(String(S.order.indexOf(c.id)+1).padStart(2,"0")),depthTest:false,transparent:true}));
   sp.scale.set(.2,.12,1);sp.position.set(c.p[0],c.p[1]+Math.min(c.r,.35)*.6,c.p[2]);tagScene.add(sp);}}
 
@@ -602,7 +605,7 @@ $("book").addEventListener("click",toggleBook);
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),tmp=new THREE.Vector3();
 function hit(cx,cy){if(S.place<0||S.loading)return null;
  v2.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(v2,camera);
- let best=null,bd=1e9;for(const c of PLACES[S.place].clues){if((c.kind==="s")!==S.up)continue;
+ let best=null,bd=1e9;const FL=floorOf(PLACES[S.place]);for(const c of curClues().concat(FL.stair&&!S.up?[Object.assign({stairGo:true},FL.stair)]:[])){if(!c.stairGo&&(c.kind==="s")!==S.up)continue;
   tmp.set(...c.p);const sph=new THREE.Sphere(tmp,c.r);const pt=ray.ray.intersectSphere(sph,new THREE.Vector3());
   if(pt){const d=pt.distanceTo(camera.position);if(d<bd&&d<7){bd=d;best=c;}}}
  return best;}
@@ -675,13 +678,13 @@ canvas.addEventListener("pointermove",e=>{mouse={x:e.clientX,y:e.clientY};if(loc
  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;look(dx,dy,.004);drag.x=e.clientX;drag.y=e.clientY;});
 canvas.addEventListener("pointerup",e=>{if(!drag)return;const moved=drag.moved;drag=null;if(moved||S.overlay)return;
  const c=locked()?hit(innerWidth/2,innerHeight/2):hit(e.clientX,e.clientY);
- if(c){openNote(c);return;}
+ if(c&&c.stairGo){goFloor(c.to);return;}if(c){openNote(c);return;}
  if(e.pointerType==="mouse"&&!locked()){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(_){}}});
 
 /* ---------- 루프 ---------- */
 const clock=new THREE.Clock(),fwd=new THREE.Vector3(),right=new THREE.Vector3();let hoverT=0;
 renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
- if(mesh&&!S.loading&&!S.overlay){const sp=(keys.ShiftLeft||keys.ShiftRight?RUN:WALK)*dt;
+ if(mesh&&!S.loading&&!S.overlay){const sp=(keys.ShiftLeft||keys.ShiftRight?RUN:WALK)*dt*(S.spd||1);
   fwd.set(-Math.sin(camera.rotation.y),0,-Math.cos(camera.rotation.y));right.set(-fwd.z,0,fwd.x);
   let mx=0,mz=0;if(keys.KeyW||keys.ArrowUp)mz++;if(keys.KeyS||keys.ArrowDown)mz--;if(keys.KeyD||keys.ArrowRight)mx++;if(keys.KeyA||keys.ArrowLeft)mx--;
   if(mx||mz){const l=Math.hypot(mx,mz),dx=(fwd.x*mz+right.x*mx)/l*sp,dz=(fwd.z*mz+right.z*mx)/l*sp,px=camera.position.x,pz=camera.position.z,inside=blocked(px,pz);
@@ -696,7 +699,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
  renderer.autoClear=false;if(dimT>.05)renderer.render(dotScene,camera);if(dimT<.95&&tagScene.children.length){for(const m of tagScene.children)m.material.opacity=1-dimT;renderer.render(tagScene,camera);}renderer.autoClear=true;
 });
 
-window.__g={confirmPlace,placeInto,openReport,renderReport,drawPortrait,grid:()=>grid,blocked,S,go,hit,camera,openReport,toggleBook,openNote,PLACES,get ready(){return!!mesh&&!S.loading;}};
+window.__g={get mesh(){return mesh},get bounds(){return bounds},confirmPlace,placeInto,openReport,renderReport,drawPortrait,grid:()=>grid,blocked,S,go,hit,camera,openReport,toggleBook,openNote,PLACES,get ready(){return!!mesh&&!S.loading;}};
 if(new URLSearchParams(location.search).has('clean'))document.body.classList.add('clean');
 drawBook();progress();go(0);
 
