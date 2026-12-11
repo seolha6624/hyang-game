@@ -230,6 +230,38 @@ body.clean #bookLb{display:none}
 #pro p.date{color:#4a3828!important;text-shadow:none}
 #pro .skip{color:#e6dcc6;border-bottom-color:#e6dcc6}
 
+/* 경고 화면 */
+#warn{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:24px;background:#0b0705;color:#e6dcc6;transition:opacity .8s}
+#warn.off{opacity:0;pointer-events:none}
+#warn .wbox{width:min(720px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
+#warn .wic{width:64px;image-rendering:pixelated;filter:invert(.9) sepia(.3)}
+#warn h2{margin:14px 0 30px;font-size:26px;font-weight:800;letter-spacing:.5em;padding-left:.5em}
+#warn p{margin:0 0 18px;font-size:16px;line-height:1.7;color:#cbbd9f;word-break:keep-all}
+#warn button{margin-top:22px;font:inherit;font-size:16px;font-weight:700;color:#2b2219;background:url(img_tape.png) center/100% 100% no-repeat;border:0;padding:13px 54px;cursor:pointer;outline:none}
+/* 프롤로그: 두루마리 */
+#pro{background:#0b0705 url(img_pro_bg.png) center/cover no-repeat;image-rendering:pixelated;cursor:default}
+#pro .stage{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%)}
+#pro .stage .pimg{inset:auto;left:16.5%;top:16.5%;width:59%;height:65%;box-shadow:0 0 0 1px rgba(43,34,25,.25);mix-blend-mode:multiply;transform:none!important}
+#pro .stage .pimg.on{opacity:.92}
+#pro .bar{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(980px,calc(100% - 40px));min-height:96px;display:flex;align-items:center;padding:22px 64px 22px 54px;box-sizing:border-box;background:url(img_tape.png) center/100% 100% no-repeat;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+#pro .bar .cap{position:static;transform:none;width:auto;flex:1;padding:0;background:none;filter:none;align-items:center}
+#pro .nx{position:absolute;right:26px;bottom:16px;font-size:18px;line-height:1;color:#2b2219;background:none;border:0;cursor:pointer;padding:6px;outline:none;animation:nxb 1.2s ease-in-out infinite}
+@keyframes nxb{50%{transform:translateY(3px)}}
+#pro .skip{top:18px;right:20px;color:#2b2219;font-weight:700;font-size:14px;border:0;background:url(img_tape.png) center/100% 100% no-repeat;padding:10px 26px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));outline:none}
+#epi{cursor:default}
+#epi .bar{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(980px,calc(100% - 40px));min-height:96px;display:flex;align-items:center;padding:22px 64px 22px 54px;box-sizing:border-box;background:url(img_tape.png) center/100% 100% no-repeat;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6));transition:opacity .6s}
+#epi .bar:has(.cap:empty){opacity:0}
+#epi .bar .cap{position:static;flex:1;padding:0;align-items:center;gap:0}
+#epi p{color:#2b2219;text-shadow:none;font-size:20px;font-weight:600}#epi p+p{margin-top:6px}
+#epi .nx{position:absolute;right:26px;bottom:16px;font-size:18px;line-height:1;color:#2b2219;background:none;border:0;cursor:pointer;padding:6px;outline:none;animation:nxb 1.2s ease-in-out infinite}
+#epi .skip{top:18px;right:20px;color:#2b2219;font-weight:700;font-size:14px;border:0;background:url(img_tape.png) center/100% 100% no-repeat;padding:10px 26px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));outline:none}
+#pro .bar:has(.cap:empty){opacity:0}#pro .bar{transition:opacity .6s}
+
+/* 등장인물 대사용 자막바 (이름표 + ▼) */
+.saybar{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(980px,calc(100% - 40px));aspect-ratio:1720/176;background:url(img_dialog.png) center/100% 100% no-repeat;color:#2b2219}
+.saybar .who{position:absolute;left:5.8%;top:2%;width:13%;height:22%;display:flex;align-items:center;justify-content:center;color:#ece3d0;font-weight:700;font-size:14px}
+.saybar .line{position:absolute;left:4%;right:7%;top:34%;bottom:12%;display:flex;align-items:center;font-size:18px;font-weight:600}
+
 @media(max-width:600px){#intro h1{font-size:30px}#intro dl{font-size:14px}#pro p{font-size:18px}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
@@ -249,15 +281,21 @@ body.clean #bookLb{display:none}
 <div class="veil" id="noteV"><div id="note" role="dialog" aria-modal="true"><div class="ph" id="nPh"></div><div class="stamp" id="nStamp">기록됨</div><div class="tx"><div class="no typed" id="nNo"></div><h2 id="nT"></h2><p id="nP"></p></div><button type="button" id="nX">닫기 · E</button></div></div>
 <div class="veil" id="repV"><div id="report" role="dialog" aria-modal="true"><button class="x" id="rX" aria-label="닫기">×</button>
  <div id="spread"></div><div id="scrollHint">아래로 내려서 이동 ↓</div></div></div>
+<div id="warn" role="dialog" aria-modal="true" aria-labelledby="wH"><div class="wbox"><img src="img_warn.png" alt="" class="wic"><h2 id="wH">경고</h2>
+<p>본 게임은 소설 《향수》를 원작으로 하며, 연쇄 살인 사건을 소재로 합니다.</p>
+<p>폭력 장면을 직접 묘사하지 않으나, 죽음과 신체 훼손을 암시하는 표현이 포함되어 있습니다.</p>
+<p>3D 공간을 이동하는 과정에서 어지러움이나 피로를 느낄 경우, 즉시 플레이를 중단하고 휴식을 취하십시오.</p>
+<p>본 게임은 이용자의 개인정보를 수집하거나 외부로 전송하지 않습니다.</p>
+<button type="button" id="wGo">확인</button></div></div>
 <div id="intro" role="dialog" aria-modal="true" aria-labelledby="inH"><div class="card">
-<h1 id="inH">향의 장부</h1><div class="sub">쥐스킨트 《향수》를 바탕으로 한 수사 게임</div>
-<h2>조작</h2><dl><dt>W A S D</dt><dd>걷기</dd><dt>마우스</dt><dd>둘러보기 (화면을 한 번 클릭하면 마우스가 시점에 고정돼요)</dd><dt>클릭</dt><dd>가운데 점을 물건에 맞추고 클릭하면 단서를 모아요</dd><dt>Q</dt><dd>장부를 들고 내리기 · 들면 향이 점으로 보여요</dd><dt>E</dt><dd>보고서 열고 닫기 · 단서 카드 닫기</dd><dt>Esc</dt><dd>마우스 고정 풀기</dd></dl>
-<h2 class="warnh"><img src="img_warn.png" alt="" class="warn">플레이 전에</h2><p class="small">3D 공간을 걸어 다니는 게임이라 어지러우면 잠시 쉬어 주세요. 소설 속 연쇄 살인을 다루며, 폭력을 직접 보여 주지는 않지만 죽음과 신체 훼손을 암시하는 글이 나와요. 이 게임은 어떤 개인정보도 저장하거나 보내지 않아요.</p>
+<h1 id="inH">향의 장부</h1><div class="sub">파트리크 쥐스킨트 《향수》 원작 수사 게임</div>
+<h2>조작</h2><dl><dt>W A S D</dt><dd>이동</dd><dt>마우스</dt><dd>시점 전환 (화면 클릭 시 시점 고정)</dd><dt>클릭</dt><dd>조준점을 대상에 맞춘 뒤 클릭하여 단서 수집</dd><dt>Q</dt><dd>장부 들기 / 내리기</dd><dt>E</dt><dd>보고서 열기 / 닫기, 단서 카드 닫기</dd><dt>Esc</dt><dd>시점 고정 해제</dd></dl>
+
 <button type="button" id="inGo">시작하기</button></div></div>
-<div id="pro" aria-live="polite"><div class="pimg" id="pA"></div><div class="pimg" id="pB"></div><div class="shade"></div><div class="cap" id="proCap"></div><button type="button" class="skip" id="proSkip">건너뛰기</button><small>클릭하거나 스페이스를 누르면 넘어가요</small></div>
+<div id="pro" aria-live="polite"><div class="stage"><div class="pimg" id="pA"></div><div class="pimg" id="pB"></div></div><div class="bar"><div class="cap" id="proCap"></div><button type="button" class="nx" id="proNx" aria-label="다음">▼</button></div><button type="button" class="skip" id="proSkip">건너뛰기 ▸▸</button></div>
 <div id="end" role="dialog" aria-modal="true" aria-label="수사 기록"><div class="ph"><canvas id="endC"></canvas><div class="cap"><span>No. 25</span><b>100%</b></div></div>
 <img class="bottle" src="img_bottle.png" alt="향수병"><div class="rec"><h2>수사 기록 · 마지막 장</h2><p>향 추출 완료.</p><p>로르 리시, 사망.</p><p>라 나풀 여관, 어젯밤.</p><button type="button" id="endR">이어서</button></div></div>
-<div id="epi" aria-live="polite"><div class="pimg" id="eA"></div><div class="pimg" id="eB"></div><div class="shade"></div><div class="cap" id="epiCap"></div><button type="button" class="skip" id="epiSkip">건너뛰기</button><small>클릭하거나 스페이스를 누르면 넘어가요</small><div class="fin" id="epiFin"><button type="button" id="epiR">처음부터 다시</button></div></div>
+<div id="epi" aria-live="polite"><div class="pimg" id="eA"></div><div class="pimg" id="eB"></div><div class="shade"></div><div class="bar"><div class="cap" id="epiCap"></div><button type="button" class="nx" aria-label="다음">▼</button></div><button type="button" class="skip" id="epiSkip">건너뛰기 ▸▸</button><div class="fin" id="epiFin"><button type="button" id="epiR">처음부터 다시</button></div></div>
 <div id="load"><span id="ltxt">불러오는 중</span><div id="bar"><i></i></div></div>
 <div id="toast" class="paper"></div>
 <div id="nar" class="paper" role="status" aria-live="polite"><p id="narT"></p><small id="narS"></small></div>
@@ -565,10 +603,10 @@ function renderReport(){
 function hintCheck(){const sp=$("spread").querySelector("section:last-of-type");if(!sp)return;$("scrollHint").classList.toggle("off",sp.scrollHeight-sp.clientHeight-sp.scrollTop<8);}
 function placeInto(key,need,id){const pl=PLACES.find(p=>key.startsWith(p.id+":")),c=pl&&id&&id[0]!=="@"&&pl.clues.find(x=>x.id===id);
  const el=$("spread").querySelector(`[data-k="${key}"]`);
- if(S.done[pl&&pl.id]){toast("이미 확인한 문장이다");return;}if(id&&id[0]==="@"){if(need!=="p"){const el2=$("spread").querySelector(`[data-k="${key}"]`);el2.classList.add("shake");setTimeout(()=>el2.classList.remove("shake"),300);toast("이 칸에는 장소가 아니라 단서가 들어가요");return;}for(const k in S.fill)if(S.fill[k]===id&&k.startsWith(pl.id+":"))delete S.fill[k];S.fill[key]=id;S.sel=null;renderReport();return;}
- if(!c){return;}const bi=+key.split(":")[1];if(need==="p")return (el.classList.add("shake"),setTimeout(()=>el.classList.remove("shake"),300),toast("이 칸에는 장소 카드가 들어가요"));const bad=m=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);toast(m);};
- if(need==="s"&&c.kind!=="s")return bad("이 칸에는 향(장부를 들고 모은 것)만 들어가요");
- if(need==="o"&&c.kind!=="o")return bad("이 칸에는 물건(장부를 내리고 모은 것)만 들어가요");
+ if(S.done[pl&&pl.id]){toast("이미 확인한 문장이다");return;}if(id&&id[0]==="@"){if(need!=="p"){const el2=$("spread").querySelector(`[data-k="${key}"]`);el2.classList.add("shake");setTimeout(()=>el2.classList.remove("shake"),300);toast("장소 카드는 넣을 수 없다");return;}for(const k in S.fill)if(S.fill[k]===id&&k.startsWith(pl.id+":"))delete S.fill[k];S.fill[key]=id;S.sel=null;renderReport();return;}
+ if(!c){return;}const bi=+key.split(":")[1];if(need==="p")return (el.classList.add("shake"),setTimeout(()=>el.classList.remove("shake"),300),toast("장소 카드만 넣을 수 있다"));const bad=m=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);toast(m);};
+ if(need==="s"&&c.kind!=="s")return bad("향 단서만 넣을 수 있다");
+ if(need==="o"&&c.kind!=="o")return bad("물건 단서만 넣을 수 있다");
   for(const k in S.fill)if(S.fill[k]===id)delete S.fill[k];S.fill[key]=id;S.sel=null;renderReport();}
 $("spread").addEventListener("click",e=>{const s=e.target.closest(".slip"),bl=e.target.closest(".blank"),g=e.target.closest("[data-go]"),ok=e.target.closest("[data-ok]");if(ok){confirmPlace(+ok.dataset.ok);return;}
  if(s){S.sel=S.sel===s.dataset.id?null:s.dataset.id;renderReport();}
@@ -643,7 +681,7 @@ function epiNext(){if(epDone)return;const P0=EPI[epI];
  $("epiCap").innerHTML="";epL=0;setTimeout(()=>{if(epL===0)epiNext();},1100);}
 function epiStart(){$("end").classList.remove("on","show");$("epi").classList.add("on");epiNext();}
 $("endR").addEventListener("click",epiStart);
-$("epi").addEventListener("click",e=>{if(e.target.id==="epiR"){location.reload();return;}if(e.target.id==="epiSkip"){e.stopPropagation();epiEnd();return;}epiNext();});
+$("epi").addEventListener("click",e=>{if(e.target.id==="epiR"){location.reload();return;}if(e.target.id==="epiSkip"){e.stopPropagation();epiEnd();return;}if(e.target.closest(".bar"))epiNext();});
 addEventListener("keydown",e=>{if($("epi").classList.contains("on")&&!epDone&&(e.code==="Space"||e.code==="Enter")){e.preventDefault();e.stopImmediatePropagation();epiNext();}},true);
 if(/[?&]epi/.test(location.search))setTimeout(()=>{ended=true;S.overlay=true;epiStart();},500);
 if(/[?&]end/.test(location.search))setTimeout(showEnd,500);
@@ -656,17 +694,19 @@ const PRO=[
  {img:"pro/5.png",lines:["장부에는 향의 이름만이 빼곡했다.","장부를 들어 올리자, 보이지 않던 향들이 점처럼 떠올랐다.","이 장부의 주인이 소녀들을 죽이고 있다면, 다음 소녀의 향도 여기 어딘가에 적혀 있을 것이다."]},
  {img:"pro/6.png",lines:["종이에는 꽃 기름 냄새가 배어 있었다.","그라스에서 이 냄새가 나는 곳은 향수 공방뿐이다. 나는 그곳부터 가 보기로 했다.","단서가 하나 모일 때마다, 아직 이름 모를 그 소녀의 모습을 조금씩 그려 나가기로 했다."]}];
 let proI=-1,proL=0,proFlip=false;const SKIP=/[?&](skip|clean|all|end|epi)/.test(location.search);
-function proEnd(){if(!$("pro"))return;$("pro").classList.remove("on");S.overlay=false;setTimeout(()=>{$("pro")&&$("pro").remove();},50);setTimeout(()=>toast("Q를 누르면 장부를 들어요"),600);}
+function proEnd(){if(!$("pro"))return;$("pro").classList.remove("on");S.overlay=false;setTimeout(()=>{$("pro")&&$("pro").remove();},50);setTimeout(()=>toast("Q : 장부 들기"),600);}
 function proNext(){const P0=PRO[proI];
  if(P0&&proL<P0.lines.length){const p=document.createElement("p");p.textContent=P0.lines[proL];if(P0.date&&proL===0)p.className="date";$("proCap").appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add("on")));proL++;return;}
  proI++;if(proI>=PRO.length){proEnd();return;}
  proFlip=!proFlip;const on=$(proFlip?"pA":"pB"),off=$(proFlip?"pB":"pA");on.style.backgroundImage=`url(${PRO[proI].img})`;on.classList.remove("on");void on.offsetWidth;on.classList.add("on");off.classList.remove("on");
  $("proCap").innerHTML="";proL=0;setTimeout(()=>{if(proL===0)proNext();},900);}
-if(SKIP){$("intro").remove();$("pro").remove();}
+if(SKIP){$("warn").remove();$("intro").remove();$("pro").remove();}
 else{S.overlay=true;$("inGo").addEventListener("click",()=>{$("intro").classList.add("off");setTimeout(()=>$("intro").remove(),900);$("pro").classList.add("on");proNext();});
- $("pro").addEventListener("click",e=>{if(e.target.id==="proSkip"){e.stopPropagation();proEnd();return;}proNext();});
+ $("pro").addEventListener("click",e=>{if(e.target.id==="proSkip"){e.stopPropagation();proEnd();return;}if(e.target.closest(".bar"))proNext();});
  addEventListener("keydown",e=>{if($("pro")&&$("pro").classList.contains("on")&&(e.code==="Space"||e.code==="Enter")){e.preventDefault();e.stopImmediatePropagation();proNext();}},true);
- setTimeout(()=>$("inGo").focus(),50);}
+ const wGo=()=>{if(!$("warn")||$("warn").classList.contains("off"))return;$("warn").classList.add("off");setTimeout(()=>{$("warn")&&$("warn").remove();$("inGo").focus();},800);};
+ $("wGo").addEventListener("click",wGo);addEventListener("keydown",e=>{if($("warn")&&!$("warn").classList.contains("off")&&(e.code==="Space"||e.code==="Enter")){e.preventDefault();e.stopImmediatePropagation();wGo();}},true);
+ setTimeout(()=>$("wGo").focus(),50);}
 
 }
 </script>
