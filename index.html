@@ -153,6 +153,35 @@ body.clean>*:not(#c){display:none!important}
 
 #bookLb{position:fixed;left:18px;bottom:14px;z-index:6;pointer-events:none;font-family:"EB Garamond","Nanum Myeongjo",serif;font-weight:700;font-size:13px;letter-spacing:.25em;color:#d6c9ac;text-shadow:0 0 2px #2b2219,0 0 4px #2b2219,0 0 8px #2b2219}
 body.clean #bookLb{display:none}
+
+
+/* 엔딩 */
+#end{position:fixed;inset:0;z-index:62;display:none;align-items:center;justify-content:center;gap:clamp(24px,5vw,64px);padding:24px;background:#0b0705;color:#e6dcc6;opacity:0;transition:opacity 2s}
+#end.on{display:flex}#end.show{opacity:1}
+#end .ph{position:relative;width:min(300px,38vw);aspect-ratio:174/220;background:url(img_frame.png) center/100% 100% no-repeat;image-rendering:pixelated;transform:rotate(-2deg);isolation:isolate}
+#end .ph canvas{position:absolute;left:11.5%;top:8.2%;width:78%;height:71.8%;image-rendering:pixelated;z-index:-1}
+#end .ph .cap{position:absolute;left:14%;right:14%;bottom:6%;display:flex;justify-content:space-between;align-items:baseline;font-size:16px;color:#2b2219}
+#end .rec{display:flex;flex-direction:column;gap:10px;max-width:360px}
+#end .rec h2{margin:0 0 6px;font-size:15px;font-weight:700;color:#b9a78a;letter-spacing:.06em}
+#end .rec p{margin:0;font-size:21px;line-height:1.5;opacity:0;transition:opacity 1.4s}#end .rec p.on{opacity:1}
+#end .rec button{align-self:flex-start;margin-top:18px;font:inherit;font-size:15px;font-weight:700;color:#120c08;background:#e6dcc6;border:0;padding:9px 26px;cursor:pointer;opacity:0;transition:opacity 1s}#end .rec button.on{opacity:1}
+@media(max-width:700px){#end{flex-direction:column}#end .ph{width:min(220px,60vw)}}
+/* 시작 안내 + 프롤로그 */
+#intro{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:#120c08;color:#e6dcc6;transition:opacity .8s}
+#intro.off{opacity:0;pointer-events:none}
+#intro .card{width:min(620px,100%);display:flex;flex-direction:column;gap:18px}
+#intro h1{margin:0;font-size:40px;font-weight:800;letter-spacing:.04em;text-align:center;line-height:1.1}
+#intro .sub{margin:-8px 0 6px;text-align:center;font-size:14px;color:#b9a78a}
+#intro dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15.5px;line-height:1.5}
+#intro dt{font-weight:700;color:#e6dcc6;white-space:nowrap}#intro dd{margin:0;color:#cdbf9f}
+#intro h2{margin:6px 0 -6px;font-size:14px;font-weight:700;color:#b9a78a;border-bottom:1px solid #4a3828;padding-bottom:4px}
+#intro p.small{margin:0;font-size:14px;line-height:1.6;color:#cdbf9f}
+#intro button{align-self:center;margin-top:8px;font:inherit;font-size:16px;font-weight:700;color:#120c08;background:#e6dcc6;border:0;padding:11px 34px;cursor:pointer}
+#intro button:focus-visible{outline:2px solid #e6dcc6;outline-offset:3px}
+#pro{position:fixed;inset:0;z-index:61;display:none;align-items:center;justify-content:center;padding:24px;background:#0b0705;color:#e6dcc6;cursor:pointer}
+#pro.on{display:flex}#pro p{max-width:640px;margin:0;font-size:22px;line-height:1.7;text-align:center;opacity:0;transition:opacity 1.1s}#pro p.on{opacity:1}
+#pro small{position:fixed;bottom:22px;left:0;right:0;text-align:center;font-size:13px;color:#8a7458}
+@media(max-width:600px){#intro h1{font-size:30px}#intro dl{font-size:14px}#pro p{font-size:18px}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -171,6 +200,15 @@ body.clean #bookLb{display:none}
 <div class="veil" id="noteV"><div id="note" role="dialog" aria-modal="true"><div class="ph" id="nPh"></div><div class="stamp" id="nStamp">기록됨</div><div class="tx"><div class="no typed" id="nNo"></div><h2 id="nT"></h2><p id="nP"></p></div><button type="button" id="nX">닫기 · E</button></div></div>
 <div class="veil" id="repV"><div id="report" role="dialog" aria-modal="true"><button class="x" id="rX" aria-label="닫기">×</button>
  <div id="spread"></div><div id="scrollHint">아래로 내려서 이동 ↓</div></div></div>
+<div id="intro" role="dialog" aria-modal="true" aria-labelledby="inH"><div class="card">
+<h1 id="inH">향의 장부</h1><div class="sub">쥐스킨트 《향수》를 바탕으로 한 수사 게임</div>
+<h2>조작</h2><dl><dt>W A S D</dt><dd>걷기</dd><dt>마우스</dt><dd>둘러보기 (화면을 한 번 클릭하면 마우스가 시점에 고정돼요)</dd><dt>클릭</dt><dd>가운데 점을 물건에 맞추고 클릭하면 단서를 모아요</dd><dt>Q</dt><dd>장부를 들고 내리기 · 들면 향이 점으로 보여요</dd><dt>E</dt><dd>보고서 열고 닫기 · 단서 카드 닫기</dd><dt>Esc</dt><dd>마우스 고정 풀기</dd></dl>
+<h2>알아 둘 것</h2><p class="small">컴퓨터의 크롬이나 엣지 브라우저에서 해 주세요. 휴대폰에서는 걷기가 어려워요. 장소마다 30MB쯤 받느라 처음 열 때 몇 초 걸려요. 소리는 없어요.</p>
+<p class="small">원작 소설 속 연쇄 살인 사건을 다뤄요. 죽음을 직접 보여 주지는 않고, 남은 물건과 향만 나와요. 이 게임은 개인정보를 받거나 저장하지 않아요.</p>
+<button type="button" id="inGo">시작하기</button></div></div>
+<div id="pro" aria-live="polite"><p id="proT"></p><small>클릭하거나 스페이스를 누르면 넘어가요</small></div>
+<div id="end" role="dialog" aria-modal="true" aria-label="수사 기록"><div class="ph"><canvas id="endC"></canvas><div class="cap"><span>No. 25</span><b>100%</b></div></div>
+<div class="rec"><h2>수사 기록 · 마지막 장</h2><p>향 추출 완료.</p><p>로르 리시, 사망.</p><p>라 나풀 여관, 어젯밤.</p><button type="button" id="endR">처음부터 다시</button></div></div>
 <div id="load"><span id="ltxt">불러오는 중</span><div id="bar"><i></i></div></div>
 <div id="toast" class="paper"></div>
 <div id="nar" class="paper" role="status" aria-live="polite"><p id="narT"></p><small id="narS"></small></div>
@@ -443,7 +481,7 @@ function openNote(c){S.overlay=true;for(const k in keys)keys[k]=false;const firs
  $("nT").textContent=c.name;$("nPh").style.backgroundImage="url(clue/"+c.id+".png)";
  $("nNo").textContent="증거 No. "+String(S.order.indexOf(c.id)+1).padStart(2,"0")+"  ·  "+PLACES[S.place].name;
  $("nP").textContent=c.t;$("nStamp").style.display=first?"none":"block";$("noteV").classList.add("on");$("nX").focus();}
-function closeAll(){if($("noteV").classList.contains("on"))unlockCheck();$("noteV").classList.remove("on");$("repV").classList.remove("on");S.overlay=false;S.sel=null;}
+function closeAll(){if($("noteV").classList.contains("on")){unlockCheck();if(S.order.length>=TOTAL&&!ended)setTimeout(showEnd,1200);}$("noteV").classList.remove("on");$("repV").classList.remove("on");S.overlay=!!document.querySelector("#intro:not(.off),#pro.on");S.sel=null;}
 $("nX").addEventListener("click",closeAll);$("rX").addEventListener("click",closeAll);
 for(const v of document.querySelectorAll(".veil"))v.addEventListener("click",e=>{if(e.target===v)closeAll();});
 let toastT;function toast(s){$("toast").textContent=s;$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),1400);}
@@ -525,6 +563,26 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
 window.__g={drawPortrait,grid:()=>grid,blocked,S,go,hit,camera,openReport,toggleBook,openNote,PLACES,get ready(){return!!mesh&&!S.loading;}};
 if(new URLSearchParams(location.search).has('clean'))document.body.classList.add('clean');
 drawBook();progress();go(0);
+
+/* ---------- 엔딩: 단서를 모두 모으면 ---------- */
+let ended=false;
+function showEnd(){if(ended)return;ended=true;S.overlay=true;exitLock();closeAll();S.overlay=true;
+ const e=$("end");e.classList.add("on");drawPortrait($("endC"),1);requestAnimationFrame(()=>e.classList.add("show"));
+ const ps=e.querySelectorAll(".rec p");ps.forEach((p,i)=>setTimeout(()=>p.classList.add("on"),2600+i*1700));
+ setTimeout(()=>$("endR").classList.add("on"),2600+ps.length*1700+600);}
+$("endR").addEventListener("click",()=>location.reload());
+if(/[?&]end/.test(location.search))setTimeout(showEnd,500);
+/* ---------- 시작 안내 + 프롤로그 ---------- */
+const PRO=["그라스에서 소녀들이 죽고 있다.","벌써 스물네 명째다.","다음이 또 있을 것이다. 나는 마지막 소녀가 누구인지 찾아야 한다.","그날 아침, 길바닥에서 낡은 장부 하나를 주웠다."];
+let proI=-1;const SKIP=/[?&](skip|clean|all|end)/.test(location.search);
+function proNext(){proI++;const t=$("proT");if(proI>=PRO.length){$("pro").classList.remove("on");S.overlay=false;setTimeout(()=>toast("Q를 누르면 장부를 들어요"),600);return;}
+ t.classList.remove("on");setTimeout(()=>{t.textContent=PRO[proI];t.classList.add("on");},proI?450:50);}
+if(SKIP){$("intro").remove();$("pro").remove();}
+else{S.overlay=true;$("inGo").addEventListener("click",()=>{$("intro").classList.add("off");setTimeout(()=>$("intro").remove(),900);$("pro").classList.add("on");proNext();});
+ $("pro").addEventListener("click",proNext);
+ addEventListener("keydown",e=>{if($("pro")&&$("pro").classList.contains("on")&&(e.code==="Space"||e.code==="Enter")){e.preventDefault();e.stopImmediatePropagation();proNext();}},true);
+ setTimeout(()=>$("inGo").focus(),50);}
+
 }
 </script>
 </body>
