@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>향의 장부 — 공방과 실험실</title>
+<meta name="claude:search" content="18세기 향수 공방과 실험실을 1인칭으로 걸으며 단서를 모으는 디더 그래픽 수사 게임 화면. 손에 든 장부를 펼치면 향만 보이고, 단서를 클릭하면 쪽지가 뜨며, 서류 아이콘을 열면 빈칸이 있는 수사 보고서가 나온다. 오른쪽 위 초상이 진행도를 보여 준다. 탐정 게임, 케이스북 UI.">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=IM+Fell+English:ital@0;1&family=Hahmlet:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a detective's casebook, dusty and warm, 18th-century paper
+   IDEA: the room is the engraving; everything you hold is real paper, leather and brass
+   PICTURE: dithered room full screen; folder, photo, ledger and notes lie on its corners
+   COLOUR: leather #2b1b10, parchment #d8c49c, ink-brown #2a1d12, brass #a8844e, stamp #7c2b1f
+   TYPE: Nanum Myeongjo for text, Special Elite for typed numbers, Nanum Pen Script for hand notes */
+:root{--bg:#120c08;--leather:#3a2515;--leather2:#22150c;--parch:#dcc9a2;--parch2:#c3a878;--ink:#2a1d12;--sepia:#6b4a2b;--brass:#b08d57;--stamp:#7c2b1f;
+ --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .12  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+ --blot:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 -1.6 1.05'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>");
+ --hide:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='h'><feTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='4'/><feColorMatrix values='0 0 0 0 .1  0 0 0 0 .06  0 0 0 0 .03  0 0 0 .7 0'/></filter><rect width='100%' height='100%' filter='url(%23h)'/></svg>")}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--parch);overflow:hidden;font-family:"EB Garamond","Nanum Myeongjo",serif;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c.hot{cursor:pointer}
+.typed{font-family:"EB Garamond","Nanum Myeongjo",serif;font-style:italic}
+.hand{font-family:"EB Garamond","Nanum Myeongjo",serif;font-style:italic;font-weight:600}
+.paper{background:var(--grain),var(--blot),radial-gradient(ellipse at 50% 45%,#e6d6b3 0%,#d6c197 62%,#b89a68 100%);color:var(--ink)}
+.leather{background:var(--hide),linear-gradient(160deg,#4a3019,#2b1b10 55%,#1d120a);}
+/* 장소 이름 */
+#place{position:fixed;top:10px;left:50%;transform:translateX(-50%);padding:9px 34px 10px;text-align:center;white-space:nowrap;background:url(img_place_bg.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;color:#2b2219;filter:drop-shadow(0 2px 3px rgba(43,34,25,.8))}
+#place small{display:block;font-family:"EB Garamond","Nanum Myeongjo",serif;font-style:italic;font-weight:400;letter-spacing:.2em!important;font-size:9px;letter-spacing:.3em;color:#4a3828;margin-bottom:1px}
+#place .rule{display:block;height:1px;background:#1d1510;margin:0 -6px}
+#place .rule+.rule{margin-top:2px}
+#placeName{display:block;font-family:"EB Garamond","Nanum Myeongjo",serif;font-weight:700;font-size:14px;line-height:1.2;letter-spacing:.1em;color:#2b2219;padding:3px 0 2px;filter:url(#worn)}
+/* 서류철 */
+#docBtn{position:fixed;top:14px;left:18px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 4px 6px rgba(33,27,22,.85));text-align:center;color:var(--parch)}
+#docBtn svg{width:78px;height:70px;display:block}
+#docBtn .lb{display:block;margin-top:4px;font-family:"EB Garamond","Nanum Myeongjo",serif;font-weight:700;font-size:13px;letter-spacing:.25em;color:#d6c9ac;text-shadow:0 0 2px #2b2219,0 0 4px #2b2219,0 0 8px #2b2219}
+#docBtn .n{position:absolute;right:-8px;top:4px;min-width:22px;padding:2px 5px 1px;background:url(img_slip.png) 0 0/100% 100%;image-rendering:pixelated;color:#2b2219;font-family:"EB Garamond","Nanum Myeongjo",serif;font-style:italic;font-weight:700;font-size:13px;line-height:16px;display:none;transform:rotate(8deg);box-shadow:0 1px 3px rgba(43,34,25,.8);clip-path:polygon(0 8%,30% 0,62% 6%,100% 0,96% 52%,100% 100%,58% 94%,24% 100%,0 92%,4% 48%)}
+#docBtn,#book{outline:none!important}
+/* 초상 */
+#portrait{position:fixed;top:14px;right:18px;width:124px;aspect-ratio:174/220;background:url(img_frame.png) center/100% 100% no-repeat;image-rendering:pixelated;transform:rotate(2.5deg);filter:drop-shadow(0 4px 6px rgba(33,27,22,.85))}
+#portrait canvas{position:absolute;left:11.5%;top:8.2%;width:78%;height:71.8%;object-fit:cover;image-rendering:pixelated;z-index:-1}
+#portrait .cap{position:absolute;left:14%;right:14%;bottom:6%;display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--ink)}
+#portrait .cap b{font-family:"EB Garamond",serif;font-size:10.5px;font-weight:600}
+.clip{position:absolute;width:16px;height:46px;top:-18px;right:26px;border:2.5px solid #9c968a;border-radius:9px;box-shadow:1px 1px 2px #0008}
+.clip::after{content:"";position:absolute;left:3px;right:3px;top:8px;bottom:-2px;border:2.5px solid #b9b3a6;border-radius:6px;border-top:0}
+/* 장부 */
+#book{position:fixed;left:-18px;bottom:-14px;border:0;padding:0;background:none;cursor:pointer;transition:transform .4s}
+#book svg{display:block;height:min(46vh,320px);width:auto}
+#book img{display:block;height:min(36vh,265px);width:auto;image-rendering:pixelated}#book img.open{height:min(42vh,310px)}
+#book.up{transform:translateY(-10px)}
+#bookKey{position:fixed;left:14px;bottom:calc(min(46vh,340px) + 6px);height:28px;width:auto;image-rendering:pixelated;pointer-events:none}
+#bookKey b{font-family:"Special Elite",monospace;font-weight:400;border:1px solid var(--brass);padding:0 5px;margin-right:4px}
+/* 조작 안내 */
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;background:#efe2c4;border-radius:50%;display:none;box-shadow:0 0 0 1px #0008}
+#cross.on{display:block}#cross.hot{width:18px;height:18px;margin:-9px;background:none;border:2px solid #efe2c4}
+/* 쪽지 */
+.veil{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:16px;background:radial-gradient(ellipse at center,#0a0604aa,#0a0604ee)}
+.veil.on{display:flex}
+#note{position:relative;width:min(840px,94vw);aspect-ratio:594/420;color:var(--ink);background:url(img_card.png) 0 0/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 14px 26px rgba(43,34,25,.9))}
+#note .ph{position:absolute;left:4.8%;top:7%;width:35%;height:63%;background:url(img_clue_temp.png) center/cover;image-rendering:pixelated;box-shadow:inset 0 0 0 1px rgba(43,34,25,.5)}
+#note .tx{position:absolute;left:47%;top:11%;width:38%;bottom:26%;overflow:hidden}
+#note .no{font-size:12px;color:var(--sepia);letter-spacing:.06em;border-bottom:1px solid #6b4a2b66;padding-bottom:8px;margin-bottom:14px}
+#note h2{margin:0 0 12px;font-size:25px;font-weight:800;letter-spacing:.02em}
+#note p{margin:0;font-size:16px;line-height:1.85;font-weight:700;text-wrap:pretty}
+#note .stamp{position:absolute;left:24%;top:65%;width:22.4%;aspect-ratio:420/230;background:url(img_stamp.png) center/contain no-repeat;transform:rotate(-6deg);opacity:.92;filter:drop-shadow(0 0 1px rgba(236,227,208,.6));font-size:0;color:transparent;border:0}
+#note button{font:inherit;font-size:14.5px;font-weight:600;min-height:40px;padding:6px 4px 4px;margin:0;position:absolute;right:19%;bottom:18%;background:none;color:#2b2219;border:0;border-bottom:1.5px solid #2b2219;cursor:pointer}
+/* 보고서 = 펼친 가죽 수첩 */
+#report{position:relative;width:min(1100px,100%,calc((100vh - 24px)*886/560));aspect-ratio:886/560;padding:4.6% 7.5% 8.5% 7%;color:var(--ink);background:url(img_report.png) center/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(0 16px 32px rgba(33,27,22,.9))}
+#report .tabs{display:flex;gap:6px;margin:-4px 0 10px 18px}
+#report .tabs span{padding:6px 16px 5px;font-size:13px;letter-spacing:.12em;border-radius:6px 6px 0 0;color:var(--ink)}
+#report .tabs span.off{opacity:.55}
+#spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6%;height:100%;overflow:auto;position:relative}
+#spread>section{padding:14px 16px 70px;position:relative}
+.rphoto{position:relative;width:150px;aspect-ratio:174/220;margin:18px auto 6px;background:url(img_frame.png) center/100% 100% no-repeat;image-rendering:pixelated;transform:rotate(-2deg);filter:drop-shadow(0 4px 6px rgba(33,27,22,.6));isolation:isolate}
+.rphoto canvas{position:absolute;left:11.5%;top:8.2%;width:78%;height:71.8%;image-rendering:pixelated;z-index:-1}
+.rphoto .cap{position:absolute;left:14%;right:14%;bottom:6%;display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:#2b2219;text-shadow:none}
+.rphoto .cap b{font-size:10.5px;font-weight:600}
+.confimg{width:170px;margin-top:12px;image-rendering:pixelated;transform:rotate(-3deg);opacity:.92}
+#scrollHint{position:absolute;right:10.5%;bottom:6.8%;white-space:nowrap;font-family:"EB Garamond","Nanum Myeongjo",serif;font-size:13px;font-weight:600;font-style:italic;letter-spacing:.04em;color:#2b2219;opacity:.85;pointer-events:none;transition:opacity .3s}
+#scrollHint.off{opacity:0}
+
+.rings{display:none!important}
+.rings{position:absolute;left:50%;top:0;bottom:0;width:0;pointer-events:none}
+.rings i{position:absolute;left:-15px;width:30px;height:12px;border-radius:7px;border:3px solid #8c877d;box-shadow:inset 0 1px 1px #fff8,0 2px 3px #0008;background:linear-gradient(#2a2420,#2a2420) center/100% 2px no-repeat}
+#report h1{margin:0;font-size:28px;font-weight:800;letter-spacing:.08em}
+#report .sub{font-size:12px;color:var(--sepia);letter-spacing:.08em;margin:4px 0 18px}
+.meta{font-size:14px;line-height:2.2}
+.meta div{display:grid;grid-template-columns:5.5em minmax(0,1fr);border-bottom:1px solid #6b4a2b40}
+.meta b{font-weight:700}
+.photo{position:relative;width:170px;margin:22px auto 6px;padding:9px 9px 30px;background:#ece3d0;transform:rotate(-2deg);box-shadow:0 4px 10px #0007}
+.photo canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.photo .hand{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:20px;color:var(--ink)}
+.conf{display:inline-block;margin-top:16px;border:3px solid var(--stamp);color:var(--stamp);padding:2px 12px;font-size:15px;font-weight:800;letter-spacing:.2em;transform:rotate(-5deg);opacity:.8}
+#report h3{font-size:17px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #6b4a2b66;padding-bottom:4px}
+#report h3 small{font-size:12px;font-weight:400;color:var(--sepia)}
+.pl{margin-bottom:24px}
+.line{font-size:16px;line-height:2.4}
+.line .tag{font-size:11px;color:var(--sepia);border:1px solid #6b4a2b88;padding:0 5px;margin-right:6px;vertical-align:2px}
+.blank{display:inline-block;min-width:7.5em;border-bottom:1.5px solid var(--ink);padding:0 8px;line-height:1.5;margin:0 3px;cursor:pointer;text-align:center;font-family:"Nanum Pen Script",cursive;font-size:22px;color:#1d3046}
+.blank.empty{color:transparent}
+.blank.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.slips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;min-height:34px}
+.slip{font:inherit;font-size:13.5px;padding:6px 11px;background:#efe4c9;border:0;color:var(--ink);cursor:grab;box-shadow:1px 2px 3px #0005;clip-path:polygon(0 3%,100% 0,98% 100%,2% 96%)}
+.slip:nth-child(2n){transform:rotate(1.2deg)}.slip:nth-child(3n){transform:rotate(-1.4deg)}
+.slip.scent{background:#e4d3ae;font-style:italic}
+.slip.sel{background:var(--ink);color:var(--parch)}.slip.used{opacity:.45}
+.none{font-size:14px;color:var(--sepia);font-style:italic}
+.travel{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.btn{font:inherit;font-size:14.5px;font-weight:600;min-height:40px;padding:6px 4px 4px;background:none;color:#2b2219;border:0;border-bottom:1.5px solid #2b2219;cursor:pointer;margin-right:14px}.btn::before{content:"→ ";opacity:.7}.btn:hover{color:#4a3828;border-color:#4a3828}
+.btn[aria-current=true]{color:#4a3828;border-bottom:0;cursor:default;position:relative}.btn[aria-current=true]::before{content:""}.btn[aria-current=true]::after{content:" · 지금 여기";font-size:12px;font-weight:500;opacity:.8}
+.redact{display:inline-block;background:var(--ink);height:.95em;vertical-align:-1px}
+.x{position:absolute;right:1%;top:1%;font:inherit;font-size:26px;width:44px;height:44px;border:0;background:none;color:var(--parch);text-shadow:0 1px 3px #000;cursor:pointer;z-index:2}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:var(--bg);font-size:15px;letter-spacing:.1em;transition:opacity .6s}
+#load.off{opacity:0;pointer-events:none}
+#bar{width:min(320px,70vw);height:2px;background:#3a2a1a}#bar i{display:block;height:100%;width:0;background:var(--brass)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:7px 16px;font-size:14px;opacity:0;transition:opacity .4s;pointer-events:none;box-shadow:0 3px 8px #000c}
+#toast.on{opacity:1}
+@media(max-width:760px){#placeName{font-size:13px}#place{top:92px}#spread{grid-template-columns:1fr}.rings{display:none}#portrait canvas{width:80px}#docBtn svg{width:60px;height:54px}}
+body.clean>*:not(#c){display:none!important}
+#report,#note{font-family:"EB Garamond","Nanum Myeongjo",serif;letter-spacing:.01em}
+#report h1,#report h3,#note h2{font-family:"EB Garamond","Nanum Myeongjo",serif;letter-spacing:.05em}
+#report .sub,#note .no,.line .tag{font-family:"EB Garamond","Nanum Myeongjo",serif;font-style:italic;letter-spacing:.04em}
+.meta b{font-family:"EB Garamond","Nanum Myeongjo",serif}
+.btn,#note button,.slip{font-family:"EB Garamond","Nanum Myeongjo",serif!important;letter-spacing:.02em}
+.slip.scent{font-family:"EB Garamond","Nanum Myeongjo",serif!important;font-style:italic}
+.blank{font-family:"EB Garamond","Nanum Myeongjo",serif!important;font-size:15px!important;font-weight:700!important;font-style:italic;letter-spacing:.02em}
+#nStamp,.conf{font-family:"EB Garamond","Nanum Myeongjo",serif;font-weight:700}
+#report,#note{color:#2b2219}
+#spread{scrollbar-width:none}#spread::-webkit-scrollbar{display:none}
+#spread{text-shadow:0 0 2px #ece3d0,0 0 4px #ece3d0}
+#report h1{font-weight:800;font-size:25px;letter-spacing:.06em}#report h3{font-weight:700;font-size:16px;letter-spacing:.04em}
+.meta,.line,#report .sub,#report h3 small,.none,.line .tag{font-weight:500;color:#2b2219}
+.meta{font-size:14px;line-height:2}.line{font-size:15px;line-height:2.1}.pl{margin-bottom:16px}
+.blank{color:#3d3a40!important}.blank.empty{color:transparent!important}
+.photo{width:140px;margin:14px auto 4px}
+#note h2{font-weight:800;font-size:22px;letter-spacing:.04em}#note p{font-weight:700;color:#2b2219;text-shadow:0 0 2px #ece3d0,0 0 4px #ece3d0}
+#note button,#note button:focus,#note button:focus-visible,.btn:focus,.btn:focus-visible,.x:focus{outline:none!important}
+
+/* 보고서 글자 2px 축소 */
+#report h1{font-size:23px}#report h3{font-size:14px}#report .sub,#report h3 small{font-size:10px}
+#report .meta{font-size:12px}#report .line{font-size:13px}#report .line .tag{font-size:9px}
+#report .blank{font-size:13px!important}#report .slip{font-size:11.5px}#report .none{font-size:12px}
+#report .btn{font-size:12.5px}#report .btn[aria-current=true]::after{font-size:10px}
+#report .rphoto .cap{font-size:12.5px}#report .rphoto .cap b{font-size:10.5px}
+#spread{overflow:hidden!important}#spread>section{height:100%;box-sizing:border-box;overflow:hidden}#spread>section:last-of-type{overflow-y:auto;scrollbar-width:none}#spread>section:last-of-type::-webkit-scrollbar{display:none}#scrollHint{font-size:11px}
+
+#spread>section:first-of-type{display:flex;flex-direction:column}
+#report .rphoto{width:auto;height:min(32vh,190px);aspect-ratio:174/220;margin:min(2.2vh,16px) auto 0;flex:0 0 auto}
+#report .meta{line-height:1.85}
+#report .confimg{position:absolute;right:8%;bottom:min(5vh,40px);width:min(22vh,150px);margin:0}
+#spread>section:first-of-type>div[style]{position:static}
+
+#bookLb{position:fixed;left:18px;bottom:14px;z-index:6;pointer-events:none;font-family:"EB Garamond","Nanum Myeongjo",serif;font-weight:700;font-size:13px;letter-spacing:.25em;color:#d6c9ac;text-shadow:0 0 2px #2b2219,0 0 4px #2b2219,0 0 8px #2b2219}
+body.clean #bookLb{display:none}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="worn"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.5" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="c" in2="w" scale="1.6"/></filter></svg>
+<div id="place"><small>현재 장소</small><span id="placeName">그라스 향수 공방</span></div>
+<button id="docBtn" type="button" aria-label="보고서 열기">
+ <img src="img_folder.png" alt="" style="display:block;width:72px;height:auto;margin:0 auto;image-rendering:pixelated">
+ <span class="lb">보고서 · E</span><span class="n typed" id="docN"></span></button>
+<div id="portrait"><canvas id="pc"></canvas><div class="cap"><span class="hand">No. 25</span><b id="pct">0%</b></div></div>
+
+<div id="bookLb" aria-hidden="true">수첩 · Q</div>
+<button id="book" type="button" aria-label="장부 들기"><img id="bkImg" src="img_hand_closed.png" alt=""><svg id="bk" viewBox="0 0 340 300" aria-hidden="true"></svg></button>
+<div id="cross"></div>
+<div class="veil" id="noteV"><div id="note" role="dialog" aria-modal="true"><div class="ph" id="nPh"></div><div class="stamp" id="nStamp">기록됨</div><div class="tx"><div class="no typed" id="nNo"></div><h2 id="nT"></h2><p id="nP"></p></div><button type="button" id="nX">닫기</button></div></div>
+<div class="veil" id="repV"><div id="report" role="dialog" aria-modal="true"><button class="x" id="rX" aria-label="닫기">×</button>
+ <div id="spread"></div><div id="scrollHint">아래로 내려서 이동 ↓</div></div></div>
+<div id="load"><span id="ltxt">불러오는 중</span><div id="bar"><i></i></div></div>
+<div id="toast" class="paper"></div>
+<script type="module">
+import * as THREE from "three";
+import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
+{
+/* ---------- 데이터: 장소와 단서 (글은 단서_클릭설명.md 초안) ----------
+   kind "o" = 장부를 내렸을 때 보이는 것, "s" = 장부를 들었을 때 보이는 것.
+   p = 공간 안 위치, r = 클릭 범위(투명 구). 위치는 손으로 고칠 수 있음. */
+const PLACES = [
+ { id:"workshop", name:"그라스 향수 공방", file:"/_blob/7713c30d1ff27e36f581d4bd308a8029", local:"spz/workshop.zip", start:[0,1.5,0.4], yaw:0, tone:[0.10,0.98],
+   line:["이 공방에서 본 것은", "", "이고, 남아 있던 것은", "", "이다."],
+   clues:[
+   { id:"w1", kind:"o", name:"기름 솥", p:[-0.3,0.75,-3.0], r:.55, t:"큰 구리 솥에 녹은 기름이 차 있다. 흰 꽃이 둥둥 떠 있다. 옆에 긴 나무 주걱과 삽이 있다." },
+   { id:"w2", kind:"o", name:"작은 증류기", p:[-2.43,1.24,-2.65], r:.4, t:"작은 구리 증류기. 불은 아주 약하다. 옆에 술 냄새 나는 병이 있다." },
+   { id:"w3", kind:"o", name:"유리판 선반", p:[2.6,1.4,-2.48], r:.6, t:"유리판마다 하얀 기름이 발라져 있고, 그 위에 흰 꽃이 펴져 있다." },
+   { id:"w4", kind:"o", name:"잠긴 지하실 문", p:[2.05,1.15,-3.9], r:.55, t:"무거운 나무 문에 자물쇠와 빗장이 걸려 있다." },
+   { id:"w5", kind:"o", name:"라벨 붙은 항아리", p:[2.7,2.6,-2.5], r:.45, t:"봉인된 항아리. 종이 라벨에 꽃 이름이 적혀 있다." },
+   { id:"w6", kind:"o", name:"장부", p:[-2.1,0.78,-2.0], r:.4, t:"꽃 이름, 품질, 양이 날짜별로 적혀 있다. 글씨는 모두 같은 사람의 것이다." },
+   { id:"w7", kind:"s", name:"솥 위의 향", p:[-0.3,1.0,-3.0], r:.45, t:"돼지기름의 느끼한 냄새 위로 꽃향기가 무겁게 덮여 있다. 가장자리의 꽃은 이미 향이 다 빠져 아무 냄새도 나지 않는다." },
+   { id:"w8", kind:"s", name:"유리판의 향", p:[2.5,1.6,-2.4], r:.5, t:"뜨거운 솥 냄새와 달리 꽃향이 맑고 달다. 기름에서 나는 향이 꽃에서 나는 향과 거의 똑같다." },
+   { id:"w9", kind:"s", name:"끈으로 묶은 향수병", p:[-0.62,2.03,-3.18], r:.4, t:"밀랍으로 봉하고 끈으로 묶었는데도, 병 가까이 가면 코가 아플 만큼 강한 꽃향이 난다." },
+   { id:"w10", kind:"s", name:"문손잡이의 쇠 냄새", p:[1.7,0.95,-3.9], r:.35, t:"쇠기름 냄새 아래로 차가운 쇠 냄새가 희미하지만 분명하게 난다. 꽃 공방에서 날 냄새가 아니다." },
+   { id:"w11", kind:"o", name:"커다란 체", p:[-1.3,0.6,-2.82], r:.4, t:"기름을 거르는 큰 체. 시든 꽃잎이 엉겨 붙어 있다." },
+   { id:"w12", kind:"o", name:"나사형 압착기", p:[1.35,1.05,1.15], r:.5, t:"나무로 된 무거운 압착기. 밑에 짓눌린 꽃 찌꺼기가 쌓여 있다." },
+   { id:"w13", kind:"o", name:"기름 적신 헝겊", p:[0.98,1.3,1.4], r:.3, t:"올리브유에 젖은 헝겊이 꽃을 감싸고 있다." },
+   { id:"w14", kind:"s", name:"라벨 없는 작은 병들", p:[2.63,1.82,0.98], r:.45, t:"라벨 없는 작은 병들. 하나는 치즈와 식초가 섞인 사람 냄새, 하나는 땀 냄새, 하나는 묽은 우유와 무른 나무 냄새, 하나는 역겨운 입냄새가 난다. 꽃 공방에서 왜 이런 냄새를 만들었는지 모르겠다." }
+ ]},
+ { id:"lab", close:5, name:"후작의 실험실", file:"/_blob/6d60c987826eeac577e8c9ca37ad6aeb", local:"spz/lab.zip", start:[0,1.5,3], yaw:0, tone:[0.10,0.82],
+   line:["이 실험실에서 본 것은", "", "이고, 남아 있던 것은", "", "이다."],
+   clues:[
+   { id:"l1", kind:"o", name:"가문비나무 상자", p:[0,1.3,0.97], r:.6, t:"사람 하나가 겨우 들어갈 만한 나무 상자다. 널빤지 사이에 틈이 거의 없다. 꼭대기의 나무 관이 천장을 뚫고 올라간다." },
+   { id:"l2", kind:"o", name:"옆쪽 이중문", p:[1.14,1.16,0.94], r:.4, t:"상자 옆에 작은 문이 두 겹으로 달려 있다. 사람이 드나들기엔 너무 작다. 물건을 넣어 주는 구멍 같다." },
+   { id:"l3", kind:"o", name:"두꺼운 원고", p:[-2.75,0.95,1.02], r:.4, t:"손으로 쓴 원고 묶음. 땅에서 독한 기운이 올라온다는 그림, 높이 있을수록 좋다는 표가 있다." },
+   { id:"l4", kind:"o", name:"화장 도구", p:[-2.42,0.85,0.44], r:.35, t:"흰 가루 상자, 빨간 색연필, 검은 숯 연필. 얼굴에 쓰는 것들이다." },
+   { id:"l5", kind:"o", name:"빈 그릇 쟁반", p:[2.76,1.04,0.93], r:.4, t:"빈 그릇이 놓여 있다. 수프 그릇, 파이 접시, 빵 부스러기, 빈 포도주 잔, 우유 단지." },
+   { id:"l6", kind:"s", name:"상자 안의 공기", p:[0,0.9,0.96], r:.45, t:"문을 열면 서늘한 바람이 위에서 내려온다. 흙냄새는 전혀 나지 않는다. 안쪽 판자에 옷감 냄새가 희미하게 배어 있다." },
+   { id:"l7", kind:"s", name:"제비꽃 향수 병", p:[3.35,1.8,0.26], r:.4, t:"마개를 열면 제비꽃 향이 아주 희미하게 올라온다. 꽃보다는 뿌리에 가까운, 축축한 흙 같은 단내가 끝에 남는다." },
+   { id:"l8", kind:"s", name:"창가의 손수건", p:[-3.4,2.0,-0.27], r:.45, t:"창문 아래에 걸린 레이스 손수건. 제비꽃 향이 배어 있다. 누군가 창밖으로 던진 것 같다." },
+   { id:"l9", kind:"o", name:"바닥 가죽 통풍구", p:[0,0.35,0.96], r:.3, t:"상자 안 바닥에 가죽으로 된 네모난 구멍이 있다. 위에서 들어온 공기가 여기로 빠져나가게 만든 것 같다." },
+   { id:"l10", kind:"o", name:"멈춘 환풍기", p:[-0.12,3.1,-0.09], r:.45, t:"관에 나무 바퀴가 달려 있다. 손으로 돌리는 손잡이가 있다. 지금은 먼지가 앉아 멈춰 있다." },
+   { id:"l11", kind:"o", name:"맞춤 옷 한 벌", p:[2.77,0.9,3.4], r:.45, t:"새것에 가까운 신사 옷이다. 흰 비단 셔츠, 청색 재킷과 바지, 우단 조끼, 비단 양말. 의자 밑에 붉은 굽 구두가 있다." },
+   { id:"l12", kind:"o", name:"큰 거울", p:[-2.47,1.3,3.89], r:.55, t:"사람 키만 한 금테 거울이다." },
+   { id:"l13", kind:"o", name:"꽃 그림과 마른 치즈", p:[2.8,2.9,1.61], r:.45, t:"꽃과 동물을 섞은 듯한 이상한 그림. 옆 접시에 마른 하얀 치즈 조각이 있다." },
+   { id:"l14", kind:"s", name:"옷에 남은 냄새", p:[2.77,0.9,3.4], r:.45, t:"새 옷감, 벨벳, 구두 밑창의 아교, 싸구려 향수 냄새가 난다. 이상하게도 이 옷을 입었던 사람의 몸 냄새는 전혀 나지 않는다." }
+ ]},
+ { id:"baldini", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
+   line:["이 향수점에서 본 것은", "", "이고, 남아 있던 것은", "", "이다."],
+   clues:[
+   { id:"b1", kind:"s", name:"제비꽃 향기의 물", p:[0.86,1.4,-1.1], r:0.35, t:"왜가리 부리에서 떨어지는 제비꽃 향기의 물." },
+   { id:"b2", kind:"s", name:"히말라야 삼나무 상자", p:[-0.76,1.6,-2.23], r:0.3, t:"히말라야산 삼나무로 만든 상자와 관." },
+   { id:"b3", kind:"s", name:"서랍 속 향료", p:[-0.96,0.96,-2.21], r:0.25, t:"아니스의 씨, 계피, 당밀 시럽, 리큐르 술, 과즙, 사이프러스, 말라가, 코린트 포도주, 꿀, 커피, 홍차, 말리거나 설탕에 절인 과일, 무화과, 봉봉과자, 초콜릿, 밤, 카퍼와 오이와 양파가 든 상자, 마리나데에 담은 다랑어." },
+   { id:"b4", kind:"s", name:"라벤더 주머니", p:[-1.43,1.97,-2.67], r:0.35, t:"라벤더가 들은 방향제 주머니." },
+   { id:"b5", kind:"s", name:"사향 냄새 카펫", p:[-2.86,0.3,-2.98], r:0.5, t:"백 년이 넘도록 방 안을 향기로 가득 채웠던 사향 냄새가 나는 카펫." },
+   { id:"b6", kind:"s", name:"선반 위의 재스민", p:[-3.32,1.94,-0.85], r:0.35, t:"철제 선반 위에 놓인 재스민." },
+   { id:"b7", kind:"s", name:"장미 향의 미약", p:[-2.44,1.69,-0.05], r:0.22, t:"장미 향의 미약." },
+   { id:"b8", kind:"s", name:"발삼 향유 유리병", p:[-2.2,1.69,0.25], r:0.22, t:"안식향이 나는 발삼 향유 유리병." },
+   { id:"b9", kind:"s", name:"포푸리 접시", p:[-0.62,0.89,0.5], r:0.3, t:"포푸리 꽃잎을 담는 접시." },
+   { id:"b10", kind:"s", name:"향수 묻은 손수건", p:[0.48,0.86,-1.36], r:0.3, t:"손수건에 묻은 〈사랑과 영혼〉 향수 냄새. 감귤, 로즈메리, 장미유, 오렌지 꽃, 리메텐, 패랭이꽃, 머스크, 재스민, 포도주 주정, 안식향." }
+ ]},
+ { id:"marais", name:"마레 거리", file:"/_blob/01a585f8d7a6d829a99d746cf9c0ea32", local:"spz/marais.zip", start:[0,1.5,0], yaw:0, tone:[0.10,0.95],
+   line:["이 거리에서 본 것은", "", "이고, 남아 있던 것은", "", "이다."],
+   clues:[
+   { id:"m1", kind:"o", name:"빈 거리", p:[-4.21,0.4,-5.49], r:0.6, t:"길에는 인적이 없었고 건물들은 텅 비어 조용했다. 사람들이 모두 저 아래 강가에서 불꽃놀이를 하고 있었던 것이다." },
+   { id:"m2", kind:"o", name:"좁은 골목 벽", p:[-1.23,1.8,1.2], r:0.5, t:"그곳은 훨씬 더 어두컴컴했으며 팔을 뻗지도 못할 정도로 좁은 골목이었다." },
+   { id:"m3", kind:"o", name:"뒤뜰로 가는 통로", p:[-0.12,1.85,-5.74], r:0.6, t:"야트막한 통로가 뒤뜰로 이어지고 있었다." },
+   { id:"m4", kind:"o", name:"나무 지붕", p:[1.74,2.33,-2.05], r:0.5, t:"담 위로 나무 지붕이 비스듬히 덮여 있었다." },
+   { id:"m5", kind:"o", name:"횃불", p:[4.03,2.47,1.38], r:0.4, t:"비명소리와 함께 횃불이 밝혀졌으며 야간 순찰원이 왔다." }
+ ]},
+ { id:"exec", name:"그라스 처형장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95],
+   line:["이 광장에서 본 것은", "", "이고, 남아 있던 것은", "", "이다."],
+   clues:[
+   { id:"e1", kind:"o", name:"법원 2층 창문", p:[-43.38,4.39,-20.35], r:1.2, t:"재판장은 그르누이를 감방에서 끌어내 법원 2층 창문을 통해 보여 주기로 결정했다." },
+   { id:"e2", kind:"o", name:"방석과 포도주", p:[-30.36,0.56,-31.12], r:0.6, t:"그들은 의자나 받침대는 물론 방석과 음식, 포도주를 싸들고 아이들까지 동반하고 있었다." },
+   { id:"e3", kind:"o", name:"비어 있는 한가운데", p:[-38,0.4,-30], r:1.0, t:"쿠르 광장의 중앙 부분, 바리케이드를 쳐서 막아 놓은 그 자리만 도넛의 한가운데처럼 빈 공간이 남아 있었다." },
+   { id:"e4", kind:"s", name:"바람에 실린 오렌지꽃 향", p:[-34,1.8,-27], r:0.8, t:"그라스의 분지로부터 오렌지꽃 향기가 부드러운 바람에 실려왔다. 날씨는 따뜻했고, 믿을 수 없을 정도로 고요했다." },
+   { id:"e5", kind:"o", name:"경감의 마차", p:[-23.62,0.66,-16.51], r:0.8, t:"드루아트 거리를 따라 두 줄로 된 말이 이끄는 마차가 달려왔다. 경감의 마차였다." }
+ ]}
+];
+const TOTAL = PLACES.reduce((n,p)=>n+p.clues.length,0);
+const DITHER = { height:432, lo:0.18, hi:0.64 };
+const EYE=1.5, WALK=1.6, RUN=3.2;
+const S = { place:-1, up:false, found:{}, order:[], fill:{}, sel:null, overlay:false, loading:false };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- 렌더러 + 디더 ---------- */
+const canvas=$("c");
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false}); renderer.setPixelRatio(1);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(72,1,0.02,200); camera.rotation.order="YXZ";
+scene.add(new SparkRenderer({renderer}));
+const rt=new THREE.WebGLRenderTarget(2,2); rt.texture.minFilter=rt.texture.magFilter=THREE.NearestFilter;
+const post=new THREE.ShaderMaterial({
+ uniforms:{t:{value:rt.texture},res:{value:new THREE.Vector2(2,2)},ink:{value:new THREE.Color("#2b2219")},mid:{value:new THREE.Color("#8a7458")},paper:{value:new THREE.Color("#e6dcc6")},
+   lo:{value:DITHER.lo},hi:{value:DITHER.hi},dim:{value:0}},
+ vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",
+ fragmentShader:`varying vec2 vUv;uniform sampler2D t;uniform vec2 res;uniform vec3 ink,mid,paper;uniform float lo,hi,dim;
+  float bayer4(vec2 p){ivec2 i=ivec2(mod(p,4.0));int b[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5);return (float(b[i.y*4+i.x])+0.5)/16.0;}
+  void main(){vec2 pix=floor(vUv*res);vec3 c=pow(texture2D(t,(pix+.5)/res).rgb,vec3(1.0/2.2));
+   float l=clamp((dot(c,vec3(.299,.587,.114))-lo)/(hi-lo),0.,1.);l=mix(l,smoothstep(0.,1.,l),.6);l=.05+l*.97;l*=mix(1.0,0.5,dim);
+   float q=l*2.+bayer4(pix)-.5;gl_FragColor=vec4(q<.5?ink:(q<1.5?mid:paper),1.);}`});
+const postScene=new THREE.Scene(); postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),post));
+const postCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+
+/* 향 점: 장부를 들면 향 단서 둘레에 떠다니는 흰 점 */
+const dotScene=new THREE.Scene();
+const dotMat=new THREE.ShaderMaterial({transparent:true,depthTest:false,
+ uniforms:{time:{value:0},alpha:{value:0},px:{value:3}},
+ vertexShader:`attribute vec3 seed;uniform float time,px;varying float a;varying float sd;
+  attribute float rad;
+  void main(){float ph=mod(time*.12+seed.y,1.);float th=seed.x*6.2832+time*.15,cp=2.*seed.z-1.,sp=sqrt(1.-cp*cp);
+   vec3 dir=vec3(sp*cos(th),cp*.6+.25,sp*sin(th));vec3 p=position+dir*(rad*2.6+.6)*pow(ph,1.25)+vec3(0.,ph*.4,0.);
+   a=pow(1.-ph,1.4)*1.35;sd=fract(seed.x*7.31+seed.z*3.7);vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=px*(1.+(1.-ph)*.5);gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`uniform float alpha;varying float a;varying float sd;void main(){if(a*alpha<sd*.9+.05)discard;gl_FragColor=vec4(.95,.92,.85,1.);}`});
+let dots=null;
+function buildDots(P){
+ if(dots){dotScene.remove(dots);dots.geometry.dispose();}
+ const pos=[],seed=[],rad=[];
+ for(const c of P.clues){ if(c.kind!=="s")continue; const n=260;
+  for(let i=0;i<n;i++){const u=Math.cbrt(Math.random())*c.r*.7,th=Math.random()*6.283,cp=2*Math.random()-1,sp=Math.sqrt(1-cp*cp);pos.push(c.p[0]+u*sp*Math.cos(th),c.p[1]+u*cp*.6,c.p[2]+u*sp*Math.sin(th));seed.push(Math.random(),Math.random(),Math.random());rad.push(c.r);}}
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("seed",new THREE.Float32BufferAttribute(seed,3));g.setAttribute("rad",new THREE.Float32BufferAttribute(rad,1));
+ dots=new THREE.Points(g,dotMat);dots.frustumCulled=false;dotScene.add(dots);
+}
+function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+ const ih=Math.min(DITHER.height,h),iw=Math.round(ih*w/h);rt.setSize(iw,ih);post.uniforms.res.value.set(iw,ih);dotMat.uniforms.px.value=Math.max(1.,h/ih*renderer.getPixelRatio()*.9);}
+addEventListener("resize",resize);resize();
+
+/* ---------- 장소 불러오기 ---------- */
+let mesh=null,bounds=null;const cache={};
+async function fetchBytes(url){if(cache[url])return cache[url];const r=await fetch(url);if(!r.ok)throw new Error(r.status);
+ const total=+r.headers.get("content-length")||0,rd=r.body.getReader(),parts=[];let got=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
+  $("bar").firstChild.style.width=total?(got/total*100).toFixed(1)+"%":"50%";
+  }
+ const buf=new Uint8Array(got);let o=0;for(const p of parts){buf.set(p,o);o+=p.length;}return(cache[url]=buf.buffer);}
+function unzipStored(buf){const v=new DataView(buf);if(v.getUint32(0,true)!==0x04034b50)return buf;
+ const size=v.getUint32(22,true),n=v.getUint16(26,true),x=v.getUint16(28,true),s=30+n+x;return buf.slice(s,s+(size||buf.byteLength-s));}
+/* 충돌: 눈높이 아래 몸이 지나가는 높이의 점 밀도로 막힌 칸을 만든다 */
+const COL={cell:.1,r:2,min:10,close:7};let grid=null;
+function buildGrid(m,P){const pts=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
+ m.forEachSplat((i,c,sc,q,op)=>{if(c.y<.25||c.y>1.75||(op!==undefined&&op<.25))return;pts.push(c.x,c.z);
+  if(c.x<x0)x0=c.x;if(c.x>x1)x1=c.x;if(c.z<z0)z0=c.z;if(c.z>z1)z1=c.z;});
+ const C=COL.cell,W=Math.ceil((x1-x0)/C)+1,H=Math.ceil((z1-z0)/C)+1,cnt=new Uint16Array(W*H);
+ for(let i=0;i<pts.length;i+=2){const gx=((pts[i]-x0)/C)|0,gz=((pts[i+1]-z0)/C)|0;const k=gz*W+gx;if(cnt[k]<65535)cnt[k]++;}
+ const raw=new Uint8Array(W*H);for(let k=0;k<W*H;k++)raw[k]=cnt[k]>=COL.min?1:0;
+ const blk=new Uint8Array(W*H),R=COL.r;
+ for(let z=0;z<H;z++)for(let x=0;x<W;x++){if(!raw[z*W+x])continue;for(let dz=-R;dz<=R;dz++)for(let dx=-R;dx<=R;dx++){if(dx*dx+dz*dz>R*R+1)continue;const xx=x+dx,zz=z+dz;if(xx>=0&&zz>=0&&xx<W&&zz<H)blk[zz*W+xx]=1;}}
+ const sx=((P.start[0]-x0)/C)|0,sz=((P.start[2]-z0)/C)|0;for(let dz=-4;dz<=4;dz++)for(let dx=-4;dx<=4;dx++){const xx=sx+dx,zz=sz+dz;if(xx>=0&&zz>=0&&xx<W&&zz<H)blk[zz*W+xx]=0;}
+ /* 문처럼 뚫린 곳을 막기: 벽을 크게 부풀려 틈을 닫은 뒤 시작점에서 닿는 방만 걸을 수 있게 */
+ const dil=(src,R)=>{const o=new Uint8Array(W*H);for(let z=0;z<H;z++)for(let x=0;x<W;x++){if(!src[z*W+x])continue;for(let dz=-R;dz<=R;dz++)for(let dx=-R;dx<=R;dx++){if(dx*dx+dz*dz>R*R+1)continue;const xx=x+dx,zz=z+dz;if(xx>=0&&zz>=0&&xx<W&&zz<H)o[zz*W+xx]=1;}}return o;};
+ const CL=P.close||COL.close;const big=dil(raw,CL);for(let dz=-3;dz<=3;dz++)for(let dx=-3;dx<=3;dx++){const xx=sx+dx,zz=sz+dz;if(xx>=0&&zz>=0&&xx<W&&zz<H)big[zz*W+xx]=0;}
+ const room=new Uint8Array(W*H),st=[sz*W+sx];room[sz*W+sx]=1;
+ while(st.length){const k=st.pop(),x=k%W,z=(k/W)|0;for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,zz=z+dz;if(xx<0||zz<0||xx>=W||zz>=H)continue;const j=zz*W+xx;if(!room[j]&&!big[j]){room[j]=1;st.push(j);}}}
+ const roomD=dil(room,CL-COL.r);for(let k=0;k<W*H;k++)if(!roomD[k])blk[k]=1;
+ let n=0;for(const b of blk)n+=b;grid={x0,z0,W,H,blk,ratio:n/(W*H)};}
+function blocked(x,z){if(!grid)return false;const gx=Math.floor((x-grid.x0)/COL.cell),gz=Math.floor((z-grid.z0)/COL.cell);
+ if(gx<0||gz<0||gx>=grid.W||gz>=grid.H)return true;return grid.blk[gz*grid.W+gx]===1;}
+function robustBox(m){const xs=[],zs=[];m.forEachSplat((i,c)=>{if(i%40===0){xs.push(c.x);zs.push(c.z);}});
+ const q=(a,f)=>{a.sort((x,y)=>x-y);return a[Math.floor(f*(a.length-1))];};return{x0:q(xs,.03),x1:q(xs,.97),z0:q(zs,.03),z1:q(zs,.97)};}
+async function go(i){
+ if(S.loading||i===S.place)return;S.loading=true;S.place=i;const P=PLACES[i];
+ $("placeName").textContent=P.name;$("load").classList.remove("off");$("bar").firstChild.style.width="0";$("ltxt").textContent="불러오는 중";
+ try{let raw;if(/claude/.test(location.hostname)){raw=await fetchBytes(P.file);}else{try{raw=await fetchBytes(P.local);}catch(e){raw=await fetchBytes(P.file);}}const bytes=unzipStored(raw);
+  $("ltxt").textContent="불러오는 중";
+  const next=new SplatMesh({fileBytes:bytes,fileName:P.id+".spz"});await next.initialized;
+  if(mesh){scene.remove(mesh);mesh.dispose?.();}mesh=next;scene.add(mesh);bounds=robustBox(mesh);buildGrid(mesh,P);
+  camera.position.set(...P.start);camera.rotation.set(0,P.yaw,0);post.uniforms.lo.value=P.tone[0];post.uniforms.hi.value=P.tone[1];buildDots(P);buildTags();$("load").classList.add("off");
+ }catch(e){console.error(e);$("ltxt").textContent=P.name+"을(를) 불러오지 못함";}
+ S.loading=false;
+}
+
+/* ---------- 손에 든 장부 (접힌 모습 / 펼친 모습) ---------- */
+const BOOK_DEFS=`<defs><linearGradient id="lc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b3a1f"/><stop offset=".6" stop-color="#3a2414"/><stop offset="1" stop-color="#24160c"/></linearGradient>
+ <linearGradient id="pg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cdb487"/><stop offset=".85" stop-color="#e6d7b5"/><stop offset="1" stop-color="#b99c6b"/></linearGradient>
+ <linearGradient id="pg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b99c6b"/><stop offset=".15" stop-color="#e6d7b5"/><stop offset="1" stop-color="#cdb487"/></linearGradient>
+ <filter id="lt"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .35 0" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>
+ <linearGradient id="hand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a10"/><stop offset="1" stop-color="#120a05"/></linearGradient></defs>`;
+const BOOK_DOWN=BOOK_DEFS.replace("</defs>",`<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c79a70"/><stop offset="1" stop-color="#8a5f3e"/></linearGradient>
+ <linearGradient id="sleeve" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a1d"/><stop offset="1" stop-color="#17100a"/></linearGradient></defs>`)+`
+ <g transform="translate(40 30) rotate(-10 150 140)">
+  <path d="M60 40 L214 30 L222 252 L68 262 Z" fill="#d9c49a"/>
+  <g stroke="#a88a58" stroke-width="1">${Array.from({length:16},(_,i)=>`<path d="M${214+i*0.5} ${38+i*13} l7 0"/>`).join("")}</g>
+  <path d="M50 38 L208 26 L216 250 L58 262 Z" fill="url(#lc)" filter="url(#lt)"/>
+  <path d="M50 38 L64 37 L72 260 L58 262 Z" fill="#1a0f07"/>
+  <path d="M76 52 L198 43 L205 236 L83 245 Z" fill="none" stroke="#8a6a44" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M160 28 L174 27 L182 250 L168 252 Z" fill="#2a190d"/>
+  <rect x="96" y="96" width="62" height="34" fill="#cbb185" transform="rotate(-3 127 113)"/><path d="M104 108h44M104 117h30" stroke="#4a3220" stroke-width="1.5" transform="rotate(-3 127 113)"/>
+ </g>
+ <path d="M0 300 L0 176 C30 182 70 206 104 238 L140 300 Z" fill="url(#sleeve)"/>
+ <path d="M86 226 C96 216 112 214 122 222 L132 236 C118 232 104 236 94 246 Z" fill="#d8c8a6"/>
+ <path d="M104 262 C100 236 112 224 128 226 C150 218 170 214 186 218 C196 221 196 232 186 236 C170 240 154 244 142 252 C134 262 120 276 104 262 Z" fill="url(#skin)"/>
+ <path d="M178 220 C184 219 190 222 190 228" stroke="#6a452a" stroke-width="1.6" fill="none"/>
+ <path d="M150 232 C160 230 168 231 174 233" stroke="#7a5236" stroke-width="1.2" fill="none" opacity=".7"/>`;
+const BOOK_UP=BOOK_DEFS.replace("</defs>",`<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c79a70"/><stop offset="1" stop-color="#8a5f3e"/></linearGradient>
+ <linearGradient id="sleeve" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a1d"/><stop offset="1" stop-color="#17100a"/></linearGradient></defs>`)+`
+ <g transform="translate(10 40) rotate(-6 160 130)">
+ <path d="M10 46 L150 34 L300 46 L306 232 L150 224 L4 232 Z" fill="url(#lc)" filter="url(#lt)"/>
+ <path d="M20 52 C70 44 120 42 148 46 L148 216 C120 210 70 212 18 220 Z" fill="url(#pg)"/>
+ <path d="M152 46 C190 42 240 44 290 52 L292 220 C240 212 190 210 152 216 Z" fill="url(#pg2)"/>
+ <g stroke="#3a2a1c" stroke-width="1.3" fill="none" opacity=".75">${Array.from({length:12},(_,i)=>{const y=70+i*12;return `<path d="M34 ${y+2} q10 -3 20 0 t22 0 t20 0 t${18+(i*7)%20} 0"/><path d="M168 ${y} q10 -3 20 0 t22 0 t${20+(i*5)%16} 0 t18 0"/>`}).join("")}</g>
+ <g fill="#8c877d">${[66,108,150,192].map(y=>`<rect x="140" y="${y}" width="20" height="7" rx="3.5"/>`).join("")}</g>
+ </g>
+ <path d="M0 300 L0 176 C30 182 70 206 104 238 L140 300 Z" fill="url(#sleeve)"/>
+ <path d="M86 226 C96 216 112 214 122 222 L132 236 C118 232 104 236 94 246 Z" fill="#d8c8a6"/>
+ <path d="M84 266 C80 240 92 228 108 230 C126 224 144 220 158 224 C168 227 168 238 158 242 C144 246 132 250 122 258 C114 268 100 280 84 266 Z" fill="url(#skin)"/>
+ <path d="M150 226 C156 225 162 228 162 234" stroke="#6a452a" stroke-width="1.6" fill="none"/>
+ <path d="M124 238 C132 236 140 237 146 239" stroke="#7a5236" stroke-width="1.2" fill="none" opacity=".7"/>`;
+function drawBook(){$("bk").style.display="none";$("bkImg").src=S.up?"img_hand_open.png":"img_hand_closed.png";$("bkImg").classList.toggle("open",S.up);}
+
+/* ---------- 초상 (진행도). 임시 그림: 실루엣을 그린 뒤 찾은 만큼 점이 드러남 ---------- */
+const PW=96,PH=120;/* 로르 초상 (밝기만, 96x120) */
+const LAURE="AwMDAwMEAwMCAgMDAwQFBAUFBAQFBQQFBQUGBgUFBQUFBQUFBQYFBQUFBQUFBQUFBQUFBQUGBwcHCAgICQkJCgwMCQkICQkJCQkKCwsMDAwNDAwMCgkICAgJCQkKCwwMAwMEBAUCAgICAwMCAwQEAwQEAwUEBAUFBQUGBgcFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUGBgYHBwgJCQkJCQsNCgkICQkJCgoMCwoLCgkJDAwMCwsJCAkKCQkKCgsMAwQDAwIBAQMDAgECAgICAgMEBAUFBQUHBwUGBgUFBQUFBQUFBQUFBQQFBQUFBQUFBQUFBQUGBQYGBwgJCQkKCgoKCAcICQsKCgoLCwsLCgoKCgkJCQkJCQsMCgoJCQsLBQUFAgICAwMDAgIDAgICAgQEBAUFBQcHBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQYIBwcJCQkJCQoLCgoKCQgJCQkJCgoKDAwMDAoJCwsJCQoKCgsLCgkJCgoLAwMDAgICAwICAwQDAgICAgMDBQUFBgYFBQQFBgUFBQUFBQUFBQUFBQUFBQYHBgUGBwYGBgcHBwkJCAkKCgoJCQkJCQkLCwsJCQoLDA0MDAoKCgkJCQoLDAwLCgkKDAwLAwMCAwICAwMDBQMCAwMDAwQEBQUFBQUEBAUFBQUFBQUFBQUFBQUFBQUGBgcHBgcHBgYHBwcICAgICAkJCQoKCQkICQkJCwsKCQoLDAwMDAoKCQkJCgoKCwsMCwsMDAwMAwMDAwICAwMFBAMDAwMDAwMFBQUFBQUFBQUFBQUFBQUFBQUFBQQFBQUFBQcHBwcHBwcHBwkJCQoJCAkLDQ0NDAoJCQkJCQoKCgsMDAwMDAsKCgkJCgoLDAsLDAwMDA0MAwIDAgMDAwUFBAUDAwMEBAUFBgYGBQUFBQUFBQUFBQUFBQUFBQUFBQUFBwcGBwcICAkHCQsLDAkJCQkJCgwNDQ0MDAwLCgsLDAwNDAwLCwwLCQoJCgsMDAwNDAwMDAwKAgIDBAQEBQUDBQQDBAMEBQUFBgcFBQUFBQUFBQUFBQUFBQUEBQcIBwYHCgsJBwcICQkODggGBQUGBwkKDAsLDQ4NDAwMDAwMDA0ODAwMCwwMDAoLDAwMDAsMDQ4MDAoKAgIEBQQDBAQEAwQDAwMFBQUGBgYGBgUFBQYGBQUFBQUFBQQFCAcHBwYFBQkNDAkIBwoRCQkKDQwIBQUGCQkMDxEPDg4MDAwMDA0ODQwMCwwMCwwLDAwMCwoLDAwMDAsKAgMEBQQEAwQDAwUEAwMFBQYHBQUFBQUFBQUEBQUFBQUFBQUIBwYGBgkTFxYXGBoVDREYHRocHxcNCQcFBQUFBwwPERAODg0NDQ4PDAwMDQwLCwsKCgwNDAwNDA0MCwsMAgMEAwMDAwMDBAUDAwMFBgYFBgUFBQUFBQQFBQUFBQUFBQgIBwkKEyMyNSsgIiMYHS00MSoiHRoVDggGBAMDAgQHDA4ODw4ODg4QDg0MDAwMDAsKCgwNDQ0ODg4ODAsMAgIDAwMDBAMEBQUDAgMEBQUFBQUFBQUFBQUFBQUFBQUFBwkHDBUlMTMmGBQMChMVGTA5OTkzLCkmHRUOCgYFAwIDBQoODxAPERAQDw4ODAwMDAwMDAwODg4ODg4ODQsMAwIEAwMDAwMFBQMDAwMDBQUFBQUFBQUFBQQDBAQFBQUGCw0XIjRBPS4cDAoLERQTJ0NEPzQjHBUQDg8PDwwHBQMCAgQJERIQEhMSEQ8PDg0MDAwMDQ0ODg8ODg4ODgwMAwMDAwMDAwUFAwMDAwMEBQUFBQUFBQUFBAQEBAUFBQYICg4aNkA1JxQJBwkWHBYmNDUzLSITDg8MBwYHCQwJBQICAgIDCRERERQTEhIQDw4NDg4NDQ4ODQ4ODg0ODgwNAwMDAwMDBAQDAwMDAwQEBAUFBQUFBQUFBAUDBQUFBgkJDBMtRjsxIAoHCxksGiAuOUA9PDgrGQ0MCgkHBQYHBwUCAQECAwkRERMUExIRDw4ODw8ODQ4ODg4ODQ0NDg0LBQMDAwUEBQQDAwMDAwQEBQUFBQUFBQUFBAQFBQQGCwwTJj1QRCURCQgOJUQmDhEnSFJMPywlJRcOCwgHBgUFBQUFAQEBAgMJEREUFBMSEA8PDQ8PDw4PEREQDw4ODgwLAwMDAwMEBAQDAwQDBAQFBQUFBQUFBQUEBAUFBQYJDBIUHTlOTDYUBwsYSD0gJyc5RUA7NSMPDRERDgsHBAQDBQIFAwECAQEDDBETFBMTExEREA8PDw0ODxEQEQ4ODgwMAwMDAwMEAwMDAwQDBAUFBQUFBQUFBQMFCAUHBgkLCwwYLkVNQCALCRozUjIiPE5GPzAfEg0LCAgHBwsKBgICAgMBBQMCAgEBBQwPExUUExMRExEQDw4NDg8PEA4ODg0MAwMDAwQFBAMEAwMEBQUEBQUFBQUFAwUIBQcMCwwNEBw4TE01GQwKDhpIYicpRVtmTjYjEQgFBQQEBQQFBwQBAQEBAQMDAgEBAQUODxMVFBMTEhIQEQ4PDg4PEhAODw4NAwMDBQUFBQQDBAQFBQQFBQYFBQUFBAUEBgoMEhIdLTFDUk4zGRMUHz9jXjMrP0lZVkAqFQsIBQMCAgMDAwQCAAABAAABAwIBAQIHDhATFhMTExMSEREQDw8QERAPDw4OAwMEBQQEBQMEBQQFBQQFBQUFBQUFBQcFBw4ODhgYGTBOVk40GBMWKVp/YkEpHRotOTY9Mx0QCQcGBAEDAwQEAQAAAAAAAgIBAQEBDBISExQTExQTExIRExIQERIREA8OAwUFBQQEBQUFBQUFBQUFBQUFBQUEBgcJDg0HCAwRICcrMDEqKScyTWiTcmNJPzglGhUYJzUlDQcGBgMBAQEDBAEAAAAAAAMBAAEBAxIRExUSExMSExITExERERISERAOAwUFBAQEBAUEBQUFBQUEBQUFBAUFBwkODgcGECU9MxoZGiM7TVdmbXuUnYV7aWBMNBkODBMtKQ4FBQMBAQECAwICAQAAAAECAAAAAQsTEhYTExQTExISEhERExMTEhAQBQUFBAMDBAQFBQUFBQQFBQUEBAUFBw4QCgkjTVYfCxcrPWOGk5CFk6ivuKWZkYWEcVdBKxMTJiUOBQUCAAIDBQYDAQEBAAABAQAAAAQSDxYUFBUTExMRExMTExISExIRBQYFBQMEBQUFBQUFBQUFBQUEBQUGBxAMCiNIVh0DGDhokKqorrnEz9fh28m/u6+jnpB5WzscHScgCQQFAAEAAgUGBQIBAAABAQEAAAEMDxQVFRQVFBMTExMSEhARExEPBQYFBQUDBQUFBgUFBQQFBQUFBQYFCw4IFkZORAgRNHrA3NjW2OPv9vr59OnY0dbRycCoiG5GMS4gEQUCAgAAAAECAwQCAQABAAEAAAAGDxMYFhUUFhQUFBMQERASExAQBQUFBQUFBgUGBQUFBQUFBQUFBgUHDAkJKT1NRQ8qecnl6u/w+f////////bv6OLb18/BoHdsUDUpEwkCAQIBAQAAAAABAQEBAQAAAAADDBMZGBcVFRYUFBQREhMTExMRBQUFBQUFBQUFBQUEBQUFBQUFBQUKCwkOIyZGJyBtv97t9Pb8///////////58+rl28/HtYhyYkEnEwwHAQEDAwMCAQECAQECAQAAAAABChMWGBkaGRcYFxQSExMSExMSBQUFBQUFBQUFBQUFBQUFBQUFBwUKCwsUGBc1Gkql1ujz+v/////////////9+e3j2MzAuaZ9XlIsFwsKBAABBAUJBwUFBAMCAgAAAAABCRQWFhgYGhgZFxMTEhITExMSBQUFBQUFBQUFBQUFBQUFBQYIBgcKCw4WDhMjJXTH2+n0+v/////////////9+u/b08m8sKOQY1Y8Jw8JCAMCAwUHBwcHCQgDAgIAAAAABg8SFRcYGhgVFhQUEhMWExIRBQUFBQQFBQUFBQUEBAUFBQcHBggKCRMWCBQdNpDX4enz+v/////////////29OXX0MW5r5uReVpNPSMKCAYGBQMFBQUKEg4FAQEBAAAAAQQHDRcaGRgXFxMTExMUExEQBQUFBQQFBQUFBQUFBAUFBQYJBwcIDxYPBRMdWrPY4ujv+vz//////////fz07eHWz8G4sKKUkXtoQT8fCwkKDA0JCgwMCwoMCgUCAQAAAAMFBxEcGRgXFRYUExMTExEPBQUFBQUFBQUFBQUEBAUFBQYIBgwQGBoMCBMqiMvY4unv+vz////////9/fnw6OLWzMS7s6aemJOKWzMxGg4NDxIMDxELCwcEBwoFAQAAAAIFBAsaGRgYFxYUExMTExEPBQUFBQUFBAUFBQUEBAUFBQYJDBEXIxwLDhZEuNbY3urv+f3///////39/Prz6ePWz8S8tK6lnZiRekgyKRUQCQkMCQYFBQYFAwMFAQABAQEDAwUUGhkZGBcVFBMTExMPBQUFBQUFBQUFBAUFBAUFBQUHER8qIBIJFBxny9bc6O3w+f3//////fz8+vz26uLX0MS8tbOlnp2NeV48LhwPCwMBAgIBAQEBAwEBAQEBAAIDAgMKFhoZGRcWFRQUFBMSBQUFBQUFBQUFBQUFBQUFBQUHDBYVFRARGRqAz9bi7e/w+v///////P39/P368OPbz8S8tbCmnpmIcVZFMh8RDQgBAQIAAAECAQECAgEAAAEDAQMLDhcYGRcXFhQVFBQSBQUFBQUFBQUFBQUFBAUFBAcJCRERExEgExiLzNfj7e/w+f////39+fT6/Pz67+Pez8G/tbCwpZOFbVJBOCcUDAoFAQEBAAAAAAAAAAABAAABAQMHDQ4YGBcWFxYYFxYTBQUFBQUFBQUFBQUEBAQEBQsFCQwPEx0pChmRy9vp7fT59vb29vTz7ert7/Dt49vc0MTJy8S/s52EaU09MzEgEQoIAgEAAAAAAAAAAAECAAABAQUIDwwVFhYXGBYZGhgVBQUFBQUFBQUFBQQEBQUEBwgFBw4OHx8dBxiZ0+Hp8/n57+Xi4+Xl4uLi4eHb19bWzMC5tK+ooKORbUo1LjEqHA4HAwEAAAAAAAABAQICAAABAAUIDg4TFhYXGBgXGRgWBQUFBQUFBQUFBQQFBQQFBwcEBgoVJRYUBRiotKKjqK+wwczQ0dbY2NfT0MvAs6WThnRmWldkbGdycVQ0LC0tJRMHBAEAAAAAAAEBAQQFAQABAAUHDBAVFxUXFhcWGBkWBQUFBQUFBQUFBQQFBQUFBwcFBwwcIxIRAxqGgI6AYlVRWneWvMvQ0MzHwLCRbUk6NjI1NExiYFE/NTs5KywxKx0HAwEAAAICAgMFCgoHAQABAQMEDREWGRcYFxcYGRgWBQUFBQUFBQUFBQUFBQUFBgcFBw4aHxALAxd6rrmqhmNWUlZpkLvLz8e8sJNiRDIrKzNKbH+IgXFZNiMnKyswLCUPBAEAAQEDBwgLDAoFAgEBAAEFDBMYGhkaGRgXGRgWBAUFBQUFBQUFBAUFBQUFBQcFBwwSFAwHBR2jwLu1r5uEcm5te6bFzMe1nn1KODQ8VGl7gXp0dmdZRjIjIyktMCkaCAEAAAABAwYHBwUDAgEBAAIHDxkcGhoaFxkXGBkXBAUFBQUFBQUFBQUFBQUFBQUHBwoNDAkHBRmRnZZ7iJSGcWh2eaLQ1s+5mGI1MkpaTlt6kH1VPEREOC4nIyUuMSsdDAMAAAABBAYFBQQCAgEAAAQLFhwdGhoaGhoYGBgXBQUFBQUGBQUFBQUFBQUFBQUGCQoMCwcJBxeAe1aKjoRnZmNWbpDT6uLEjUMlOF5IbZCAdmhjQSAtMSUnIyMxMzAiEAkAAAEBAQQDBAQCAQAAAQQRGB0dHRwaGhoYGRgXBAUFBQUGBQUFBgYFBQUFBQUGBwkLDgsTCSCQZE44KhcXABdNaYXF//rJdi4fO1d7Z1EnDgAFHSUcMiUjIyozNDMnFQkBAAACAgICAwIAAAAAAQMTGh0dHR0aGhoaGRgYBQUFBQUFBgUHBwYGBQUGBQUGBgkKDBMaCSyoWic0kSsIAxw/dLTB//3AYyojWoBOcdFBAgIODgwTIyMgMzs5NjQnHQkCAQIFBQUDAAAAAAAAAQIMGh0dHR0cGhoaGhgYBQUFBQUFBgUGBwUGBQUGBQcGBgoKDB0VCzm/kG57rm0jKk5ohujJ+fSzWzE/pm1iq9iOHx0lNSAOIzBFYFdGOTMpHQwCAgQGBwcHAwEAAAAAAQMFGB0dHR0dGhoaGhcWBQQEBQUFBgUGBwYFBQUFBgYHCQoMICcaDEPX25iBmaiQgY2q5dzQ+uOeV0RVi8S8qK+ogFlgUioiPFt6iHJROzInHA4EBAUGBwcFBQMBAQAAAAQBEB0dHR0cGhoaGBYWAwMFBQUFBQUFBwYFBQUFBgYHBwgTKywcC0ze3sWglIZ7fYSw4tzT9NeOUldpirywnpN/cWZJMjpVbHKBhH1XPTEqHA8GCQYFBwgHCAIBAQEAAQQDDBodIB0cGhwZFhYWBAMFBQUFBQUGBgUFBQQFBwgHCAsTKSMZDlDh4tHLtKurucfh89bX/cd2VGJ0lsTQv7SolHtocYaUnZiRf3RWOSspHA4JDAkGDBcMCgEAAQAAAgQGDRkdHR0dHBoaGBUWBQQEBQUFBQUHBgUFBAUFBwoJCQkWJxkVD1Xi5eHb19jb1uX54s/i/7hkVmNwjrjX0cfMzMG8ubvAv7SdgGZNNCcnHQ0QDgkJCRUTDgEAAAACBQcNEBwdHR0aGhoaGBYWBQQEBQUEBQUFBQUFBQUFBgcJBwkgFhESDlnc5eji29zi8/rq2Mzp86hiUl5uiqvJ3NjRz8/Qy8zQybOWdlZAMCcnHw4ZGgkLCxETCwEAAAEFBRMODx0dHRwaGhwZFhYVBQUFBQUFBQUFBQUFBQUFBQUHBhQiDg8PD1TT3uLj6u35//Ti08zp4ahyV11thKPB1uHi4d7c19DLtaKIaUo2KSYrHxQiIgsODBAVDgIAAAADDhkLFB8dHRwcHBwZFxYWBQQFBQUFBQUGBQUFBAUFBQUGChgWDgwOEUbM09vj7fD09vDezMze0a57VE5ge6LE09ji5eXc0MS4oI12WUAuJyctIB0iDgkLEhwQCQUBAgUOHRYLGh8dHRwdHBoYFxYWBAMFBgYFBgUHBQUFBAUFBQUFChMSDAwMEDW5y9Hb4u3w8Onexc/Yy696QTE8cKXE1tvY1tbQxLimi3tmSjQnJiwtJiMWBxwgHxoJBAQCBQwXGAwNICAfHRwaHRoXFhYXBAQFBwYFBQYFBQUFBQUFBQcFCQ4ODA8OEyCWx8zY3unp6OnTxO39xah9QUBETaPE1tjX0c/FtaqUgHFZPSwlKS0wLCcdHSwjGhUBAwUGDAkNExEZIyAgHxwdHRwYFxYVBQUFBQUFBgYFBQUFBQUFBQcFCAwMDhAZExRywMXT2OLi4eLHxfP2xZNZOFFdNIjH1tfX0cW8r6CLemJINSkmKiwuMicgJyYfHQUAAwcHDxkdIBwiIB8gHRwfHRwaGBUUBQUFBQQFBgUGBgUFBQUFBQUGBwoLDxoaFA9JucDM09ve3Nu4mMC4i0AqLT1DJlvH0NHQy7+vopSAaVE7MCcnKywyMyUjIiMiBwABBQwKDh0iIiMiIB8fHB0dHRwcGRQUBAQFBQQFBgYFBgUFBQUFBQYHBwcMDCogDg4po8HFz9jc2N6/RHBuPScZDx80GD2/0MzHwbilloVxWkY0KiYqLDE1LSMwMSoLAAABCRAJEhkdJicjICAgIB0dHR0aFxQUBAMFBQUFBgcFBgUFBQUFBQUGCAcJDCAnDA0VgMHEy9bY2+L2jTlBPCwTChQgDDurzMnBuKuejXlnUDwuJycpLjQ5JRknIwoAAAACDAsIEhwcJyclHyAjIyAdHR0ZFRQVAwMDBQQEBQcHBwUGBQUFBQUFBwkICxQaDwwOWrnBy9DW2Or09KugYiwgHRUQJmCdwMe/r6CRhHFaRTUsJycrMjY1GgcAAAAAAAACCgYIDiAiIyYlIyIjIiIdHRoaFhUUBAQDBAQEBQYHBwUHBQYGBQUFBQkJCA0ZDg0MOKu8xMzT3u3t6vPqnW1XNTVDZIWitMC4qJmLe2dSPzMrJyktMzgyGQMAAAAAAAAGBgIJDh0jIyUjIyMjIyIdHxoZFhYUAwMDAwMEBQUHBQYHBgYGBQUFBQcKCgcPEA0NHZG4wcnT4eXp7fDvr7S0gHl/hpimq7CvopCEcV1NPTIsKiswNDktFwEAAAAAAAUGAgEGDxkiIyUjIyUjIyIgHRoZFxUTAwMDAwQFBQUFBgcIBgUFBQUFBQYJCgcKEQ0MDmm1wMfQ29zi6u3oz9vepqCbk5miop6blouAbVZIOzQwLCwxNjgnEwEAAAAABQUBAQEEExMfIiUmJSMiIB8gGhgZGBUUBAMCAwMEBQYGBQcIBQUFBQUFBQcICQcKDwwMCT+uu8DJzM/h26KOsKZxboSLhoWIkJOKjYh6Z1JEOzgzLC0zOTQjEgAAAAABAwABAQEDCQ4aIyUjIyMdHBwaGhgYGBQTBAICAwMDBQYGBQcHBgUFBQUFBQcHCQgMDgsKCR+UucDFq3mFXUBAUDsrLicqOkZGWXp/gYRyXlBFPTkzLjE4Oi0jDgAAAAADAAABAQIEAgMOGiMlIyMdGhoaGhkXFxUTAwMCAwMDBQUFBgcGBgYFBQUFBQcHCgkRDQoJCw5otbnAlk09OUlBLh0cHRwVFRIMGWeFe3doVkxDPDk0MTQ5OSclCgAAAAABAAAAAQEBAwADERYfIx8fHRkaGBcYGBMTAwQCAgMDBAUFBQcHBgYFBQUFBQYJCRUYCQkJCwsxorO5r8XRk5G0k4CTjmNORkVNbZ2WgXJiUUU/Ozg1NTo8MycmBwAAAAAAAAAAAQEAAwMBCBQXHCAdGhoZGBYXFxQTAwQDAwMDAwUFBQYGBgUFBQUFBQcHECoTCAoJCgwRbK6uuNPPpXt7jaCYfVZJTlpuiJmUhG1XSkQ/Ozg2OTw7LSwmBgAAAAAAAAAAAQEBAwUCAwkTGR0fHBoaGhcXFxMTBAMDAwMDBAUFBQUFBQUFBQUFBQgHGh0JCQkJCQwLKpuutLu7tYtjVlZRSENBQ1Fpd3qAdmZQRkM9Ojg8QUA0LDAlBQAAAAAAAQABAQIBBAYFAwUJFx0fIBoaGhgZFRMQAwMDAwMDBAUFBQUFBQUFBQUFBQcLFgkICQkJCQoMDl2urrOvr5tsQzo4O0ZGSV5pZ2ZsbF1OREA9OjxDRjswLjAjBQAAAAAAAAEBAQIBBAcFBQcODhkdIB0aGRgaFhMTAwMDAwMDAwMFBQUFBQUFBQUFBQcODQcICgkJCAkMDRqEsLW0r7SolJiZjn12cHBpY2ZoZFdKQz87QEVJQDMyLi4iBQAAAAAAAAECAAICBAcDBggREg8aHSAcGRcaFxQTAwMDAwMDAwMEBAUFBQUFBQUFBwkOCQcIBwkJBwcJDgwqmLjAwMvh9v/548m0ooh2cW1oXk5EPzxBSUxDNTMyMS4iBQAAAAAAAAEEAgIDAwYFBAcNGQ4VGiAdGhgXFRMTAgMDAwMDBAQEBQUEBQUFBQUFBQkLCAgICAgJCAgJDA4MOKPBzNHj8PTw4cm5r5mEd21iUUE8PUVNTEE5NTIzMi4iBgAAAAAAAAAFAwIDAgUJBQUHGA8RGh0fGhcWFBISAQMDAgMDAwMEBQUFBQUFBQUFBQgJCAcICAkJBwcKCgsOEEauwc/b4tjT08ezpZF7bFtJPTtBTFFKPzo2MzAzMi4jCQAAAAAAAAAEBQIDAwIMDQUFEhMOHBogGhYTExISAgMDAwMDAwUEBQUFBAUFBQUFBQcICAcHBwkJCAgKCgoRGhhWs8XPzMTAwbujinlpVUE5PUhOTkpAPDYxMDExMTAjDAAAAAAAAQEBDAIBAwEHFQgCDBYOGhogGhUTEhERAgMDAwQDAwQEBQUFBQUEBQUFBAYIBwcHCAgJCQgJCQ4TFxoYW7C7uaqusKKNclpIOzpEUFRNRUA8NTAuMDAxMjAjEAEAAAAAAQMBDAcAAgEFDwkCCRURGRkcGhUTEhERAgMDAwMDAwMEBQUFBAQDBAMEBQUHCAcHCAgJCAgJChQSExUaGlaOhn2EiHReSj0/TFZWUEZBPTkzMC4tLDAyMTElEwUAAAAAAQIFCgoAAQIFCwkEBxMSFhgcGhQSEhAQAwICAwMDAwQEBAUEAwMDAwQEBQUGCAYGBwgIBwgKDhIREhMdGRUsV1FOTkxJUFVVTUZAOzo5OTEwLiwrLDEyMzEmFgwBAAAAAQMHCQoBAQMDCAQEBxESFRgaGBQSEREQAwICAgMDAgMDBAQDAwMEBAQFBQUFBwkGBwgIBwkLDhMWExIQFBUMdKp6WUZBPzgxLDE0NTQ0MjAsKikqLjEzNDInGBMFAAAAAQMICAkBAQEDCQMECgwSFxcaFxQTEhERAwMCAgMDAgIDAwMDAwMDAwQFBQUFBQcJBQcICQsNESAdExMOExALbtGrhF49LCkrLS4yNDMyLiwqJyouMzQ1ODMnHBcMAAAAAQQFCQgAAQEEBgQECwsOGRUWFRMTEhIRAwICAgIDAwIDAwMDAwMEBAQEBQUFBQUIBwcHCQwOGjEgGSAaDwwJWc+8noVjQzQwLjAyNTQyLisqKS40ODo6OjQqIhoUBQAAAQQDDAUAAQECBAUDAwsLExgVExMSEhMQAgMCAgICAgIDAwMDAwQEBAUEBQUFBQUHBwUHCQwWIjYrJi0cCQwIRsnHuZiAZ1A/NDE0NTU0LisqLjQ5PD09OzgsIyMZDwMAAwEHDgIBAQABAgMCAQMHDA4PEBESEhIQAgICAgMBAgICAgIDAwMFBAUFBAUFBQUICQUHCQ4cKTEfFyIWCw4JOMTLx7CYhW5ZSj02NDIuKystNTpARUhFPzgtJyciGA4HBQMKCQEDAQABAwEBAQIDBwwNDQ4PERERAQICAgIBAgICAgIDAwQEBAUEBAUFBQUMCQUHCQ4dGBMJDhMODg4JLL/Myb+wnohxYFFDOjItLTE1PENJTUxGQTkxKiwuJxwPDAoJAwIBAAACAgEBAQQHBgYMDg4ODhARAQIBAgIBAgICAgMDAwQFBAQEBAQFBQULBgcGCQwTDgwGDwsMCw4MI7jMy8S8tKWNdmZbTkU/PUFFSFBSVFFIRUA2Mzs9NicZDg0GAwIAAAACAQIAAQMFBwYHCgwLDg4RAQECAQICAgICAgIDAwQEBAQEAwUFBAYFBQcGCQoMCwcHCAUHCg8MHarP0MnAvLCjjn1wZFtXV1dXWlpZWldRUUo/RE1KMy4gFA4JBQAAAAABAQIDBAMDAwUFCAwLCg4QAQEBAgICAgICAgIDAwQEAwUFBQcGBQUFBQUHCAgMDAUGBwUFCRAJIKPM0NHJwLiuoot6cGxpZ2ZkZGBgXllaWlJIUlpAPD8mGRYdFAUAAAEBAQEDBwYHBQMEBwwMCQwQAQEBAgICAgICAgIDAwQEBAUFBAQFBAQEBQYHCAoLCgcFCwkFCxAJOKrFz8/Rz8S4rp2If4WBeXJsZ2dmYGNjZmBUW1k6VDorLjUxLSAKAAABAQECBQYHCQcEBAcMCggOAQEBAQICAgICAgICAwMDAwUFAwMEAwMFBgcJDhEMCQkICQsKCwkQdq7Az8/Mz8zHtaWdm5mYkIV7cnBoZmZncGhgZ1U9PzVARkk/NCwjFgUBAAEBAgMDBQgGAwQJDAcNAQEBAQICAgECAgICAwMEBAUEAwQDAwQGBg4SGA8SCAsODAwODA5Irqi8zNDQz8zEuKqlo6Kek5GLfXZubml0eXJpcE02JzRVVVBDOjY1MCUQAgEGAg0HAAUEAwMHDAcKAQEBAQICAgEBAgIDAgIEBAQEBAMDBAUGDhMZGBQWCQcHCTs4I0aqs6+8zNHQ0MzBubOrq6qenZ2ThXt2dnqAhYB7cUQnF0ReWUE8QEhMSDwuHQ8TMTUjAwEDAwIFCwcJAQEBAQIBAQECAgICAgIDAwQEBAMEBQUKEQ4MDxMRCxonMlU6W67Bs7i/ydPQy8fFwbu5uLCrpZ6QhoSBiIqKio2RdEEWIFVWQT9JW2hsY1dIOSNGYCo0DgACAgEFCQYJAQEBAQECAQECAQICAgMDBAQEBAQFBQUMDAYFDQwIGmZMUUlotcfEucHEx9bPycfFxcHAvLuzqp2Oi46UlpOOjpuYi0UZKUZERV12jpSUi39nZ1qBSTs2GQEBAQACCAUIAQEBAQECAQECAgIBAgMDBAMDBAUFBAcJCAYKDQkIYm5NSYW4yc/Fv8vJx9vTycfJycfHxMG7s6CQlJmgo6KYlqCYmUgdMTlBW4Wlq7Cuqp2glH9wVVtFHA4FAAEBBAcLAQEBAQEBAgECAQECAgMDBAMDAwUFBAgHBwgHBwwWjXlXjcXJ0NPFwdDRxd7ezMfHxcnM0MzHsKOboKWutLSmoqiipVUqOzNMdqK5u7y5uMC7lIR/hlEdCQwNBAEDAwYMAQEBAQEBAQECAQECAgICAwMEBAUFBAUGBAUMGhpAs2h9zM/R1tPHx9jXx9zj28/Lz9DR09zTtaiqr7nBxcC1tLSqqHc5QTVUiLW/wMS8ycGzq4F6OA0HCQkMDQYCAwUJAQEBAQEBAQECAgICAgICAwMDBAQFAwIFDBwmKSqErnul29PX29HH0NvbzN7o4uHX1tjb2OjTtbW8vMnPz8zHwb+0q6NVQzZJhbC/x8HB09jAsJ00DwwMDQkJDQ4JBQUJAQEBAQECAQICAgICAgICAwMDAwMCAw4dJio0I4HMpnTB19fY2MzJ1tjh0eXq4+jl4+Xj4ejLvMXHz9bW1tfMx8zEubh/RjFBhbC8wMDL3LWvsDgTFhcTGRcXFRIOCQUHAAABAQECAgMCAgICAgIDAgICAwMLHyoqJy4jSruwcpnLydDQy8nP1tjh1+3v5fP5+vTq7enPzNbb3tvb19HJxcfEubmvURxGdJ2qs8Tj4qujPBkiIBwnKyslHxkTDgsGAAABAQEBAgICAgICAgIDBxIYERwqLCsrLixWgIV7pcnAv7/Fx8vQz9Hb4fbv6P////nq8Oje29vb19HT0MnEwb+8ua+zXR1SeZagqtbc2MREGSYpICkzLSsjIBwaFxALAAABAQEBAQICAQICAgcYLSwnJysrKjMxMV2TeX+718TBxMfLz8/P0Nbh7fbv6P///e/t7+nl3tjTz8zPz8vLzMnJxLi1VyBbmLPAsLDB42MdJS0rMi4rLCwlIycjHRkVAAECAQEBAQICAgICESk6Py0jJzEyODg4NIqTcojX08/Qz9HX2NHT2+jw8Pbw6vn98+np7+/t6ePe29vc3t7e4uLe2MSFRjFitdPTuKvJhSYnMTE2OS4uMSwuMiwdExcZAAEBAQEBAQECAgIMLjEnHBorOj06PzM7KaC7bpvR0Njb29zh4dzh6fT59PTz7/Pw6enp8/Tz8+3o6e/w8O3z8/Dju3dRTkh6uOHWsLOYLiczODhDPzgyMjE2NioYID8rAAEBAQEBAQECAgMlNiAcFi08RDo7ODI2KavEd57TzNjc3OLl4+Lo9Pr69vTw7+/q6erw9vr69vTw9Pn59vDv9N6qfWBXW3SFwczAuKtGIyw7QUVNRjs5Nj9EPy06NC5SAAEBAAEBAQECARFANTsnIzxFPDM1MzoqO7jef5jX0Nve2+Hl5eXt9vr69vn28PDv8PDz+fz6+vbw8/n28+/wxYiQhoadlnaYy8G1uHoqIjVJSUlVTE1MSlFQODRQJxI5AAAAAAEBAQECCThGRDUiNkZENjMzNTsjetfRk5jb19vh4uHi5eXq8/n59vb59Pb59vT5+vz59vTw7fDv7fDEdKLAv8y5jpm/19C8oEAjMUpURVBUWlpWV1tOK0xGIyInAAAAAAEBAQIFMEM4HBgnRUo7OTU1PDA0wNPWiKrY3Nze4eHj6Onq8/b09vn59vr6+vb6+fz69vb28PDv7+iQlsXJ1rmgrs/Q3syuXiMzRldQP1BaXldbZF1AMkVdMicrAAAAAQEBAgUfQTYRLSk1TUY5OTk7PSZn4+rRf7Xc3uHh3t7j6O3t8PPw9Pn6/fz9/Pr69vn6+fr59vPt7c+KuNfXuKa/1svE3tx9JzNMVVtFQVVkV1liZ0xRMjRmRSlGAAAAAAABAhE1RisfQCZFUTk4OTo8OiuZ3s+TjdHh4uPh3t7j6O/t7/P0+fr6/Pr8+vr59vn8+vr29vPt6sSN0d6vr8/iy7jc6LxENEpQXlU/TGRiVWJkYk1XID9gSSksAAAAAAABBSA8QyM5QyVRTi0yODtDM1u4gXmGuOPi6Oji497l6e3t7fD0+vz8/Pz8+vn5+fb2+fn29PDq87CozL+q0NzHwMnMxVo1SkxUZ0o6WmxQV2ZoVF1VHUpXNi0nAAAAAAEBDC06PDlJMyBdRikzOjtGPbuWY4ug4+jo6ejp6ePl6u3v7/D2+vr6/P39/Pz6+fb29vb69PDq76C0y6/H49O81ry4fzZJRUpgZzpFbV1DXmhdTlRURVc/MDM1AAAAAQEBFjI7P0FIJiVkNiY0OjtATNGRe5TJ7+jp6erq6enp6e/v7fP5+vr6/Pz9/Pr8+vr29Pb28O/t6LWwybnY5cvL0aqeSkRAPVBkVTheaEU1ZGRKWk1VVj0wLjQ2AAAAAAADICw6Oj9KIi5bKSw4OEMzVMWrgZ7h6urp6e3q7+/q7/Dv8Pb8/P39+vn6+vz6/Prz8PT28/Dw49O4wMvb9tC1s7BePTw0PFFnQU1sWi0qZlRKZFJSQDQuLTE1AAAAAAAGJyo0OUFIIzZOJzI7OUEmaejYga/q6urt7e/v7+3p8PPz9Pb6/P39+v38+vz8+vbw8/T28+/z4uLHuMvM48y5pnE/QzM2OldgRmNoSRQwXkBbY1ZQPDQyMi4zAAAAAAAMKSo1OjtGIzxDKjo6PTU4lsSUhsTt7+3v7+/v8O/w8/Tz8/b6/f39/fz6+vr28+/08/Tz7+/z6eXcxLPE0dHQgTtIPDU1PF5ZUGlkMQs4UTxoWlRNPDE0NDAzAAABAAEULC45QS5BIjo2NEU2QzVuk455k9Hv8O/v7+/w8/Pz9vT29Pn8/P38/fr9/Pb08PDz8/Pz7+/w7+Xtv6Kz0d68Q0BEOjEzQWBXWm5aHwk/O0FmYlpINDQ6OzEwAAECAAQdKTRBRCo5IjAwSkM2O1uAe3+EoOHq8PDv8PPw8PP2+vn6+fr9/f36+vr69vbz8PPv8PPz8/Pv7/TFxcSdvM9kOUY8OCs1SGNbZmxFEg05J0xmZ1IzM0ZJOC4t";
+const lum=(()=>{const r=atob(LAURE),o=new Uint8Array(PW*PH*4);for(let i=0;i<PW*PH;i++)o[i*4]=r.charCodeAt(i);return o;})();
+const rank=new Float32Array(PW*PH);{let s=7;for(let i=0;i<rank.length;i++){s=(s*16807)%2147483647;rank[i]=s/2147483647;}}
+const BV=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+function drawPortrait(cv,k){cv.width=PW;cv.height=PH;const g=cv.getContext("2d"),img=g.createImageData(PW,PH);
+ for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const i=y*PW+x,j=i*4;let c=[42,29,18];
+  if(rank[i]<.06+k*.94){const l=lum[j]/255,th=(BV[(y%4)*4+(x%4)]+.5)/16;c=l>th?[226,210,176]:[42,29,18];}
+  img.data[j]=c[0];img.data[j+1]=c[1];img.data[j+2]=c[2];img.data[j+3]=255;}
+ g.putImageData(img,0,0);}
+function progress(){const k=S.order.length/TOTAL;drawPortrait($("pc"),k);$("pct").textContent=Math.round(k*100)+"%";
+ const n=S.order.length;$("docN").style.display=n?"block":"none";$("docN").textContent=n;}
+
+/* ---------- 모은 물건에 붙는 증거 꼬리표 ---------- */
+const tagScene=new THREE.Scene();
+function tagTex(no){const c=document.createElement("canvas");c.width=160;c.height=96;const g=c.getContext("2d");
+ g.fillStyle="#e6dcc6";g.beginPath();g.moveTo(34,6);g.lineTo(150,4);g.lineTo(156,48);g.lineTo(152,90);g.lineTo(36,92);g.lineTo(6,48);g.closePath();g.fill();
+ g.strokeStyle="#4a3828";g.lineWidth=2;g.stroke();g.fillStyle="#2b2219";g.beginPath();g.arc(28,48,6,0,7);g.fill();
+ g.strokeStyle="#8a7458";g.lineWidth=2;g.beginPath();g.moveTo(22,48);g.quadraticCurveTo(4,30,0,6);g.stroke();
+ g.fillStyle="#2b2219";g.font="italic 700 34px 'EB Garamond',serif";g.textAlign="center";g.textBaseline="middle";g.fillText("No. "+no,94,50);
+ {const d=g.getImageData(0,0,160,96),D=d.data,PAL=[[43,34,25],[74,56,40],[138,116,88],[203,189,159],[236,227,208]];
+  for(let y=0;y<96;y++)for(let x=0;x<160;x++){const j=(y*160+x)*4;if(D[j+3]<60){D[j+3]=0;continue;}
+   const bx=(x>>1)&3,by=(y>>1)&3,th=(BV[by*4+bx]+.5)/16,l=(D[j]*.299+D[j+1]*.587+D[j+2]*.114)/255,q=Math.min(4,Math.max(0,Math.floor(l*4+th)));
+   D[j]=PAL[q][0];D[j+1]=PAL[q][1];D[j+2]=PAL[q][2];D[j+3]=255;}g.putImageData(d,0,0);}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.magFilter=THREE.NearestFilter;return t;}
+function buildTags(){while(tagScene.children.length){const m=tagScene.children.pop();m.material.map.dispose();m.material.dispose();}
+ if(S.place<0)return;for(const c of PLACES[S.place].clues){if(c.kind!=="o"||!S.found[c.id])continue;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tagTex(String(S.order.indexOf(c.id)+1).padStart(2,"0")),depthTest:false,transparent:true}));
+  sp.scale.set(.2,.12,1);sp.position.set(c.p[0],c.p[1]+Math.min(c.r,.35)*.6,c.p[2]);tagScene.add(sp);}}
+
+/* ---------- 장부 들기/내리기 ---------- */
+let dimT=0;
+function toggleBook(){if(S.overlay)return;S.up=!S.up;$("book").classList.toggle("up",S.up);$("book").setAttribute("aria-label",S.up?"장부 내리기":"장부 들기");drawBook();}
+$("book").addEventListener("click",toggleBook);
+
+/* ---------- 단서 고르기 (투명 구에 광선) ---------- */
+const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),tmp=new THREE.Vector3();
+function hit(cx,cy){if(S.place<0||S.loading)return null;
+ v2.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(v2,camera);
+ let best=null,bd=1e9;for(const c of PLACES[S.place].clues){if((c.kind==="s")!==S.up)continue;
+  tmp.set(...c.p);const sph=new THREE.Sphere(tmp,c.r);const pt=ray.ray.intersectSphere(sph,new THREE.Vector3());
+  if(pt){const d=pt.distanceTo(camera.position);if(d<bd&&d<7){bd=d;best=c;}}}
+ return best;}
+function openNote(c){S.overlay=true;exitLock();const first=!S.found[c.id];
+ if(first){S.found[c.id]=true;S.order.push(c.id);progress();toast("보고서에 붙임");buildTags();}
+ $("nT").textContent=c.name;$("nPh").style.backgroundImage="url(clue/"+c.id+".png)";
+ $("nNo").textContent="증거 No. "+String(S.order.indexOf(c.id)+1).padStart(2,"0")+"  ·  "+PLACES[S.place].name;
+ $("nP").textContent=c.t;$("nStamp").style.display=first?"none":"block";$("noteV").classList.add("on");$("nX").focus();}
+function closeAll(){$("noteV").classList.remove("on");$("repV").classList.remove("on");S.overlay=false;S.sel=null;}
+$("nX").addEventListener("click",closeAll);$("rX").addEventListener("click",closeAll);
+for(const v of document.querySelectorAll(".veil"))v.addEventListener("click",e=>{if(e.target===v)closeAll();});
+let toastT;function toast(s){$("toast").textContent=s;$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),1400);}
+
+/* ---------- 보고서 ---------- */
+function openReport(){S.overlay=true;exitLock();renderReport();$("repV").classList.add("on");requestAnimationFrame(hintCheck);}
+$("docBtn").addEventListener("click",openReport);
+function renderReport(){
+ const n=S.order.length;
+ let L=`<h1>수사 보고서</h1><div class="sub typed">CASE No. 1766-G · 그라스</div>
+  <div class="meta"><div><b>사건</b><span>그라스 소녀 연쇄 살인</span></div><div><b>담당</b><span>수사관</span></div>
+  <div><b>작성</b><span>17__년 8월</span></div><div><b>찾을 사람</b><span>마지막 여자 <span class="redact" style="width:5em"></span></span></div>
+  <div><b>모은 것</b><span class="typed">${n} / ${TOTAL}</span></div></div>
+  <div class="rphoto"><canvas id="rp"></canvas><div class="cap"><span>No. 25</span><b>${Math.round(n/TOTAL*100)}%</b></div></div>
+  <div style="text-align:center"><img class="confimg" src="img_conf.png" alt="기밀"></div>`;
+ let R="";
+ PLACES.forEach((P)=>{const got=P.clues.filter(c=>S.found[c.id]);
+  R+=`<div class="pl"><h3>${esc(P.name)} <small class="typed">${got.length} / ${P.clues.length}</small></h3><div class="line"><span class="tag">임시 문장</span>`;
+  let b=0;for(const part of P.line){if(part===""){const key=P.id+":"+b,cid=S.fill[key],c=cid&&P.clues.find(x=>x.id===cid);
+     R+=`<span class="blank ${c?"":"empty"}" data-k="${key}" data-need="${b===1?"s":""}" role="button" tabindex="0">${c?esc(c.name):"＿"}</span>`;b++;}
+   else R+=esc(part);}
+  R+=`</div><div class="slips">`+(got.length?got.map(c=>{const used=Object.values(S.fill).includes(c.id);
+    return `<button type="button" class="slip ${c.kind==="s"?"scent":""} ${used?"used":""} ${S.sel===c.id?"sel":""}" draggable="true" data-id="${c.id}">${esc(c.name)}</button>`;}).join(""):`<span class="none">아직 찾은 것 없음</span>`)+`</div></div>`;});
+ R+=`<h3>다른 곳으로</h3><div class="travel">`+PLACES.map((P,i)=>`<button type="button" class="btn" data-go="${i}" aria-current="${i===S.place}">${esc(P.name)}</button>`).join("")+`</div>`;
+ $("spread").innerHTML=`<section>${L}</section><section>${R}</section><div class="rings">${[8,30,52,74,92].map(p=>`<i style="top:${p}%"></i>`).join("")}</div>`;
+ drawPortrait($("rp"),n/TOTAL);hintCheck();}
+function hintCheck(){const sp=$("spread").querySelector("section:last-of-type");if(!sp)return;$("scrollHint").classList.toggle("off",sp.scrollHeight-sp.clientHeight-sp.scrollTop<8);}
+function placeInto(key,need,id){const pl=PLACES.find(p=>key.startsWith(p.id+":")),c=pl&&pl.clues.find(x=>x.id===id);
+ const el=$("spread").querySelector(`[data-k="${key}"]`);
+ if(!c){return;}if(need==="s"&&c.kind!=="s"){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);toast("이 칸에는 향을 맡은 것만 들어감");return;}
+ for(const k in S.fill)if(S.fill[k]===id)delete S.fill[k];S.fill[key]=id;S.sel=null;renderReport();}
+$("spread").addEventListener("click",e=>{const s=e.target.closest(".slip"),bl=e.target.closest(".blank"),g=e.target.closest("[data-go]");
+ if(s){S.sel=S.sel===s.dataset.id?null:s.dataset.id;renderReport();}
+ else if(bl){if(S.sel)placeInto(bl.dataset.k,bl.dataset.need,S.sel);else if(S.fill[bl.dataset.k]){delete S.fill[bl.dataset.k];renderReport();}}
+ else if(g){closeAll();go(+g.dataset.go);}});
+$("spread").addEventListener("scroll",hintCheck,true);
+$("spread").addEventListener("dragstart",e=>{const s=e.target.closest(".slip");if(s)e.dataTransfer.setData("text/plain",s.dataset.id);});
+$("spread").addEventListener("dragover",e=>{if(e.target.closest(".blank"))e.preventDefault();});
+$("spread").addEventListener("drop",e=>{const bl=e.target.closest(".blank");if(!bl)return;e.preventDefault();placeInto(bl.dataset.k,bl.dataset.need,e.dataTransfer.getData("text/plain"));});
+
+/* ---------- 조작 ---------- */
+const keys={};
+addEventListener("keydown",e=>{
+ if(e.code==="Escape"){if(S.overlay)closeAll();return;}
+ if(e.code==="KeyE"){e.preventDefault();S.overlay&&$("repV").classList.contains("on")?closeAll():(!S.overlay&&openReport());return;}
+ if(S.overlay)return;if(e.code==="KeyQ"){toggleBook();return;}keys[e.code]=true;});
+addEventListener("keyup",e=>{keys[e.code]=false;});addEventListener("blur",()=>{for(const k in keys)keys[k]=false;});
+const locked=()=>document.pointerLockElement===canvas;
+function exitLock(){if(locked())document.exitPointerLock();for(const k in keys)keys[k]=false;}
+document.addEventListener("pointerlockchange",()=>$("cross").classList.toggle("on",locked()));
+let drag=null,mouse={x:innerWidth/2,y:innerHeight/2};
+const look=(dx,dy,s)=>{camera.rotation.y-=dx*s;camera.rotation.x=Math.max(-1.3,Math.min(1.3,camera.rotation.x-dy*s));};
+canvas.addEventListener("pointerdown",e=>{if(S.overlay)return;drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",e=>{mouse={x:e.clientX,y:e.clientY};if(locked()){look(e.movementX,e.movementY,.0022);return;}
+ if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;look(dx,dy,.004);drag.x=e.clientX;drag.y=e.clientY;});
+canvas.addEventListener("pointerup",e=>{if(!drag)return;const moved=drag.moved;drag=null;if(moved||S.overlay)return;
+ const c=locked()?hit(innerWidth/2,innerHeight/2):hit(e.clientX,e.clientY);
+ if(c){openNote(c);return;}
+ if(e.pointerType==="mouse"&&!locked()){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(_){}}});
+
+/* ---------- 루프 ---------- */
+const clock=new THREE.Clock(),fwd=new THREE.Vector3(),right=new THREE.Vector3();let hoverT=0;
+renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+ if(mesh&&!S.loading&&!S.overlay){const sp=(keys.ShiftLeft||keys.ShiftRight?RUN:WALK)*dt;
+  fwd.set(-Math.sin(camera.rotation.y),0,-Math.cos(camera.rotation.y));right.set(-fwd.z,0,fwd.x);
+  let mx=0,mz=0;if(keys.KeyW||keys.ArrowUp)mz++;if(keys.KeyS||keys.ArrowDown)mz--;if(keys.KeyD||keys.ArrowRight)mx++;if(keys.KeyA||keys.ArrowLeft)mx--;
+  if(mx||mz){const l=Math.hypot(mx,mz),dx=(fwd.x*mz+right.x*mx)/l*sp,dz=(fwd.z*mz+right.z*mx)/l*sp,px=camera.position.x,pz=camera.position.z,inside=blocked(px,pz);
+   if(inside||!blocked(px+dx,pz+dz)){camera.position.x+=dx;camera.position.z+=dz;}
+   else if(!blocked(px+dx,pz)){camera.position.x+=dx;}else if(!blocked(px,pz+dz)){camera.position.z+=dz;}}
+  if(bounds){camera.position.x=Math.max(bounds.x0+.3,Math.min(bounds.x1-.3,camera.position.x));camera.position.z=Math.max(bounds.z0+.3,Math.min(bounds.z1-.3,camera.position.z));}
+  camera.position.y=EYE;}
+ if((hoverT+=dt)>.12){hoverT=0;const h=!S.overlay&&(locked()?hit(innerWidth/2,innerHeight/2):hit(mouse.x,mouse.y));
+  canvas.classList.toggle("hot",!!h&&!locked());$("cross").classList.toggle("hot",!!h);}
+ dimT+=((S.up?1:0)-dimT)*Math.min(1,dt*5);post.uniforms.dim.value=dimT;dotMat.uniforms.alpha.value=dimT;dotMat.uniforms.time.value=t;
+ renderer.setRenderTarget(rt);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(postScene,postCam);
+ renderer.autoClear=false;if(dimT>.05)renderer.render(dotScene,camera);if(dimT<.95&&tagScene.children.length){for(const m of tagScene.children)m.material.opacity=1-dimT;renderer.render(tagScene,camera);}renderer.autoClear=true;
+});
+
+window.__g={drawPortrait,grid:()=>grid,blocked,S,go,hit,camera,openReport,toggleBook,openNote,PLACES,get ready(){return!!mesh&&!S.loading;}};
+if(new URLSearchParams(location.search).has('clean'))document.body.classList.add('clean');
+drawBook();progress();go(0);
+}
+</script>
+</body>
+</html>
