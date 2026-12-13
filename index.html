@@ -414,10 +414,23 @@ body.clean #portrait .plb{display:none}
 #report .slip{white-space:nowrap}
 #report .pl>.slips:nth-of-type(1),#report .pl>.okb+.slips,#report .pl>.okd+.slips,#report .pl>.okh+.slips{margin-top:min(9vh,70px)!important}
 
-#nar{background:url(img_nar.png) center/100% 100% no-repeat!important;width:min(820px,90vw)!important;max-width:none!important;aspect-ratio:1100/306;box-sizing:border-box;padding:0 9% 0!important;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#nar{background:url(img_nar.png) center/100% 100% no-repeat!important;width:min(820px,90vw)!important;max-width:none!important;aspect-ratio:1100/351;box-sizing:border-box;padding:0 9% 0!important;display:flex;flex-direction:column;justify-content:center;align-items:center}
 #nar #narT{margin:0 0 6px!important;font-size:19px}
 #nar .narMore{margin-top:8px!important}
 #rtabs .itab.done::after{content:none!important;display:none!important}
+
+#report .rphoto .cap{transform:rotate(3deg);transform-origin:50% 50%;left:12%!important;right:12%!important}
+#spread>section:last-of-type{display:flex!important;flex-direction:column}
+#report .pl{flex:1 1 auto;display:flex;flex-direction:column;margin-bottom:0!important}
+#report .pl>h3{margin-top:min(2vh,14px)!important}
+#report .line{margin-top:min(1.4vh,10px);line-height:2.35!important}
+#report .pl>.slips:nth-of-type(1),#report .pl>.okb+.slips,#report .pl>.okd+.slips,#report .pl>.okh+.slips{margin-top:auto!important}
+#report .slips{gap:8px 10px!important;margin-bottom:8px!important}
+#report .pl>.slips:last-of-type{margin-bottom:min(3vh,22px)!important}
+#report .slip{font-size:12.5px!important;padding:6px 10px!important}
+#report .slip i{font-size:10px}
+
+#spread>section:last-of-type{padding-bottom:4px!important}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
