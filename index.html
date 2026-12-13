@@ -367,7 +367,7 @@ body.clean #portrait .plb{display:none}
 #rtabs .itab.done::after{content:" ✓";color:#4a3828}
 #rtabs .itab.go{margin-top:10px;background:#8a7458;color:#ece3d0}
 #rtabs .itab.go.on{background:#4a3828}
-#gearBtn{position:fixed;right:18px;bottom:16px;z-index:6;width:54px;height:54px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 3px 5px rgba(0,0,0,.7));transition:transform .25s,opacity .2s}
+#gearBtn{position:fixed;right:16px;bottom:14px;z-index:6;width:62px;height:62px;padding:5px;border:0;border-radius:50%;background:radial-gradient(circle,rgba(236,227,208,.32) 0,rgba(236,227,208,.12) 55%,rgba(236,227,208,0) 72%);cursor:pointer;filter:brightness(1.35) contrast(1.1) drop-shadow(0 2px 4px rgba(0,0,0,.8));transition:transform .25s,opacity .2s}
 #gearBtn img{width:100%;height:100%;image-rendering:pixelated}
 #gearBtn:hover{transform:rotate(40deg)}
 #gearBtn.off{opacity:0;pointer-events:none}
@@ -438,6 +438,7 @@ body.clean #portrait .plb{display:none}
 #report .rphoto .cap{bottom:7.8%!important;left:9%!important;right:15%!important}
 #report .confimg{bottom:-1.8%!important;right:2.5%!important}
 #nar #narT{font-size:17px!important;line-height:1.7!important}
+#load{background:#0b0705!important;transition:opacity 1.4s ease!important}#load #ltxt,#load #bar{display:none!important}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -518,7 +519,7 @@ const PLACES = [
    { id:"w14", kind:"s", name:"라벨 없는 작은 병들", p:[2.63,1.82,0.98], r:.45, t:"라벨 없는 작은 병들. 하나는 치즈와 식초가 섞인 사람 냄새, 하나는 땀 냄새, 하나는 묽은 우유와 무른 나무 냄새, 하나는 역겨운 입냄새가 난다. 한 병의 목에 종이가 감겨 있다. \"몽펠리에에서 처음 만든 것과 같게.\" 글씨가 주운 장부의 글씨와 같다." },
    { id:"w15", kind:"s", name:"헝겊에 밴 기름 냄새", p:[-2.1,1.0,-2.0], r:.4, t:"기록장 옆에 개켜 둔 헝겊에서 기름 냄새가 난다. 꽃잎을 싸던 헝겊이 아니다. 꽃 향은 하나도 없이, 기름만 흠뻑 먹인 채 말라 있다." },
  ]},
- { id:"lab", desc:"몽펠리에 · 사람의 몸과 공기를 연구하던 귀족의 실험실", link:"l14", nar:"몽펠리에에 오기 전, 그는 칠 년 동안 사람이 닿지 않는 산속의 굴에서 홀로 살았다.", close:5, name:"후작의 실험실", file:"/_blob/6d60c987826eeac577e8c9ca37ad6aeb", local:"spz/lab.zip", start:[0,1.5,3], yaw:0, tone:[0.10,0.82],
+ { id:"lab", desc:"몽펠리에 · 사람의 몸과 공기를 연구하던 귀족의 실험실", link:"l14", nar:"몽펠리에에 오기 전, 그는 칠 년 동안 사람이 닿지 않는 산속의 굴에서 홀로 살았다.", close:3, seal:[[-2.8,4.2,-1.4,5.0]], name:"후작의 실험실", file:"/_blob/6d60c987826eeac577e8c9ca37ad6aeb", local:"spz/lab.zip", start:[0,1.5,3], yaw:0, tone:[0.10,0.82],
    line:["장부의 주인은 한때 이 실험실의 ", "", " 안에서 지냈다. 그런데 ", "", " 어디에도 그의 몸 냄새는 없었다. 그는 이곳에 오기 전 ", "", "에서 홀로 살았다."], ans:[["l1", "l2", "l9"], ["l14", "l6"], ["@cave"]], need:["o", "s", "p"],
    clues:[
    { id:"l1", kind:"o", name:"가문비나무 상자", p:[0,1.3,0.97], r:.6, t:"사람 하나가 겨우 들어갈 만한 나무 상자다. 널빤지 사이에 틈이 거의 없다. 꼭대기의 나무 관이 천장을 뚫고 올라간다." },
@@ -569,7 +570,7 @@ const PLACES = [
  { id:"exec", link:"e6", nar:"바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다. 여관 2층의 창문 하나가 조금 열려 있었다.", desc:"그라스 · 리시 일행이 떠난 아침의 광장", name:"그라스 광장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95], fence:[-33,-27,10], band:[0.2,1.8], col:{cell:.25,r:1,base:10,ref:665632}, reach:12,
    line:["", "에 따르면 리시는 딸을 데리고 그르노블로 떠났다. 그러나 ", "", "은 북쪽 성문이 아니라 바다 쪽 길을 따라 이어졌다. 소문은 그르노블을 말하지만, 그녀의 향은 거짓말을 하지 않는다. 그 길 끝, 바닷가 마을 라 나풀의 여관으로 가야 한다."], ans:[["e9"], ["e6"]], need:["o", "s"],
    clues:[
-   { id:"e1", kind:"o", name:"닫힌 2층 덧창", p:[-43.38,4.39,-20.35], r:1.2, t:"광장을 내려다보는 큰 저택의 2층 덧창이 모두 닫혀 있다. 사람들은 그 집이 이 도시에서 가장 부유한 제2집정관 리시의 집이라고 했다. 어제까지 그 창가에 붉은 머리의 딸이 서 있곤 했다." },
+   { id:"e1", kind:"o", hl:0, name:"닫힌 2층 덧창", p:[-43.38,4.39,-20.35], r:1.2, t:"광장을 내려다보는 큰 저택의 2층 덧창이 모두 닫혀 있다. 사람들은 그 집이 이 도시에서 가장 부유한 제2집정관 리시의 집이라고 했다. 어제까지 그 창가에 붉은 머리의 딸이 서 있곤 했다." },
    { id:"e2", kind:"o", name:"새로 난 바퀴 자국", p:[-30.36,0.56,-31.12], r:0.6, t:"광장 바닥에 마차 바퀴 자국이 새로 나 있다. 새벽에 여러 대의 마차가 짐을 싣고 이 광장을 지나갔다." },
    { id:"e3", kind:"o", name:"비어 있는 한가운데", p:[-38,0.4,-30], r:1.0, t:"장날이면 꽃 수레가 서던 광장 한가운데가 텅 비어 있다. 오늘은 아무도 자리를 펴지 않았다. 사람들은 겁에 질려 딸들을 집 안에 두었다." },
    { id:"e4", kind:"s", name:"바람에 실린 오렌지꽃 향", p:[-34,1.8,-27], r:0.8, t:"그라스의 분지에서 오렌지꽃 향기가 부드러운 바람에 실려 온다. 날씨는 따뜻하고, 믿을 수 없을 만큼 고요하다." },
@@ -580,8 +581,9 @@ const PLACES = [
  ]}
 ];
 const TOTAL = PLACES.reduce((n,p)=>n+p.clues.length,0);
-let narAt=0,narDone=null;function narrate(t,sub){$("narT").textContent=t;$("narS").textContent=sub||"";$("nar").classList.add("on");narAt=performance.now();}
-function narOff(e){if(!$("nar").classList.contains("on")||performance.now()-narAt<1500)return;$("nar").classList.remove("on");e.preventDefault();e.stopImmediatePropagation();if(narDone){const f=narDone;narDone=null;f();}}
+let narAt=0,narDone=null,narQ=[],narSub="";function narShow(){const t=narQ.shift();$("narT").textContent=t;$("narS").textContent=narQ.length?"":narSub;$("nar").classList.add("on");narAt=performance.now();}
+function narrate(t,sub){narQ=String(t).split(/(?<=[.!?])\s+/).filter(x=>x.trim());narSub=sub||"";narShow();}
+function narOff(e){if(!$("nar").classList.contains("on")||performance.now()-narAt<900)return;if(narQ.length){e.preventDefault();e.stopImmediatePropagation();SFX.card();narShow();return;}$("nar").classList.remove("on");e.preventDefault();e.stopImmediatePropagation();if(narDone){const f=narDone;narDone=null;f();}}
 addEventListener("pointerdown",narOff,true);addEventListener("keydown",narOff,true);
 function unlockCheck(){}
 function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
@@ -610,7 +612,7 @@ const SFX=(()=>{let ac=null,master,sfxB,musB,verb,amb=null,nb=null,mus=null;
  /* 효과음 */
  const fx={
   step(place){if(!ok())return;const t=ac.currentTime,v=.85+Math.random()*.3,o=out(sfxB,.08);
-   if(SURF[place]==="plaza"){noise(t,.22,"lowpass",420*v,.6,.2,.02,o);noise(t+.01,.16,"bandpass",650*v,.8,.035,.02,o);grains(t+.02,.12,3,500,1100,.012,o);}
+   if(SURF[place]==="plaza"){noise(t,.3,"lowpass",240*v,.5,.13,.04,o);noise(t+.02,.22,"bandpass",420*v,.7,.03,.05,o);}
    else if(SURF[place]==="stone"){noise(t,.09,"bandpass",1800*v,1.2,.16,.005,o);noise(t,.14,"lowpass",260*v,.7,.22,.005,o);}
    else{noise(t,.07,"bandpass",900*v,1.5,.1,.005,o);tone(t,95*v,.12,.2,"sine",o);noise(t,.18,"lowpass",180,.7,.18,.005,o);}},
   book(up){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.2);
@@ -634,19 +636,23 @@ const SFX=(()=>{let ac=null,master,sfxB,musB,verb,amb=null,nb=null,mus=null;
   tick(){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.1);noise(t,.08,"lowpass",300,.8,.18,.004,o);grains(t,.06,3,1500,2500,.025,o);},
   wrong(){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.4);noise(t,.25,"lowpass",110,.8,.35,.01,o);tone(t,55,1.4,.18,"sine",o,.05);tone(t,58.27,1.4,.1,"sine",o,.05);},
   right(){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.6);[73.42,110,146.83,220].forEach((f,i)=>tone(t+i*.12,f,3.5,.08-i*.012,"sine",o,.5));},
-  stairs(){if(!ok())return;for(let i=0;i<6;i++)setTimeout(()=>fx.step("baldini"),i*230);},
+  stairs(){if(!ok())return;for(let i=0;i<7;i++)setTimeout(()=>{const t=ac.currentTime,o=out(sfxB,.25),v=.9+Math.random()*.2;
+    tone(t,70*v,.35,.22,"sine",o,.01);noise(t,.3,"lowpass",220*v,.7,.16,.015,o);
+    if(Math.random()<.7){const c=ac.createOscillator();c.type="sawtooth";const f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=900;f.Q.value=6;const a=ac.createGain();const st=t+.05+Math.random()*.1,d=.25+Math.random()*.25;
+     c.frequency.setValueAtTime(140+Math.random()*60,st);c.frequency.linearRampToValueAtTime(110+Math.random()*40,st+d);a.gain.setValueAtTime(0,st);a.gain.linearRampToValueAtTime(.02,st+.05);a.gain.exponentialRampToValueAtTime(.0001,st+d);
+     c.connect(f);f.connect(a);a.connect(o);c.start(st);c.stop(st+d+.05);}},i*620);},
   amb(id){if(!ac)return;const t=ac.currentTime;if(amb){const a=amb;a.g.gain.setTargetAtTime(0,t,.5);setTimeout(()=>{a.nodes.forEach(n=>{try{n.stop()}catch(e){}});clearInterval(a.iv);},2500);amb=null;}
    if(!id)return;const kind=AMB[id]||"room";const g=ac.createGain();g.gain.value=0;g.connect(sfxB);const nodes=[];let iv=null;
    const bed=(type,f,q,lv)=>{const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const a=ac.createGain();a.gain.value=lv;s.connect(fl);fl.connect(a);a.connect(g);s.start();nodes.push(s);return {fl,a};};
    if(kind==="room")bed("lowpass",200,.5,.4);
    if(kind==="cave"){const w=bed("bandpass",380,.8,.3);const lf=ac.createOscillator();lf.frequency.value=.07;const lg=ac.createGain();lg.gain.value=140;lf.connect(lg);lg.connect(w.fl.frequency);lf.start();nodes.push(lf);
     iv=setInterval(()=>{if(Math.random()<.45){const tt=ac.currentTime,o=tone(tt,900+Math.random()*500,.3,.03,"sine",out(g,.6));o.frequency.exponentialRampToValueAtTime(380,tt+.25);}},1500);}
-   if(kind==="street"){const w=bed("bandpass",600,.6,.3);bed("lowpass",150,.5,.3);const lf=ac.createOscillator();lf.frequency.value=.05;const lg=ac.createGain();lg.gain.value=220;lf.connect(lg);lg.connect(w.fl.frequency);lf.start();nodes.push(lf);}
-   if(kind==="crowd"){bed("lowpass",180,.5,.25);bed("bandpass",500,.7,.12);
+   if(kind==="street"){const w=bed("bandpass",600,.6,.05);bed("lowpass",140,.5,.16);const lf=ac.createOscillator();lf.frequency.value=.05;const lg=ac.createGain();lg.gain.value=220;lf.connect(lg);lg.connect(w.fl.frequency);lf.start();nodes.push(lf);}
+   if(kind==="crowd"){bed("lowpass",140,.5,.1);
     const vo=out(g,.5);iv=setInterval(()=>{const tt=ac.currentTime;const nv=2+Math.floor(Math.random()*3);
      for(let i=0;i<nv;i++){const st=tt+Math.random()*.4,f0=380+Math.random()*700,syl=2+Math.floor(Math.random()*4);
-      for(let k=0;k<syl;k++){const s0=st+k*(.09+Math.random()*.07);noise(s0,.07+Math.random()*.08,"bandpass",f0*(.85+Math.random()*.3),4,.05+Math.random()*.04,.02,vo);}}},420);}
-   g.gain.setTargetAtTime(kind==="crowd"?.22:.14,t+.3,.8);amb={g,nodes,iv};}
+      for(let k=0;k<syl;k++){const s0=st+k*(.09+Math.random()*.07);noise(s0,.08+Math.random()*.09,"bandpass",f0*(.85+Math.random()*.3),2.5,.45+Math.random()*.3,.025,vo);}}},420);}
+   g.gain.setTargetAtTime(kind==="crowd"?.3:.14,t+.3,.8);amb={g,nodes,iv};}
  };
  /* 배경 음악: 장면마다 느린 화음 + 드문 선율 */
  const N=n=>440*Math.pow(2,(n-69)/12);
@@ -807,6 +813,7 @@ function buildGrid(m,P){fence=P.fence||null;wall=P.wall||null;if(fence&&!P.col){
  if(COL.base)COL.min=Math.max(3,Math.round(COL.base*tot/COL.ref));const C=COL.cell,W=Math.ceil((x1-x0)/C)+1,H=Math.ceil((z1-z0)/C)+1,cnt=new Uint16Array(W*H);
  for(let i=0;i<pts.length;i+=2){const gx=((pts[i]-x0)/C)|0,gz=((pts[i+1]-z0)/C)|0;const k=gz*W+gx;if(cnt[k]<65535)cnt[k]++;}
  const raw=new Uint8Array(W*H);for(let k=0;k<W*H;k++)raw[k]=cnt[k]>=COL.min?1:0;
+ if(P.seal)for(const[a0,b0,a1,b1]of P.seal){for(let z=Math.floor((b0-z0)/C);z<=Math.ceil((b1-z0)/C);z++)for(let x=Math.floor((a0-x0)/C);x<=Math.ceil((a1-x0)/C);x++)if(x>=0&&z>=0&&x<W&&z<H)raw[z*W+x]=1;}
  const blk=new Uint8Array(W*H),R=COL.r;
  for(let z=0;z<H;z++)for(let x=0;x<W;x++){if(!raw[z*W+x])continue;for(let dz=-R;dz<=R;dz++)for(let dx=-R;dx<=R;dx++){if(dx*dx+dz*dz>R*R+1)continue;const xx=x+dx,zz=z+dz;if(xx>=0&&zz>=0&&xx<W&&zz<H)blk[zz*W+xx]=1;}}
  const sx=((P.start[0]-x0)/C)|0,sz=((P.start[2]-z0)/C)|0;for(let dz=-4;dz<=4;dz++)for(let dx=-4;dx<=4;dx++){const xx=sx+dx,zz=sz+dz;if(xx>=0&&zz>=0&&xx<W&&zz<H)blk[zz*W+xx]=0;}
@@ -822,15 +829,15 @@ function blocked(x,z){if(wall&&(x-wall[0])*wall[2]+(z-wall[1])*wall[3]>0)return 
  if(gx<0||gz<0||gx>=grid.W||gz>=grid.H)return true;return grid.blk[gz*grid.W+gx]===1;}
 function robustBox(m){const xs=[],zs=[];m.forEachSplat((i,c)=>{if(i%40===0){xs.push(c.x);zs.push(c.z);}});
  const q=(a,f)=>{a.sort((x,y)=>x-y);return a[Math.floor(f*(a.length-1))];};return{x0:q(xs,.03),x1:q(xs,.97),z0:q(zs,.03),z1:q(zs,.97)};}
-function goFloor(f){const P=PLACES[S.place];SFX.stairs();toast(floorOf(P).stair.msg);go(S.place,f);}
+function goFloor(f){const P=PLACES[S.place];SFX.stairs();toast(floorOf(P).stair.msg,3500);go(S.place,f);}
 async function go(i,fl){
  if(S.loading||(i===S.place&&(fl??0)===S.floor))return;S.loading=true;S.place=i;S.floor=fl??0;placeAudio();const P=floorOf(PLACES[i]);S.spd=P.spd||1;
- $("placeName").textContent=P.name+(P.tag?" · "+P.tag:"");$("load").classList.remove("off");$("bar").firstChild.style.width="0";$("ltxt").textContent="불러오는 중";
+ $("placeName").textContent=P.name+(P.tag?" · "+P.tag:"");const fadeIn=mesh?new Promise(r=>setTimeout(r,1400)):Promise.resolve();$("load").classList.remove("off");$("bar").firstChild.style.width="0";$("ltxt").textContent="";
  try{let raw;if(/claude/.test(location.hostname)){raw=await fetchBytes(P.file);}else{try{raw=await fetchBytes(P.local);}catch(e){raw=await fetchBytes(P.file);}}const bytes=unzipStored(raw);
   $("ltxt").textContent="불러오는 중";
   const next=new SplatMesh({fileBytes:bytes,fileName:P.id+".spz"});await next.initialized;
-  if(mesh){scene.remove(mesh);mesh.dispose?.();}mesh=next;scene.add(mesh);bounds=robustBox(mesh);buildGrid(mesh,P);
-  camera.position.set(...P.start);camera.rotation.set(0,P.yaw,0);post.uniforms.lo.value=P.tone[0];post.uniforms.hi.value=P.tone[1];buildDots(P);buildTrail(P);buildTags();$("load").classList.add("off");if(P.stair&&P.stair.hint)setTimeout(()=>toast(P.stair.hint),900);
+  await fadeIn;if(mesh){scene.remove(mesh);mesh.dispose?.();}mesh=next;scene.add(mesh);bounds=robustBox(mesh);buildGrid(mesh,P);
+  camera.position.set(...P.start);camera.rotation.set(0,P.yaw,0);post.uniforms.lo.value=P.tone[0];post.uniforms.hi.value=P.tone[1];buildDots(P);buildTrail(P);buildTags();setTimeout(()=>$("load").classList.add("off"),250);if(P.stair&&P.stair.hint)setTimeout(()=>toast(P.stair.hint,5500),1600);
  }catch(e){console.error(e);$("ltxt").textContent=P.name+"을(를) 불러오지 못함";}
  S.loading=false;
 }
@@ -925,7 +932,7 @@ function openNote(c){S.overlay=true;for(const k in keys)keys[k]=false;const firs
 function closeAll(){if($("noteV").classList.contains("on"))SFX.card();else if($("repV").classList.contains("on"))SFX.close();if($("noteV").classList.contains("on")){unlockCheck();}$("noteV").classList.remove("on");$("repV").classList.remove("on");S.overlay=!!document.querySelector("#intro:not(.off),#pro.on");S.sel=null;}
 $("nX").addEventListener("click",closeAll);$("rX").addEventListener("click",closeAll);
 for(const v of document.querySelectorAll(".veil"))v.addEventListener("click",e=>{if(e.target===v)closeAll();});
-let toastT;function toast(s){$("toast").textContent=s;$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),s.length>40?3600:1400);}
+let toastT;function toast(s,ms){$("toast").textContent=s;$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),ms||(s.length>40?3600:1400));}
 
 /* ---------- 보고서 ---------- */
 function openReport(){S.tab=null;S.overlay=true;SFX.open();exitLock();renderReport();$("repV").classList.add("on");requestAnimationFrame(hintCheck);}
@@ -990,7 +997,7 @@ document.addEventListener("pointerlockchange",()=>$("cross").classList.toggle("o
 let drag=null,mouse={x:innerWidth/2,y:innerHeight/2};
 const look=(dx,dy,s)=>{camera.rotation.y-=dx*s;camera.rotation.x=Math.max(-1.3,Math.min(1.3,camera.rotation.x-dy*s));};
 canvas.addEventListener("pointerdown",e=>{if($("noteV").classList.contains("on")){closeAll();return;}if(S.overlay)return;drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener("pointermove",e=>{mouse={x:e.clientX,y:e.clientY};if(locked()){if(!S.overlay)look(e.movementX,e.movementY,.0022*(OPT.sens||1));return;}
+canvas.addEventListener("pointermove",e=>{mouse={x:e.clientX,y:e.clientY};if(locked()){if(!S.overlay)look(e.movementX,e.movementY,.0011*(OPT.sens||1));return;}
  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;look(dx,dy,.004);drag.x=e.clientX;drag.y=e.clientY;});
 canvas.addEventListener("pointerup",e=>{if(!drag)return;const moved=drag.moved;drag=null;if(moved||S.overlay)return;
  const c=locked()?hit(innerWidth/2,innerHeight/2):hit(e.clientX,e.clientY);
@@ -1012,7 +1019,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
   canvas.classList.toggle("hot",!!h&&!locked());$("cross").classList.toggle("hot",!!h);const A=$("aim");if(h){A.innerHTML=h.stairGo?esc(h.msg)+" <kbd>클릭</kbd>":(S.found[h.id]?esc(h.name)+" · 다시 보기 <kbd>클릭</kbd>":(h.kind==="s"?"향을 맡아 보기":"살펴보기")+" <kbd>클릭</kbd>");A.classList.add("on");}else A.classList.remove("on");}
  dimT+=((S.up?1:0)-dimT)*Math.min(1,dt*5);post.uniforms.dim.value=dimT;{const ov=document.querySelector("#repV.on,#noteV.on,#nar.on,#optV.on")?1:0;shT+=(ov-shT)*Math.min(1,dt*6);post.uniforms.shade.value=shT;}dotMat.uniforms.alpha.value=dimT;dotMat.uniforms.time.value=t;trailMat.uniforms.alpha.value=S.found[(PLACES[S.place]||{}).link]?0:dimT;trailMat.uniforms.time.value=t;
  {const U=post.uniforms.cl.value;let k=0;if(S.place>=0&&!S.up&&!S.loading){const FL=floorOf(PLACES[S.place]);const th=Math.tan(camera.fov*Math.PI/360);
-  for(const c of curClues().filter(c=>c.kind==="o").concat(FL.stair?[FL.stair]:[])){if(k>=12)break;tmp.set(...c.p);const d=tmp.distanceTo(camera.position);if(d>8)continue;tmp.project(camera);if(tmp.z>1||Math.abs(tmp.x)>1.3||Math.abs(tmp.y)>1.3)continue;U[k++].set(tmp.x*.5+.5,tmp.y*.5+.5,Math.min(.45,c.r/(d*th)*.5));}}
+  for(const c of curClues().filter(c=>c.kind==="o"&&c.hl!==0).concat(FL.stair?[FL.stair]:[])){if(k>=12)break;tmp.set(...c.p);const d=tmp.distanceTo(camera.position);if(d>8)continue;tmp.project(camera);if(tmp.z>1||Math.abs(tmp.x)>1.3||Math.abs(tmp.y)>1.3)continue;U[k++].set(tmp.x*.5+.5,tmp.y*.5+.5,Math.min(.45,c.r/(d*th)*.5));}}
   for(;k<12;k++)U[k].set(-9,-9,0);post.uniforms.asp.value=camera.aspect;}
  renderer.setRenderTarget(rt);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(postScene,postCam);
  renderer.autoClear=false;if(dimT>.05)renderer.render(dotScene,camera);if(dimT<.95&&tagScene.children.length){for(const m of tagScene.children)m.material.opacity=1-dimT;renderer.render(tagScene,camera);}renderer.autoClear=true;
@@ -1024,7 +1031,8 @@ drawBook();progress();{const m=location.search.match(/[?&]go=([a-z0-9]+)(?:-(\d)
 
 /* ---------- 엔딩: 단서를 모두 모으면 ---------- */
 let ended=false;
-function showEnd(){if(ended)return;ended=true;SFX.end();S.overlay=true;exitLock();closeAll();S.overlay=true;
+function showEnd(){if(ended)return;ended=true;SFX.end();S.overlay=true;exitLock();$("fade").classList.add("on");setTimeout(showEnd2,2400);}
+function showEnd2(){closeAll();S.overlay=true;setTimeout(()=>$("fade").classList.remove("on"),500);
  const e=$("end");e.classList.add("on");drawPortrait($("endC"),1);requestAnimationFrame(()=>e.classList.add("show"));
  setTimeout(()=>e.querySelector(".bottle").classList.add("on"),1400);const ps=e.querySelectorAll(".rec p");ps.forEach((p,i)=>setTimeout(()=>p.classList.add("on"),2600+i*1700));
  setTimeout(()=>$("endR").classList.add("on"),2600+ps.length*1700+600);}
@@ -1034,7 +1042,7 @@ const EPI=[
  {img:"ep/3.png",lines:["모두가 그를 사랑했지만, 그는 기뻐하지 않았다.","그는 태어날 때부터 자기 몸의 냄새가 없는 사람이었다.","사람들이 사랑한 것은 그가 아니라, 그가 소녀들에게서 훔친 향이었다."]},
  {img:"ep/4.png",lines:["마지막 소녀의 아버지가 단 위로 올라왔다.","딸을 죽인 남자를 벌하러 온 그는, 오히려 그를 끌어안고 용서를 빌었다.","그 품에서 나는 것은 딸의 향이었다."]},
  {img:"ep/5.png",lines:["그는 풀려났고, 몇 해 뒤 자신이 태어난 파리로 돌아갔다.","그는 남은 향수를 모두 머리 위로 쏟았다.","향에 취한 사람들이 몰려들었고, 그는 그들 속으로 사라졌다.","아침에는 빈 병 하나만 남았다."]},
- {img:"ep/6.png",lines:["나는 그녀가 남긴 흔적을 모았다. 그는 그녀에게서 향을 빼앗았다.","나는 단서를 모아 그녀의 초상을 완성했다.","그는 향을 모아 그녀의 향수를 완성했다.","그러나 둘 중 어디에도, 그녀는 없다."]}];
+ {img:"ep/6.png",lines:["나는 그녀가 남긴 흔적을 모았다.","그는 그녀에게서 향을 빼앗았다.","나는 단서를 모아 그녀의 초상을 완성했다.","그는 향을 모아 그녀의 향수를 완성했다.","그러나 둘 중 어디에도, 그녀는 없다."]}];
 let epI=-1,epL=0,epF=false,epDone=false;
 function epiEnd(){if(epDone)return;epDone=true;$("epiCap").innerHTML="";$("epiFin").classList.add("on");setTimeout(()=>$("epiR").focus(),2000);}
 function epiNext(){if(epDone)return;const P0=EPI[epI];
