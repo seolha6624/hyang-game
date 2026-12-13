@@ -459,6 +459,14 @@ body.clean #portrait .plb{display:none}
 #gRow{display:none;justify-content:center;align-items:flex-end;gap:0;margin:2px 0 14px}#gRow.on{display:flex}
 #gRow div{padding:0 16px;font-size:13.5px;font-weight:700;color:#4a3828;text-align:center}#gRow div+div{border-left:1px solid rgba(74,56,40,.35)}
 #gRow img{display:block;margin:0 auto 8px;height:64px}#gRow div{padding:0 30px}
+
+/* 표지 (유진 이미지) */
+#intro{background:#0b0705!important;padding:0!important;display:block!important}
+#intro .cover{position:absolute;left:50%;top:50%;width:max(100vw,177.7vh);aspect-ratio:1672/941;transform:translate(-50%,-50%);background:url(img_cover.jpg) center/100% 100% no-repeat}
+#intro .cover button{position:absolute;margin:0!important;padding:0!important;background:none!important;border:0;filter:none!important;cursor:pointer;transition:background .3s,box-shadow .3s}
+#intro #inGo{left:60.6%;top:51.6%;width:23%;height:7.4%}
+#intro #inOpt{left:68.2%;top:61.6%;width:9.4%;height:5.6%}
+#intro .cover button:hover,#intro .cover button:focus-visible{background:radial-gradient(ellipse at center,rgba(236,220,180,.16),rgba(236,220,180,0) 70%)!important;transform:none}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -483,19 +491,7 @@ body.clean #portrait .plb{display:none}
 <p>3D 공간을 이동하는 과정에서 어지러움이나 피로를 느낄 경우, 즉시 플레이를 중단하고 휴식을 취하십시오.</p>
 <p>본 게임은 이용자의 개인정보를 수집하거나 외부로 전송하지 않습니다.</p>
 <button type="button" id="wGo">확인</button></div></div>
-<div id="intro" role="dialog" aria-modal="true" aria-labelledby="inH"><div class="card">
-<div class="kick">파트리크 쥐스킨트 《향수》 원작</div>
-<h1 id="inH">향의 장부</h1>
-<div class="orn" aria-hidden="true"><i></i><b>◆</b><i></i></div>
-<div class="sub">마지막 소녀를 찾는 수사</div>
-<ul class="keys">
-<li><span class="k" data-km="fwd">W</span><span class="k" data-km="left">A</span><span class="k" data-km="back">S</span><span class="k" data-km="right">D</span><em>이동</em></li>
-<li><span class="k wide">마우스</span><em>시점 전환</em></li>
-<li><span class="k wide">클릭</span><em>단서 수집</em></li>
-<li><span class="k" data-km="book">Q</span><em>수첩 들기 / 내리기</em></li>
-<li><span class="k" data-km="report">E</span><em>보고서 열기 / 닫기 · 옵션</em></li>
-</ul>
-<button type="button" id="inGo">시작하기</button><button type="button" class="optOpen" id="inOpt">옵션</button></div></div>
+<div id="intro" role="dialog" aria-modal="true" aria-label="향의 장부"><div class="cover"><button type="button" id="inGo" aria-label="시작하기"></button><button type="button" class="optOpen" id="inOpt" aria-label="옵션"></button></div></div>
 <div id="pro" aria-live="polite"><div class="stage"><div class="pimg" id="pA"></div><div class="pimg" id="pB"></div></div><div class="bar"><div class="cap" id="proCap"></div><button type="button" class="nx" id="proNx" aria-label="다음">▼</button></div><button type="button" class="skip" id="proSkip">건너뛰기 ▸▸</button></div>
 <div id="end" role="dialog" aria-modal="true" aria-label="수사 기록"><div class="ph"><canvas id="endC"></canvas><div class="cap"><span>No. 25</span><b>100%</b></div></div>
 <img class="bottle" src="img_bottle.png" alt="향수병"><div class="rec"><h2>수사 기록 · 마지막 장</h2><p>향 추출 완료.</p><p>로르 리시, 사망.</p><p>라 나풀 여관, 어젯밤.</p><button type="button" id="endR">이어서</button></div></div>
