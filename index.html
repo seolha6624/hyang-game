@@ -506,8 +506,8 @@ import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
    kind "o" = 장부를 내렸을 때 보이는 것, "s" = 장부를 들었을 때 보이는 것.
    p = 공간 안 위치, r = 클릭 범위(투명 구). 위치는 손으로 고칠 수 있음. */
 const PLACES = [
- { id:"workshop", desc:"그라스 · 꽃 향을 기름에 담는 공방", close:7, link:"w14", nar:"이 병을 만든 사람은 그라스에 오기 전, 몽펠리에의 한 귀족 밑에 있었다. 나는 그의 지난 길을 거슬러 올라가 보기로 했다.", name:"그라스 향수 공방", file:"/_blob/7713c30d1ff27e36f581d4bd308a8029", local:"spz/workshop.zip", start:[0,1.5,0.4], yaw:0, tone:[0.10,0.98],
-   line:["이 공방에서는 ", "", "에서 꽃의 향을 기름에 옮겨 담았다. 그런데 ", "", "에서는 꽃이 아니라 사람의 냄새가 났다. 사람의 몸과 공기를 연구하던 곳, ", "", "(으)로 가 봐야 한다."], ans:[["w1", "w3"], ["w14"], ["@lab"]], need:["o", "s", "p"],
+ { id:"workshop", desc:"그라스 · 꽃 향을 기름에 담는 공방", close:7, link:"w14", nar:"사라진 소녀들의 옷과 머리카락도 이렇게 냄새를 얻기 위한 것이었을까. 이 병을 만든 사람은 그라스에 오기 전, 몽펠리에의 한 귀족 밑에 있었다. 나는 그의 지난 길을 거슬러 올라가 보기로 했다.", name:"그라스 향수 공방", file:"/_blob/7713c30d1ff27e36f581d4bd308a8029", local:"spz/workshop.zip", start:[0,1.5,0.4], yaw:0, tone:[0.10,0.98],
+   line:["이 공방에서는 ", "", "에서 꽃의 향을 기름에 옮겨 담았다. 그런데 ", "", "에서는 꽃이 아니라 사람의 냄새가 났다. 누군가 꽃이 아니라 사람에게서 향을 얻으려 했다. 사람의 몸과 공기를 연구하던 곳, ", "", "(으)로 가 봐야 한다."], ans:[["w1", "w3"], ["w14"], ["@lab"]], need:["o", "s", "p"],
    clues:[
    { id:"w1", kind:"o", name:"기름 솥", p:[-0.3,0.75,-3.0], r:.55, t:"큰 구리 솥에 녹은 기름이 차 있다. 흰 꽃이 둥둥 떠 있다. 옆에 긴 나무 주걱과 삽이 있다." },
    { id:"w3", kind:"o", name:"유리판 선반", p:[2.6,1.4,-2.48], r:.6, t:"유리판마다 하얀 기름이 발라져 있고, 그 위에 흰 꽃이 펴져 있다." },
@@ -567,13 +567,13 @@ const PLACES = [
    { id:"m10", kind:"o", name:"버려진 손수레", p:[-0.08,0.86,1.25], r:0.4, t:"과일 장수가 두고 간 손수레가 길가에 비스듬히 서 있다. 바닥에 자두 몇 알이 짓눌려 있다. 누군가 서둘러 자리를 뜬 것 같다." },
  ]},
  { id:"exec", link:"e6", nar:"바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다. 여관 2층의 창문 하나가 조금 열려 있었다.", desc:"그라스 · 리시 일행이 떠난 아침의 광장", name:"그라스 광장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95],
-   line:["", "에 따르면 리시는 딸을 데리고 그르노블로 떠났다. 그러나 ", "", "은 북쪽 성문이 아니라 바다 쪽 길을 따라 이어졌다. 그 길 끝, 바닷가 마을 라 나풀의 여관으로 가야 한다."], ans:[["e9"], ["e6"]], need:["o", "s"],
+   line:["", "에 따르면 리시는 딸을 데리고 그르노블로 떠났다. 그러나 ", "", "은 북쪽 성문이 아니라 바다 쪽 길을 따라 이어졌다. 소문은 그르노블을 말하지만, 그녀의 향은 거짓말을 하지 않는다. 그 길 끝, 바닷가 마을 라 나풀의 여관으로 가야 한다."], ans:[["e9"], ["e6"]], need:["o", "s"],
    clues:[
    { id:"e1", kind:"o", name:"닫힌 2층 덧창", p:[-43.38,4.39,-20.35], r:1.2, t:"광장을 내려다보는 큰 저택의 2층 덧창이 모두 닫혀 있다. 사람들은 그 집이 이 도시에서 가장 부유한 제2집정관 리시의 집이라고 했다. 어제까지 그 창가에 붉은 머리의 딸이 서 있곤 했다." },
    { id:"e2", kind:"o", name:"새로 난 바퀴 자국", p:[-30.36,0.56,-31.12], r:0.6, t:"광장 바닥에 마차 바퀴 자국이 새로 나 있다. 새벽에 여러 대의 마차가 짐을 싣고 이 광장을 지나갔다." },
    { id:"e3", kind:"o", name:"비어 있는 한가운데", p:[-38,0.4,-30], r:1.0, t:"장날이면 꽃 수레가 서던 광장 한가운데가 텅 비어 있다. 오늘은 아무도 자리를 펴지 않았다. 사람들은 겁에 질려 딸들을 집 안에 두었다." },
    { id:"e4", kind:"s", name:"바람에 실린 오렌지꽃 향", p:[-34,1.8,-27], r:0.8, t:"그라스의 분지에서 오렌지꽃 향기가 부드러운 바람에 실려 온다. 날씨는 따뜻하고, 믿을 수 없을 만큼 고요하다." },
-   { id:"e6", kind:"s", name:"광장을 가로지른 향", p:[-38,1.7,-30], r:1.0, t:"희미하지만 또렷한 향 한 줄기가 광장을 가로질러 남아 있다. 마레 거리의 벽돌에 남아 있던 향과 결이 같다. 향은 북쪽 성문이 아니라, 바다 쪽으로 내려가는 길로 이어진다." },
+   { id:"e6", kind:"s", name:"광장을 가로지른 향", p:[-38,1.7,-30], r:1.0, t:"희미하지만 또렷한 향 한 줄기가 광장을 가로질러 남아 있다. 마레 거리의 벽돌에 남아 있던 향과 결이 같다. 향은 북쪽 성문이 아니라, 바다 쪽으로 내려가는 길로 이어진다. 그 길로 하루를 가면 바닷가 마을 라 나풀에 닿는다. 그 마을에서 밤을 묵을 곳은 여관 하나뿐이다." },
    { id:"e8", kind:"s", name:"마차가 남긴 냄새", p:[-36.8,1.4,-28.8], r:0.9, t:"말과 가죽, 기름 먹인 바퀴 냄새가 북쪽 성문 쪽으로 길게 이어진다. 짐을 잔뜩 실은 마차들이다. 그러나 그 냄새 속에 붉은 머리의 향은 섞여 있지 않다." },
    { id:"e9", kind:"o", name:"사람들의 수군거림", p:[-34.8,1.0,-28.8], r:0.5, t:"사람들이 모여 수군댄다. 리시가 딸을 데리고 그르노블로 떠났다고 한다. 살인자가 그르노블로 옮겨 갔다는 소문이 돌았기 때문이라고." },
    { id:"e10", kind:"s", name:"닫힌 집들의 냄새", p:[-30.3,1.4,-31.0], r:0.45, t:"닫힌 집들에서 식초와 향초 냄새가 새어 나온다. 사람들은 딸들의 방문을 걸어 잠그고, 냄새로라도 살인자를 막으려 한다." },
@@ -721,9 +721,9 @@ scene.add(new SparkRenderer({renderer}));
 const rt=new THREE.WebGLRenderTarget(2,2); rt.texture.minFilter=rt.texture.magFilter=THREE.NearestFilter;
 const post=new THREE.ShaderMaterial({
  uniforms:{t:{value:rt.texture},res:{value:new THREE.Vector2(2,2)},ink:{value:new THREE.Color("#2b2219")},mid:{value:new THREE.Color("#8a7458")},paper:{value:new THREE.Color("#e6dcc6")},
-   lo:{value:DITHER.lo},hi:{value:DITHER.hi},dim:{value:0},cl:{value:Array.from({length:12},()=>new THREE.Vector3(-9,-9,0))},asp:{value:1}},
+   lo:{value:DITHER.lo},hi:{value:DITHER.hi},dim:{value:0},shade:{value:0},cl:{value:Array.from({length:12},()=>new THREE.Vector3(-9,-9,0))},asp:{value:1}},
  vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",
- fragmentShader:`varying vec2 vUv;uniform sampler2D t;uniform vec2 res;uniform vec3 ink,mid,paper;uniform float lo,hi,dim,asp;uniform vec3 cl[12];
+ fragmentShader:`varying vec2 vUv;uniform sampler2D t;uniform vec2 res;uniform vec3 ink,mid,paper;uniform float lo,hi,dim,asp,shade;uniform vec3 cl[12];
   float bayer4(vec2 p){ivec2 i=ivec2(mod(p,4.0));int b[16]=int[16](0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5);return (float(b[i.y*4+i.x])+0.5)/16.0;}
   float tone(vec2 pix){vec3 c=pow(texture2D(t,(pix+.5)/res).rgb,vec3(1.0/2.2));float l=clamp((dot(c,vec3(.299,.587,.114))-lo)/(hi-lo),0.,1.);return mix(l,smoothstep(0.,1.,l),.6);}
   void main(){vec2 pix=floor(vUv*res);
@@ -734,7 +734,7 @@ const post=new THREE.ShaderMaterial({
    float fg=clamp((l0-.5)*1.25+.52,0.,1.);
    float l=mix(bg,fg,m);
    float ex=tone(pix+vec2(1,0))-tone(pix-vec2(1,0)),ey=tone(pix+vec2(0,1))-tone(pix-vec2(0,1));float edge=length(vec2(ex,ey));
-   l=.05+l*.97;l*=mix(1.0,0.5,dim);
+   l=.05+l*.97;l*=mix(1.0,0.5,dim);l=mix(l,.22,shade*.55);
    float q=l*2.+bayer4(pix)-.5;vec3 col=q<.5?ink:(q<1.5?mid:paper);
    if(m>.5&&edge>.32&&dim<.5)col=ink;
    gl_FragColor=vec4(col,1.);}`});
@@ -900,7 +900,7 @@ function buildTags(){while(tagScene.children.length){const m=tagScene.children.p
   sp.scale.set(.2,.12,1);sp.position.set(c.p[0],c.p[1]+Math.min(c.r,.35)*.6,c.p[2]);tagScene.add(sp);}}
 
 /* ---------- 장부 들기/내리기 ---------- */
-let dimT=0;
+let shT=0;let dimT=0;
 function toggleBook(){if(S.overlay)return;S.up=!S.up;SFX.book(S.up);$("book").classList.toggle("up",S.up);$("book").setAttribute("aria-label",S.up?"수첩 내리기":"수첩 들기");drawBook();}
 $("book").addEventListener("click",toggleBook);
 
@@ -1005,7 +1005,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
   camera.position.y=EYE;}
  if((hoverT+=dt)>.12){hoverT=0;const h=!S.overlay&&(locked()?hit(innerWidth/2,innerHeight/2):hit(mouse.x,mouse.y));
   canvas.classList.toggle("hot",!!h&&!locked());$("cross").classList.toggle("hot",!!h);const A=$("aim");if(h){A.innerHTML=h.stairGo?esc(h.msg)+" <kbd>클릭</kbd>":(S.found[h.id]?esc(h.name)+" · 다시 보기 <kbd>클릭</kbd>":(h.kind==="s"?"향을 맡아 보기":"살펴보기")+" <kbd>클릭</kbd>");A.classList.add("on");}else A.classList.remove("on");}
- dimT+=((S.up?1:0)-dimT)*Math.min(1,dt*5);post.uniforms.dim.value=dimT;dotMat.uniforms.alpha.value=dimT;dotMat.uniforms.time.value=t;trailMat.uniforms.alpha.value=S.found[(PLACES[S.place]||{}).link]?0:dimT;trailMat.uniforms.time.value=t;
+ dimT+=((S.up?1:0)-dimT)*Math.min(1,dt*5);post.uniforms.dim.value=dimT;{const ov=document.querySelector("#repV.on,#noteV.on,#nar.on,#optV.on")?1:0;shT+=(ov-shT)*Math.min(1,dt*6);post.uniforms.shade.value=shT;}dotMat.uniforms.alpha.value=dimT;dotMat.uniforms.time.value=t;trailMat.uniforms.alpha.value=S.found[(PLACES[S.place]||{}).link]?0:dimT;trailMat.uniforms.time.value=t;
  {const U=post.uniforms.cl.value;let k=0;if(S.place>=0&&!S.up&&!S.loading){const FL=floorOf(PLACES[S.place]);const th=Math.tan(camera.fov*Math.PI/360);
   for(const c of curClues().filter(c=>c.kind==="o").concat(FL.stair?[FL.stair]:[])){if(k>=12)break;tmp.set(...c.p);const d=tmp.distanceTo(camera.position);if(d>8)continue;tmp.project(camera);if(tmp.z>1||Math.abs(tmp.x)>1.3||Math.abs(tmp.y)>1.3)continue;U[k++].set(tmp.x*.5+.5,tmp.y*.5+.5,Math.min(.45,c.r/(d*th)*.5));}}
   for(;k<12;k++)U[k].set(-9,-9,0);post.uniforms.asp.value=camera.aspect;}
