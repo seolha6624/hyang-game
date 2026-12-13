@@ -566,7 +566,7 @@ const PLACES = [
    { id:"m9", kind:"s", name:"벽돌에 남은 향", p:[2.6,1.6,-3.5], r:0.4, t:"골목 끝 벽돌에 아주 희미한 향이 남아 있다. 그라스에서 죽은 소녀들에게서 맡았다는 향과 결이 같다. 이 향을 지닌 누군가가 그라스에 아직 살아 있을지도 모른다." },
    { id:"m10", kind:"o", name:"버려진 손수레", p:[-0.08,0.86,1.25], r:0.4, t:"과일 장수가 두고 간 손수레가 길가에 비스듬히 서 있다. 바닥에 자두 몇 알이 짓눌려 있다. 누군가 서둘러 자리를 뜬 것 같다." },
  ]},
- { id:"exec", link:"e6", nar:"바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다. 여관 2층의 창문 하나가 조금 열려 있었다.", desc:"그라스 · 리시 일행이 떠난 아침의 광장", name:"그라스 광장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95],
+ { id:"exec", link:"e6", nar:"바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다. 여관 2층의 창문 하나가 조금 열려 있었다.", desc:"그라스 · 리시 일행이 떠난 아침의 광장", name:"그라스 광장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95], fence:[-33,-27,10], band:[0.2,1.8], col:{cell:.25,r:1,base:10,ref:665632}, reach:12,
    line:["", "에 따르면 리시는 딸을 데리고 그르노블로 떠났다. 그러나 ", "", "은 북쪽 성문이 아니라 바다 쪽 길을 따라 이어졌다. 소문은 그르노블을 말하지만, 그녀의 향은 거짓말을 하지 않는다. 그 길 끝, 바닷가 마을 라 나풀의 여관으로 가야 한다."], ans:[["e9"], ["e6"]], need:["o", "s"],
    clues:[
    { id:"e1", kind:"o", name:"닫힌 2층 덧창", p:[-43.38,4.39,-20.35], r:1.2, t:"광장을 내려다보는 큰 저택의 2층 덧창이 모두 닫혀 있다. 사람들은 그 집이 이 도시에서 가장 부유한 제2집정관 리시의 집이라고 했다. 어제까지 그 창가에 붉은 머리의 딸이 서 있곤 했다." },
@@ -585,7 +585,7 @@ function narOff(e){if(!$("nar").classList.contains("on")||performance.now()-narA
 addEventListener("pointerdown",narOff,true);addEventListener("keydown",narOff,true);
 function unlockCheck(){}
 function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
- const okN=P.ans.filter((a,k)=>a.includes(S.fill[P.id+":"+k])).length;if(okN<P.ans.length){SFX.wrong();const KN=["한","두","세","네","다섯"];toast(KN[P.ans.length-1]+" 칸 중 "+(okN?KN[okN-1]+" 칸이":"한 칸도")+" 맞다. 맞지 않는 단서가 있는 것 같다. 다시 한 번 단서들을 확인해보자.");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
+ const okN=P.ans.filter((a,k)=>a.includes(S.fill[P.id+":"+k])).length;if(okN<P.ans.length){SFX.wrong();const KN=["한","두","세","네","다섯"];toast((okN?KN[P.ans.length-1]+" 칸 중 "+KN[okN-1]+" 칸만 맞는 것 같다.":(P.ans.length===2?"두 칸 모두":KN[P.ans.length-1]+" 칸 모두")+" 맞지 않는 것 같다.")+" 다시 한 번 단서들을 확인해보자.");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
  S.done[P.id]=true;SFX.right();renderReport();const nx=pi+1;
  if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서에서 '"+(({workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"광장"})[PLACES[nx].id]||PLACES[nx].name)+"' 탭을 열면 "+PLACES[nx].name+"(으)로 이동할 수 있다"),300);}}
  else if(!ended){if(P.nar){setTimeout(()=>{narrate(P.nar,"");narDone=()=>{if(!ended)setTimeout(showEnd,700);};},300);}else setTimeout(showEnd,900);}}
@@ -594,8 +594,8 @@ let _o={};try{_o=JSON.parse(localStorage.getItem("hyangOpt")||"{}");}catch(e){}
 const OPT=Object.assign({music:.55,sfx:.8,sens:1,bright:1},_o);
 function saveOpt(){try{localStorage.setItem("hyangOpt",JSON.stringify(OPT));}catch(e){}}
 const SFX=(()=>{let ac=null,master,sfxB,musB,verb,amb=null,nb=null,mus=null;
- const SURF={workshop:"wood",lab:"wood",baldini:"wood",cave:"stone",marais:"stone",exec:"stone"};
- const AMB={workshop:"room",lab:"room",baldini:"room",cave:"cave",marais:"street",exec:"street"};
+ const SURF={workshop:"wood",lab:"wood",baldini:"wood",cave:"stone",marais:"stone",exec:"plaza"};
+ const AMB={workshop:"room",lab:"room",baldini:"room",cave:"cave",marais:"street",exec:"crowd"};
  function init(){if(ac){if(ac.state==="suspended")ac.resume();return true;}try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return false;}
   master=ac.createGain();master.gain.value=1;master.connect(ac.destination);
   sfxB=ac.createGain();sfxB.gain.value=OPT.sfx;sfxB.connect(master);musB=ac.createGain();musB.gain.value=OPT.music*.5;musB.connect(master);
@@ -610,7 +610,8 @@ const SFX=(()=>{let ac=null,master,sfxB,musB,verb,amb=null,nb=null,mus=null;
  /* 효과음 */
  const fx={
   step(place){if(!ok())return;const t=ac.currentTime,v=.85+Math.random()*.3,o=out(sfxB,.08);
-   if(SURF[place]==="stone"){noise(t,.09,"bandpass",1800*v,1.2,.16,.005,o);noise(t,.14,"lowpass",260*v,.7,.22,.005,o);}
+   if(SURF[place]==="plaza"){noise(t,.22,"lowpass",420*v,.6,.2,.02,o);noise(t+.01,.16,"bandpass",650*v,.8,.035,.02,o);grains(t+.02,.12,3,500,1100,.012,o);}
+   else if(SURF[place]==="stone"){noise(t,.09,"bandpass",1800*v,1.2,.16,.005,o);noise(t,.14,"lowpass",260*v,.7,.22,.005,o);}
    else{noise(t,.07,"bandpass",900*v,1.5,.1,.005,o);tone(t,95*v,.12,.2,"sine",o);noise(t,.18,"lowpass",180,.7,.18,.005,o);}},
   book(up){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.2);
    if(up){                                                       // 책이 천천히 펼쳐지는 소리
@@ -641,7 +642,11 @@ const SFX=(()=>{let ac=null,master,sfxB,musB,verb,amb=null,nb=null,mus=null;
    if(kind==="cave"){const w=bed("bandpass",380,.8,.3);const lf=ac.createOscillator();lf.frequency.value=.07;const lg=ac.createGain();lg.gain.value=140;lf.connect(lg);lg.connect(w.fl.frequency);lf.start();nodes.push(lf);
     iv=setInterval(()=>{if(Math.random()<.45){const tt=ac.currentTime,o=tone(tt,900+Math.random()*500,.3,.03,"sine",out(g,.6));o.frequency.exponentialRampToValueAtTime(380,tt+.25);}},1500);}
    if(kind==="street"){const w=bed("bandpass",600,.6,.3);bed("lowpass",150,.5,.3);const lf=ac.createOscillator();lf.frequency.value=.05;const lg=ac.createGain();lg.gain.value=220;lf.connect(lg);lg.connect(w.fl.frequency);lf.start();nodes.push(lf);}
-   g.gain.setTargetAtTime(.14,t+.3,.8);amb={g,nodes,iv};}
+   if(kind==="crowd"){bed("lowpass",180,.5,.25);bed("bandpass",500,.7,.12);
+    const vo=out(g,.5);iv=setInterval(()=>{const tt=ac.currentTime;const nv=2+Math.floor(Math.random()*3);
+     for(let i=0;i<nv;i++){const st=tt+Math.random()*.4,f0=380+Math.random()*700,syl=2+Math.floor(Math.random()*4);
+      for(let k=0;k<syl;k++){const s0=st+k*(.09+Math.random()*.07);noise(s0,.07+Math.random()*.08,"bandpass",f0*(.85+Math.random()*.3),4,.05+Math.random()*.04,.02,vo);}}},420);}
+   g.gain.setTargetAtTime(kind==="crowd"?.22:.14,t+.3,.8);amb={g,nodes,iv};}
  };
  /* 배경 음악: 장면마다 느린 화음 + 드문 선율 */
  const N=n=>440*Math.pow(2,(n-69)/12);
@@ -794,12 +799,12 @@ async function fetchBytes(url){if(cache[url])return cache[url];const r=await fet
 function unzipStored(buf){const v=new DataView(buf);if(v.getUint32(0,true)!==0x04034b50)return buf;
  const size=v.getUint32(22,true),n=v.getUint16(26,true),x=v.getUint16(28,true),s=30+n+x;return buf.slice(s,s+(size||buf.byteLength-s));}
 /* 충돌: 눈높이 아래 몸이 지나가는 높이의 점 밀도로 막힌 칸을 만든다 */
-const COL={cell:.1,r:1,min:22};let grid=null;
+const COLD={cell:.1,r:1,min:22};let grid=null;
 let fence=null,wall=null;
-function buildGrid(m,P){fence=P.fence||null;wall=P.wall||null;if(fence){grid=null;return;}const pts=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
- const BD0=0;m.forEachSplat((i,c,sc,q,op)=>{const BD=P.band||[.25,1.75];if(c.y<BD[0]||c.y>BD[1]||(op!==undefined&&op<.25))return;pts.push(c.x,c.z);
+function buildGrid(m,P){fence=P.fence||null;wall=P.wall||null;if(fence&&!P.col){grid=null;return;}const COL=Object.assign({},COLD,P.col||{});let tot=0;const pts=[];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
+ const BD0=0;m.forEachSplat((i,c,sc,q,op)=>{tot++;const BD=P.band||[.25,1.75];if(c.y<BD[0]||c.y>BD[1]||(op!==undefined&&op<.25))return;pts.push(c.x,c.z);
   if(c.x<x0)x0=c.x;if(c.x>x1)x1=c.x;if(c.z<z0)z0=c.z;if(c.z>z1)z1=c.z;});
- const C=COL.cell,W=Math.ceil((x1-x0)/C)+1,H=Math.ceil((z1-z0)/C)+1,cnt=new Uint16Array(W*H);
+ if(COL.base)COL.min=Math.max(3,Math.round(COL.base*tot/COL.ref));const C=COL.cell,W=Math.ceil((x1-x0)/C)+1,H=Math.ceil((z1-z0)/C)+1,cnt=new Uint16Array(W*H);
  for(let i=0;i<pts.length;i+=2){const gx=((pts[i]-x0)/C)|0,gz=((pts[i+1]-z0)/C)|0;const k=gz*W+gx;if(cnt[k]<65535)cnt[k]++;}
  const raw=new Uint8Array(W*H);for(let k=0;k<W*H;k++)raw[k]=cnt[k]>=COL.min?1:0;
  const blk=new Uint8Array(W*H),R=COL.r;
@@ -807,13 +812,13 @@ function buildGrid(m,P){fence=P.fence||null;wall=P.wall||null;if(fence){grid=nul
  const sx=((P.start[0]-x0)/C)|0,sz=((P.start[2]-z0)/C)|0;for(let dz=-4;dz<=4;dz++)for(let dx=-4;dx<=4;dx++){const xx=sx+dx,zz=sz+dz;if(xx>=0&&zz>=0&&xx<W&&zz<H)blk[zz*W+xx]=0;}
  /* 문처럼 뚫린 곳을 막기: 벽을 크게 부풀려 틈을 닫은 뒤 시작점에서 닿는 방만 걸을 수 있게 */
  const dil=(src,R)=>{const o=new Uint8Array(W*H);for(let z=0;z<H;z++)for(let x=0;x<W;x++){if(!src[z*W+x])continue;for(let dz=-R;dz<=R;dz++)for(let dx=-R;dx<=R;dx++){if(dx*dx+dz*dz>R*R+1)continue;const xx=x+dx,zz=z+dz;if(xx>=0&&zz>=0&&xx<W&&zz<H)o[zz*W+xx]=1;}}return o;};
- if(!P.close){let n=0;for(const b of blk)n+=b;grid={x0,z0,W,H,blk,ratio:n/(W*H)};return;}
+ if(!P.close){let n=0;for(const b of blk)n+=b;grid={x0,z0,W,H,blk,ratio:n/(W*H),cell:C};return;}
  const CL=P.close;const big=dil(raw,CL);for(let dz=-3;dz<=3;dz++)for(let dx=-3;dx<=3;dx++){const xx=sx+dx,zz=sz+dz;if(xx>=0&&zz>=0&&xx<W&&zz<H)big[zz*W+xx]=0;}
  const room=new Uint8Array(W*H),st=[sz*W+sx];room[sz*W+sx]=1;
  while(st.length){const k=st.pop(),x=k%W,z=(k/W)|0;for(const[dx,dz]of[[1,0],[-1,0],[0,1],[0,-1]]){const xx=x+dx,zz=z+dz;if(xx<0||zz<0||xx>=W||zz>=H)continue;const j=zz*W+xx;if(!room[j]&&!big[j]){room[j]=1;st.push(j);}}}
  const roomD=dil(room,CL-COL.r);for(let k=0;k<W*H;k++)if(!roomD[k])blk[k]=1;
- let n=0;for(const b of blk)n+=b;grid={x0,z0,W,H,blk,ratio:n/(W*H)};}
-function blocked(x,z){if(wall&&(x-wall[0])*wall[2]+(z-wall[1])*wall[3]>0)return true;if(fence)return Math.hypot(x-fence[0],z-fence[1])>fence[2];if(!grid)return false;const gx=Math.floor((x-grid.x0)/COL.cell),gz=Math.floor((z-grid.z0)/COL.cell);
+ let n=0;for(const b of blk)n+=b;grid={x0,z0,W,H,blk,ratio:n/(W*H),cell:C};}
+function blocked(x,z){if(wall&&(x-wall[0])*wall[2]+(z-wall[1])*wall[3]>0)return true;if(fence&&Math.hypot(x-fence[0],z-fence[1])>fence[2])return true;if(!grid)return false;const gx=Math.floor((x-grid.x0)/grid.cell),gz=Math.floor((z-grid.z0)/grid.cell);
  if(gx<0||gz<0||gx>=grid.W||gz>=grid.H)return true;return grid.blk[gz*grid.W+gx]===1;}
 function robustBox(m){const xs=[],zs=[];m.forEachSplat((i,c)=>{if(i%40===0){xs.push(c.x);zs.push(c.z);}});
  const q=(a,f)=>{a.sort((x,y)=>x-y);return a[Math.floor(f*(a.length-1))];};return{x0:q(xs,.03),x1:q(xs,.97),z0:q(zs,.03),z1:q(zs,.97)};}
@@ -910,7 +915,7 @@ function hit(cx,cy){if(S.place<0||S.loading)return null;
  v2.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(v2,camera);
  let best=null,bd=1e9;const FL=floorOf(PLACES[S.place]);for(const c of curClues().concat(FL.stair&&!S.up?[Object.assign({stairGo:true},FL.stair)]:[])){if(!c.stairGo&&(c.kind==="s")!==S.up)continue;
   tmp.set(...c.p);const sph=new THREE.Sphere(tmp,c.r);const pt=ray.ray.intersectSphere(sph,new THREE.Vector3());
-  if(pt){const d=pt.distanceTo(camera.position);if(d<bd&&d<7){bd=d;best=c;}}}
+  if(pt){const d=pt.distanceTo(camera.position);if(d<bd&&d<(PLACES[S.place].reach||7)){bd=d;best=c;}}}
  return best;}
 function openNote(c){S.overlay=true;for(const k in keys)keys[k]=false;const first=!S.found[c.id];SFX.clue(c.kind,first);
  if(first){S.found[c.id]=true;S.order.push(c.id);progress();toast("보고서에 붙임");buildTags();}
