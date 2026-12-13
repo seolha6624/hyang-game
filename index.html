@@ -431,6 +431,12 @@ body.clean #portrait .plb{display:none}
 #report .slip i{font-size:10px}
 
 #spread>section:last-of-type{padding-bottom:4px!important}
+
+#rtabs .itab.off{color:#9a876a!important;opacity:.55}
+#report h3 .goto{font:inherit;font-size:12px;font-weight:700;color:#4a3828;background:none;border:0;border-bottom:1px solid #4a3828;padding:0 1px;cursor:pointer}
+#report h3 .goto:hover{color:#1a120b;border-bottom-color:#1a120b}
+#report .rphoto .cap{bottom:3.2%!important;left:7%!important;right:17%!important}
+#report .confimg{bottom:-1.8%!important;right:2.5%!important}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -580,7 +586,7 @@ function unlockCheck(){}
 function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
  if(!P.ans.every((a,k)=>a.includes(S.fill[P.id+":"+k]))){SFX.wrong();toast("맞지 않는 단서가 있는 것 같다. 다시 한 번 단서들을 확인해보자.");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
  S.done[P.id]=true;SFX.right();renderReport();const nx=pi+1;
- if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서의 '이동' 탭에서 "+PLACES[nx].name+"(으)로 갈 수 있다"),300);}}
+ if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서에서 '"+(({workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"처형장"})[PLACES[nx].id]||PLACES[nx].name)+"' 탭을 열면 "+PLACES[nx].name+"(으)로 이동할 수 있다"),300);}}
  else if(!ended)setTimeout(showEnd,900);}
 /* ---------- 소리와 음악: 파일 없이 브라우저에서 직접 만든다 ---------- */
 let _o={};try{_o=JSON.parse(localStorage.getItem("hyangOpt")||"{}");}catch(e){}
@@ -930,7 +936,7 @@ function renderReport(){
  let R=`<div class="how">${S.sel?"이제 같은 종류의 빈칸을 누르세요.":"아래 카드를 하나 고른 뒤, 문장의 빈칸을 누르세요.<br>채운 칸을 다시 누르면 빠집니다."}</div>`;
  if(S.tab==null||(S.tab!=="go"&&!S.open[S.tab]))S.tab=S.open[S.place]?S.place:S.open.findIndex(Boolean);
  PLACES.forEach((P,pi)=>{if(!S.open[pi]||S.tab!==pi)return;const got=P.clues.filter(c=>S.found[c.id]);
-  R+=`<div class="pl"><h3>${esc(P.name)} <small class="typed">${got.length} / ${P.clues.length}</small></h3><div class="line ${S.done[P.id]?"done":""}">`;
+  R+=`<div class="pl"><h3>${esc(P.name)} <small class="typed">${pi===S.place?"지금 여기 · ":`<button type="button" class="goto" data-go="${pi}">이곳으로 이동 →</button> · `}${got.length} / ${P.clues.length}</small></h3><div class="line ${S.done[P.id]?"done":""}">`;
   let b=0;for(const part of P.line){if(part===""){const key=P.id+":"+b,cid=S.fill[key],c=cid&&(cid[0]==="@"?{name:PLACES.find(x=>"@"+x.id===cid).name}:P.clues.find(x=>x.id===cid));
      const can=!c&&selK&&selK===P.need[b]&&!S.done[P.id];R+=`<span class="blank ${c?"":"empty"} ${can?"can":""}" data-k="${key}" data-need="${P.need[b]}" role="button" tabindex="0">${c?esc(c.name):{o:"물건",s:"향",p:"장소"}[P.need[b]]}</span>`;b++;}
    else R+=esc(part);}
@@ -940,8 +946,8 @@ function renderReport(){
   R+=`<div class="slips">`+(got.length?got.map(c=>{const used=Object.values(S.fill).includes(c.id);
     return `<button type="button" class="slip ${c.kind==="s"?"scent":""} ${used?"used":""} ${S.sel===c.id?"sel":""}" draggable="true" data-id="${c.id}"><i>${c.kind==="s"?"향":"물건"}</i>${esc(c.name)}</button>`;}).join(""):`<span class="none">아직 찾은 것 없음</span>`)+`</div></div>`;});
  if(S.tab==="go")R=`<div class="pl"><h3>다른 곳으로</h3><div class="travel">`+PLACES.map((P,i)=>S.open[i]?`<button type="button" class="btn" data-go="${i}" aria-current="${i===S.place}">${esc(P.name)}</button>`:"").join("")+`</div></div>`;
- const TY=[11.9,24,35.3,46.5,57.6,68.9,80],SH={workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"처형장"};
- const T=PLACES.map((P,i)=>S.open[i]?`<button type="button" class="itab ${S.tab===i?"on":""} ${S.done[P.id]?"done":""}" data-tab="${i}" title="${esc(P.name)}" style="top:${TY[i]}%">${SH[P.id]||esc(P.name)}</button>`:`<span class="itab off" style="top:${TY[i]}%"></span>`).join("")+`<button type="button" class="itab go ${S.tab==="go"?"on":""}" data-tab="go" style="top:${TY[6]}%">이동</button>`;
+ const TY=[11.9,24,35.3,46.5,57.6,68.9,80],SH={workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"처형장",inn:"여관"};
+ const T=PLACES.map((P,i)=>S.open[i]?`<button type="button" class="itab ${S.tab===i?"on":""} ${S.done[P.id]?"done":""}" data-tab="${i}" title="${esc(P.name)}" style="top:${TY[i]}%">${SH[P.id]||esc(P.name)}</button>`:`<span class="itab off" style="top:${TY[i]}%"></span>`).join("")+(PLACES.length<7?`<span class="itab off" style="top:${TY[6]}%">여관</span>`:"");
  $("rtabs").innerHTML=T;$("spread").innerHTML=`<section>${L}</section><section>${R}</section><div class="rings">${[8,30,52,74,92].map(p=>`<i style="top:${p}%"></i>`).join("")}</div>`;
  drawPortrait($("rp"),n/TOTAL);hintCheck();}
 function hintCheck(){const sp=$("spread").querySelector("section:last-of-type");if(!sp)return;$("scrollHint").classList.toggle("off",sp.scrollHeight-sp.clientHeight-sp.scrollTop<8);}
