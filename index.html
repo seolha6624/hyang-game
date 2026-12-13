@@ -562,20 +562,20 @@ const PLACES = [
    { id:"m6", kind:"s", name:"뒤뜰에서 흘러나온 향", p:[-0.1,1.5,-5.2], r:0.5, t:"뒤뜰 너머에서 한 줄기 향이 흘러나온다. 여러 냄새가 하나로 녹아, 마치 누군가 만든 향수처럼 골목에 퍼진다." },
    { id:"m7", kind:"s", name:"자두 냄새", p:[0.45,1.1,-5.6], r:0.4, t:"통 속에 씨를 발라낸 자두가 담겨 있다. 누군가 이곳에서 자두 꼭지를 자르고 있었다. 달고 시큼한 냄새가 아직 남아 있다." },
    { id:"m8", kind:"s", name:"꺼진 촛불 냄새", p:[-0.55,1.7,-5.95], r:0.4, t:"창가에 꺼진 초 하나가 있다. 누군가 이 방을 나서기 전에 불을 끈 것이다. 심지에서 아직 탄내가 난다." },
-   { id:"m9", kind:"s", name:"벽돌에 남은 향", p:[2.6,1.6,-3.5], r:0.4, t:"골목 끝 벽돌에 아주 희미한 향이 남아 있다. 그라스에서 죽은 소녀들의 옷에 배어 있던 향과 결이 같다. 그 옷들은 지금 그라스 광장에 증거로 걸려 있다." },
+   { id:"m9", kind:"s", name:"벽돌에 남은 향", p:[2.6,1.6,-3.5], r:0.4, t:"골목 끝 벽돌에 아주 희미한 향이 남아 있다. 그라스에서 죽은 소녀들에게서 맡았다는 향과 결이 같다. 이 향을 지닌 누군가가 그라스에 아직 살아 있을지도 모른다." },
    { id:"m10", kind:"o", name:"버려진 손수레", p:[-0.08,0.86,1.25], r:0.4, t:"과일 장수가 두고 간 손수레가 길가에 비스듬히 서 있다. 바닥에 자두 몇 알이 짓눌려 있다. 누군가 서둘러 자리를 뜬 것 같다." },
  ]},
- { id:"exec", desc:"그라스 · 소녀들의 옷이 걸린 쿠르 광장", name:"그라스 처형장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95],
-   line:["사람들은 ", "", "까지 챙겨 살인자의 처형을 보러 모였다. 그러나 그날 광장을 채운 것은 살인자 자신의 냄새가 아니었다. 그것은 ", "", "에 불과했다."], ans:[["e2"], ["e8"]], need:["o", "s"],
+ { id:"exec", link:"e6", desc:"그라스 · 리시 일행이 떠난 아침의 광장", name:"그라스 광장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95],
+   line:["", "에 따르면 리시는 딸을 데리고 그르노블로 떠났다. 그러나 ", "", "은 북쪽 성문이 아니라 바다 쪽 길을 따라 이어졌다. 그 길 끝, 바닷가 마을 라 나풀의 여관으로 가야 한다."], ans:[["e9"], ["e6"]], need:["o", "s"],
    clues:[
-   { id:"e1", kind:"o", name:"법원 2층 창문", p:[-43.38,4.39,-20.35], r:1.2, t:"법원 2층 창문이 광장을 내려다본다. 재판 날, 붙잡힌 살인자는 이 창문 앞에 세워져 사람들에게 얼굴을 보였다." },
-   { id:"e2", kind:"o", name:"방석과 포도주", p:[-30.36,0.56,-31.12], r:0.6, t:"광장 바닥에 방석과 포도주병이 흩어져 있다. 사람들은 아이들까지 데리고, 살인자가 처형되는 것을 구경하러 아침부터 모여들었다." },
-   { id:"e3", kind:"o", name:"비어 있는 한가운데", p:[-38,0.4,-30], r:1.0, t:"광장 한가운데만 울타리로 막혀 텅 비어 있다. 사람들은 그 둘레를 빽빽하게 둘러싸고 섰다." },
+   { id:"e1", kind:"o", name:"닫힌 2층 덧창", p:[-43.38,4.39,-20.35], r:1.2, t:"광장을 내려다보는 큰 저택의 2층 덧창이 모두 닫혀 있다. 사람들은 그 집이 이 도시에서 가장 부유한 제2집정관 리시의 집이라고 했다. 어제까지 그 창가에 붉은 머리의 딸이 서 있곤 했다." },
+   { id:"e2", kind:"o", name:"새로 난 바퀴 자국", p:[-30.36,0.56,-31.12], r:0.6, t:"광장 바닥에 마차 바퀴 자국이 새로 나 있다. 새벽에 여러 대의 마차가 짐을 싣고 이 광장을 지나갔다." },
+   { id:"e3", kind:"o", name:"비어 있는 한가운데", p:[-38,0.4,-30], r:1.0, t:"장날이면 꽃 수레가 서던 광장 한가운데가 텅 비어 있다. 오늘은 아무도 자리를 펴지 않았다. 사람들은 겁에 질려 딸들을 집 안에 두었다." },
    { id:"e4", kind:"s", name:"바람에 실린 오렌지꽃 향", p:[-34,1.8,-27], r:0.8, t:"그라스의 분지에서 오렌지꽃 향기가 부드러운 바람에 실려 온다. 날씨는 따뜻하고, 믿을 수 없을 만큼 고요하다." },
-   { id:"e6", kind:"s", name:"막대기에 걸린 옷과 머리카락", p:[-38,1.7,-30], r:1.0, t:"죽은 소녀들의 옷 스물다섯 벌과 머리카락 스물다섯 뭉치가 허수아비처럼 막대기에 걸려 있다. 살인자의 오두막에서 찾아낸 증거들이다." },
-   { id:"e8", kind:"s", name:"향기의 가면", p:[-36.8,1.4,-28.8], r:0.9, t:"광장에 아직 짙은 향이 떠 있다. 성난 사람들을 무릎 꿇게 만든 향이다. 그러나 그것은 향기의 가면, 소녀들에게서 훔쳐 온 향에 불과했다." },
-   { id:"e9", kind:"o", name:"아침부터 모인 구경꾼들", p:[-34.8,1.0,-28.8], r:0.5, t:"해가 뜨기 전부터 사람들이 자리를 잡았다. 지붕 위에도, 창가에도 사람이 매달려 있다. 모두 한쪽만 바라보며 살인자가 끌려 나오기를 기다린다." },
-   { id:"e10", kind:"s", name:"광장에 고인 냄새", p:[-30.3,1.4,-31.0], r:0.45, t:"수많은 사람의 땀과 먼지, 마늘과 포도주 냄새가 광장 바닥에 고여 있다. 사람들의 숨이 거칠다. 분노가 냄새처럼 무겁게 깔려 있다." },
+   { id:"e6", kind:"s", name:"광장을 가로지른 향", p:[-38,1.7,-30], r:1.0, t:"희미하지만 또렷한 향 한 줄기가 광장을 가로질러 남아 있다. 마레 거리의 벽돌에 남아 있던 향과 결이 같다. 향은 북쪽 성문이 아니라, 바다 쪽으로 내려가는 길로 이어진다." },
+   { id:"e8", kind:"s", name:"마차가 남긴 냄새", p:[-36.8,1.4,-28.8], r:0.9, t:"말과 가죽, 기름 먹인 바퀴 냄새가 북쪽 성문 쪽으로 길게 이어진다. 짐을 잔뜩 실은 마차들이다. 그러나 그 냄새 속에 붉은 머리의 향은 섞여 있지 않다." },
+   { id:"e9", kind:"o", name:"사람들의 수군거림", p:[-34.8,1.0,-28.8], r:0.5, t:"사람들이 모여 수군댄다. 리시가 딸을 데리고 그르노블로 떠났다고 한다. 살인자가 그르노블로 옮겨 갔다는 소문이 돌았기 때문이라고." },
+   { id:"e10", kind:"s", name:"닫힌 집들의 냄새", p:[-30.3,1.4,-31.0], r:0.45, t:"닫힌 집들에서 식초와 향초 냄새가 새어 나온다. 사람들은 딸들의 방문을 걸어 잠그고, 냄새로라도 살인자를 막으려 한다." },
  ]}
 ];
 const TOTAL = PLACES.reduce((n,p)=>n+p.clues.length,0);
@@ -586,7 +586,7 @@ function unlockCheck(){}
 function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
  if(!P.ans.every((a,k)=>a.includes(S.fill[P.id+":"+k]))){SFX.wrong();toast("맞지 않는 단서가 있는 것 같다. 다시 한 번 단서들을 확인해보자.");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
  S.done[P.id]=true;SFX.right();renderReport();const nx=pi+1;
- if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서에서 '"+(({workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"처형장"})[PLACES[nx].id]||PLACES[nx].name)+"' 탭을 열면 "+PLACES[nx].name+"(으)로 이동할 수 있다"),300);}}
+ if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서에서 '"+(({workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"광장"})[PLACES[nx].id]||PLACES[nx].name)+"' 탭을 열면 "+PLACES[nx].name+"(으)로 이동할 수 있다"),300);}}
  else if(!ended)setTimeout(showEnd,900);}
 /* ---------- 소리와 음악: 파일 없이 브라우저에서 직접 만든다 ---------- */
 let _o={};try{_o=JSON.parse(localStorage.getItem("hyangOpt")||"{}");}catch(e){}
@@ -946,7 +946,7 @@ function renderReport(){
   R+=`<div class="slips">`+(got.length?got.map(c=>{const used=Object.values(S.fill).includes(c.id);
     return `<button type="button" class="slip ${c.kind==="s"?"scent":""} ${used?"used":""} ${S.sel===c.id?"sel":""}" draggable="true" data-id="${c.id}"><i>${c.kind==="s"?"향":"물건"}</i>${esc(c.name)}</button>`;}).join(""):`<span class="none">아직 찾은 것 없음</span>`)+`</div></div>`;});
  if(S.tab==="go")R=`<div class="pl"><h3>다른 곳으로</h3><div class="travel">`+PLACES.map((P,i)=>S.open[i]?`<button type="button" class="btn" data-go="${i}" aria-current="${i===S.place}">${esc(P.name)}</button>`:"").join("")+`</div></div>`;
- const TY=[11.9,24,35.3,46.5,57.6,68.9,80],SH={workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"처형장",inn:"여관"};
+ const TY=[11.9,24,35.3,46.5,57.6,68.9,80],SH={workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"광장",inn:"여관"};
  const T=PLACES.map((P,i)=>S.open[i]?`<button type="button" class="itab ${S.tab===i?"on":""} ${S.done[P.id]?"done":""}" data-tab="${i}" title="${esc(P.name)}" style="top:${TY[i]}%">${SH[P.id]||esc(P.name)}</button>`:`<span class="itab off" style="top:${TY[i]}%"></span>`).join("")+(PLACES.length<7?`<span class="itab off" style="top:${TY[6]}%">여관</span>`:"");
  $("rtabs").innerHTML=T;$("spread").innerHTML=`<section>${L}</section><section>${R}</section><div class="rings">${[8,30,52,74,92].map(p=>`<i style="top:${p}%"></i>`).join("")}</div>`;
  drawPortrait($("rp"),n/TOTAL);hintCheck();}
