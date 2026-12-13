@@ -437,6 +437,7 @@ body.clean #portrait .plb{display:none}
 #report h3 .goto:hover{color:#1a120b;border-bottom-color:#1a120b}
 #report .rphoto .cap{bottom:7.8%!important;left:9%!important;right:15%!important}
 #report .confimg{bottom:-1.8%!important;right:2.5%!important}
+#nar #narT{font-size:17px!important;line-height:1.7!important}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -505,7 +506,7 @@ import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
    kind "o" = 장부를 내렸을 때 보이는 것, "s" = 장부를 들었을 때 보이는 것.
    p = 공간 안 위치, r = 클릭 범위(투명 구). 위치는 손으로 고칠 수 있음. */
 const PLACES = [
- { id:"workshop", desc:"그라스 · 꽃 향을 기름에 담는 공방", close:7, link:"w14", nar:"사람 냄새를 담은 병이다. 이 냄새를 처음 만든 곳을 찾아가야겠다.", name:"그라스 향수 공방", file:"/_blob/7713c30d1ff27e36f581d4bd308a8029", local:"spz/workshop.zip", start:[0,1.5,0.4], yaw:0, tone:[0.10,0.98],
+ { id:"workshop", desc:"그라스 · 꽃 향을 기름에 담는 공방", close:7, link:"w14", nar:"이 병을 만든 사람은 그라스에 오기 전, 몽펠리에의 한 귀족 밑에 있었다. 나는 그의 지난 길을 거슬러 올라가 보기로 했다.", name:"그라스 향수 공방", file:"/_blob/7713c30d1ff27e36f581d4bd308a8029", local:"spz/workshop.zip", start:[0,1.5,0.4], yaw:0, tone:[0.10,0.98],
    line:["이 공방에서는 ", "", "에서 꽃의 향을 기름에 옮겨 담았다. 그런데 ", "", "에서는 꽃이 아니라 사람의 냄새가 났다. 사람의 몸과 공기를 연구하던 곳, ", "", "(으)로 가 봐야 한다."], ans:[["w1", "w3"], ["w14"], ["@lab"]], need:["o", "s", "p"],
    clues:[
    { id:"w1", kind:"o", name:"기름 솥", p:[-0.3,0.75,-3.0], r:.55, t:"큰 구리 솥에 녹은 기름이 차 있다. 흰 꽃이 둥둥 떠 있다. 옆에 긴 나무 주걱과 삽이 있다." },
@@ -517,7 +518,7 @@ const PLACES = [
    { id:"w14", kind:"s", name:"라벨 없는 작은 병들", p:[2.63,1.82,0.98], r:.45, t:"라벨 없는 작은 병들. 하나는 치즈와 식초가 섞인 사람 냄새, 하나는 땀 냄새, 하나는 묽은 우유와 무른 나무 냄새, 하나는 역겨운 입냄새가 난다. 한 병의 목에 종이가 감겨 있다. \"몽펠리에에서 처음 만든 것과 같게.\" 글씨가 주운 장부의 글씨와 같다." },
    { id:"w15", kind:"s", name:"헝겊에 밴 기름 냄새", p:[-2.1,1.0,-2.0], r:.4, t:"기록장 옆에 개켜 둔 헝겊에서 기름 냄새가 난다. 꽃잎을 싸던 헝겊이 아니다. 꽃 향은 하나도 없이, 기름만 흠뻑 먹인 채 말라 있다." },
  ]},
- { id:"lab", desc:"몽펠리에 · 사람의 몸과 공기를 연구하던 귀족의 실험실", link:"l14", nar:"그가 칠 년을 숨어 살았다는 산속의 굴로 가 봐야겠다.", close:5, name:"후작의 실험실", file:"/_blob/6d60c987826eeac577e8c9ca37ad6aeb", local:"spz/lab.zip", start:[0,1.5,3], yaw:0, tone:[0.10,0.82],
+ { id:"lab", desc:"몽펠리에 · 사람의 몸과 공기를 연구하던 귀족의 실험실", link:"l14", nar:"몽펠리에에 오기 전, 그는 칠 년 동안 사람이 닿지 않는 산속의 굴에서 홀로 살았다.", close:5, name:"후작의 실험실", file:"/_blob/6d60c987826eeac577e8c9ca37ad6aeb", local:"spz/lab.zip", start:[0,1.5,3], yaw:0, tone:[0.10,0.82],
    line:["장부의 주인은 한때 이 실험실의 ", "", " 안에서 지냈다. 그런데 ", "", " 어디에도 그의 몸 냄새는 없었다. 그는 이곳에 오기 전 ", "", "에서 홀로 살았다."], ans:[["l1", "l2", "l9"], ["l14", "l6"], ["@cave"]], need:["o", "s", "p"],
    clues:[
    { id:"l1", kind:"o", name:"가문비나무 상자", p:[0,1.3,0.97], r:.6, t:"사람 하나가 겨우 들어갈 만한 나무 상자다. 널빤지 사이에 틈이 거의 없다. 꼭대기의 나무 관이 천장을 뚫고 올라간다." },
@@ -529,8 +530,8 @@ const PLACES = [
    { id:"l11", kind:"o", name:"맞춤 옷 한 벌", p:[2.77,0.9,3.4], r:.45, t:"새것에 가까운 신사 옷이다. 흰 비단 셔츠, 청색 재킷과 바지, 우단 조끼, 비단 양말. 의자 밑에 붉은 굽 구두가 있다." },
    { id:"l14", kind:"s", name:"옷에 남은 냄새", p:[2.77,0.9,3.4], r:.45, t:"새 옷감, 벨벳, 구두 밑창의 아교, 싸구려 향수 냄새가 난다. 입었던 사람의 몸 냄새는 나지 않는다. 주머니에 실험 기록 한 장이 접혀 있다. \"이 사내의 몸에서는 아무 냄새도 나지 않는다. 칠 년 동안 플롱 뒤 캉탈 산속의 굴에서 홀로 살다 내려왔다고 한다.\"" }
  ]},
- { id:"cave", desc:"플롱 뒤 캉탈 · 사람이 닿지 않는 산속의 굴", link:"c7", nar:"증명서에 적힌 파리의 향수 가게로 가 봐야겠다.", name:"플롱 뒤 캉탈 동굴", file:"/_blob/d23e0418057046bbe2de045f5c5079df", local:"spz/cave.zip", start:[3.9,1.1,3.0], yaw:0, fence:[4.0,2.5,1.3], spd:.6, tone:[0.10,0.95],
-   line:["장부의 주인은 몇 해 동안 이 굴의 ", "", "에서 홀로 지냈다. 그런데 그가 누웠던 자리에는 ", "", "만 남아 있었다. 그 전에 그는 ", "", "에서 일했다."], ans:[["c2","c1"],["c5"],["@baldini"]], need:["o","s","p"],
+ { id:"cave", desc:"플롱 뒤 캉탈 · 사람이 닿지 않는 산속의 굴", link:"c7", nar:"산에 들어가기 전, 그는 파리의 한 향수 가게에서 향 만드는 법을 배웠다.", name:"플롱 뒤 캉탈 동굴", file:"/_blob/d23e0418057046bbe2de045f5c5079df", local:"spz/cave.zip", start:[3.9,1.1,3.0], yaw:0, fence:[4.0,2.5,1.3], spd:.6, tone:[0.10,0.95],
+   line:["", "에 남은 자국을 보면, 장부의 주인은 몇 해 동안 이곳에서 홀로 지냈다. 그런데 그가 누웠던 곳은 ", "", "였다. 이 굴에 오기 전에 그는 ", "", "에서 일했다."], ans:[["c2","c1"],["c5"],["@baldini"]], need:["o","s","p"],
    clues:[
    { id:"c1", kind:"o", name:"젖은 바위벽", p:[4.7,0.9,3.0], r:0.4, t:"바위를 타고 물이 가늘게 흘러내린다. 아래쪽 돌은 반들반들하게 닳아 있다. 누군가 오랫동안 이곳에 입을 대고 물을 받아 마신 자국이다." },
    { id:"c2", kind:"o", name:"굴 안쪽의 맨바닥", p:[3.9,0.78,3.7], r:0.4, t:"굴 가장 깊은 곳, 바닥 흙이 사람 몸 모양으로 눌려 있다. 몇 해 동안 한 사람이 같은 자리에 웅크려 누워 지낸 자국이다." },
@@ -541,7 +542,7 @@ const PLACES = [
    { id:"c8", kind:"s", name:"굴 안쪽의 공기", p:[4.6,1.3,3.4], r:0.4, t:"안쪽으로 들어갈수록 공기가 차고 무겁다. 바람도 들지 않는다. 바깥의 냄새가 하나도 섞이지 않은, 아무것도 없는 공기다." },
    { id:"c9", kind:"s", name:"뿌리 껍질의 쓴 냄새", p:[3.56,0.95,2.68], r:0.35, t:"벗겨진 껍질 끝에서 쓰고 떫은 풀 냄새가 난다. 씹다 뱉은 자국이 군데군데 남아 있다." },
  ]},
- { id:"baldini", floors:[{tag:"1층", file:"/_blob/f7649c725d01a6066dfd5943fa25e8a7", local:"spz/baldini1.zip", start:[6.0,1.1,8.2], yaw:0, band:[.45,1.3], spd:.6, tone:[0.10,0.95], stair:{p:[7.45,0.85,7.4], r:0.45, to:1, msg:"안쪽 문 너머 계단을 올라 2층으로", hint:"안쪽 문 너머에 2층으로 가는 계단이 있다"}}, {tag:"2층", wall:[-3.03,-2.48,-0.8,-0.6], stair:{p:[-3.15,1.0,-2.57], r:0.55, to:0, msg:"계단을 내려가 1층으로"}}], desc:"파리 · 향수와 향료를 팔던 가게", link:"b15", nar:"이 향들이 처음 시작된 거리로 가 봐야겠다.", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
+ { id:"baldini", floors:[{tag:"1층", file:"/_blob/f7649c725d01a6066dfd5943fa25e8a7", local:"spz/baldini1.zip", start:[6.0,1.1,8.2], yaw:0, band:[.45,1.3], spd:.6, tone:[0.10,0.95], stair:{p:[7.45,0.85,7.4], r:0.45, to:1, msg:"안쪽 문 너머 계단을 올라 2층으로", hint:"안쪽 문 너머에 2층으로 가는 계단이 있다"}}, {tag:"2층", wall:[-3.03,-2.48,-0.8,-0.6], stair:{p:[-3.15,1.0,-2.57], r:0.55, to:0, msg:"계단을 내려가 1층으로"}}], desc:"파리 · 향수와 향료를 팔던 가게", link:"b15", nar:"향수를 배우기 전, 그에게는 처음으로 마음을 빼앗긴 향이 있었다. 그 향이 난 곳은 파리의 한 뒷골목이었다.", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
    line:["장부의 주인은 이 가게의 ", "", "로 처음 향을 뽑아냈다. 그리고 ", "", "을 맡고 그대로 다시 만들어 냈다. 그런데 ", "", "은 이 가게의 향이 아니었다. 그 향이 처음 났던 곳, ", "", "(으)로 가 봐야 한다."], ans:[["b11"],["b10"],["b15"],["@marais"]], need:["o","s","s","p"],
    clues:[
    { id:"b1", f:0, kind:"s", name:"제비꽃 향기의 물", p:[5.25,0.85,8.8], r:0.5, t:"왜가리 모양 분수의 부리에서 제비꽃 향이 밴 물이 한 방울씩 떨어진다." },
@@ -553,8 +554,8 @@ const PLACES = [
    { id:"b14", f:0, kind:"o", name:"유리병 선반", p:[5.2,1.33,5.3], r:0.5, t:"크고 작은 유리병이 빽빽하다. 병마다 다른 향료가 들어 있다. 저울이나 계량 잔은 보이지 않는다." },
    { id:"b15", kind:"s", name:"섞여 있는 낯선 향", p:[-1.7,1.3,-2.6], r:0.35, t:"향료 냄새들 사이로 결이 다른 향 하나가 희미하게 섞여 있다. 잘 익은 자두, 갓 구운 빵, 따뜻한 살갗 같은 냄새다. 가게 어디에도 이 향을 담은 병은 없다. 대신 구석의 종이에 장부와 같은 글씨로 한 줄이 적혀 있다. \"마레 거리. 그날의 향.\"" }
  ]},
- { id:"marais", desc:"파리 · 과일을 손질하던 소녀가 있던 뒷골목", link:"m9", nar:"이제 그라스로 돌아가야 한다.", name:"마레 거리", file:"/_blob/01a585f8d7a6d829a99d746cf9c0ea32", local:"spz/marais.zip", start:[0,1.5,0], yaw:0, tone:[0.10,0.95],
-   line:["모두가 강가에 나가 있던 밤, ", "", " 너머에서 향이 흘러나왔다. ", "", "와 섞인 그 향은 한 소녀에게서 나고 있었다. 그리고 ", "", "은 그라스에서 본 무언가와 결이 같았다. ", "", "(으)로 돌아가야 한다."], ans:[["m3", "m4"], ["m7"], ["m9"], ["@exec"]], need:["o", "s", "s", "p"],
+ { id:"marais", desc:"파리 · 과일을 손질하던 소녀가 있던 뒷골목", link:"m9", nar:"모든 것은 이 골목에서 시작되었다. 자두를 손질하던 소녀는 그날 밤 죽었다. 그녀가 그날 무엇을 생각했는지는 장부 어디에도 적혀 있지 않다. 그가 지금 그라스에서 찾는 것은, 그 향을 닮은 다른 소녀다.", name:"마레 거리", file:"/_blob/01a585f8d7a6d829a99d746cf9c0ea32", local:"spz/marais.zip", start:[0,1.5,0], yaw:0, tone:[0.10,0.95],
+   line:["모두가 강가에 나가 있던 밤, ", "", " 너머에서 향이 흘러나왔다. ", "", "와 섞인 그 향은 한 소녀에게서 나고 있었다. 그리고 ", "", "은 그라스에서 죽은 소녀들에게서 맡았다는 향과 결이 같았다. 그 향을 닮은 소녀를 찾아 ", "", "(으)로 돌아가야 한다."], ans:[["m3", "m4"], ["m7"], ["m9"], ["@exec"]], need:["o", "s", "s", "p"],
    clues:[
    { id:"m1", kind:"o", name:"빈 거리", p:[-4.21,0.4,-5.49], r:0.6, t:"길에는 인적이 없고 건물들은 텅 비어 조용하다. 사람들은 모두 저 아래 강가에 나가 불꽃놀이를 보고 있다." },
    { id:"m3", kind:"o", name:"뒤뜰로 가는 통로", p:[-0.12,1.85,-5.74], r:0.6, t:"야트막한 통로가 뒤뜰로 이어진다." },
@@ -565,7 +566,7 @@ const PLACES = [
    { id:"m9", kind:"s", name:"벽돌에 남은 향", p:[2.6,1.6,-3.5], r:0.4, t:"골목 끝 벽돌에 아주 희미한 향이 남아 있다. 그라스에서 죽은 소녀들에게서 맡았다는 향과 결이 같다. 이 향을 지닌 누군가가 그라스에 아직 살아 있을지도 모른다." },
    { id:"m10", kind:"o", name:"버려진 손수레", p:[-0.08,0.86,1.25], r:0.4, t:"과일 장수가 두고 간 손수레가 길가에 비스듬히 서 있다. 바닥에 자두 몇 알이 짓눌려 있다. 누군가 서둘러 자리를 뜬 것 같다." },
  ]},
- { id:"exec", link:"e6", desc:"그라스 · 리시 일행이 떠난 아침의 광장", name:"그라스 광장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95],
+ { id:"exec", link:"e6", nar:"바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다. 여관 2층의 창문 하나가 조금 열려 있었다.", desc:"그라스 · 리시 일행이 떠난 아침의 광장", name:"그라스 광장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95],
    line:["", "에 따르면 리시는 딸을 데리고 그르노블로 떠났다. 그러나 ", "", "은 북쪽 성문이 아니라 바다 쪽 길을 따라 이어졌다. 그 길 끝, 바닷가 마을 라 나풀의 여관으로 가야 한다."], ans:[["e9"], ["e6"]], need:["o", "s"],
    clues:[
    { id:"e1", kind:"o", name:"닫힌 2층 덧창", p:[-43.38,4.39,-20.35], r:1.2, t:"광장을 내려다보는 큰 저택의 2층 덧창이 모두 닫혀 있다. 사람들은 그 집이 이 도시에서 가장 부유한 제2집정관 리시의 집이라고 했다. 어제까지 그 창가에 붉은 머리의 딸이 서 있곤 했다." },
@@ -579,15 +580,15 @@ const PLACES = [
  ]}
 ];
 const TOTAL = PLACES.reduce((n,p)=>n+p.clues.length,0);
-let narAt=0;function narrate(t,sub){$("narT").textContent=t;$("narS").textContent=sub||"";$("nar").classList.add("on");narAt=performance.now();}
-function narOff(e){if(!$("nar").classList.contains("on")||performance.now()-narAt<1500)return;$("nar").classList.remove("on");e.preventDefault();e.stopImmediatePropagation();}
+let narAt=0,narDone=null;function narrate(t,sub){$("narT").textContent=t;$("narS").textContent=sub||"";$("nar").classList.add("on");narAt=performance.now();}
+function narOff(e){if(!$("nar").classList.contains("on")||performance.now()-narAt<1500)return;$("nar").classList.remove("on");e.preventDefault();e.stopImmediatePropagation();if(narDone){const f=narDone;narDone=null;f();}}
 addEventListener("pointerdown",narOff,true);addEventListener("keydown",narOff,true);
 function unlockCheck(){}
 function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
- if(!P.ans.every((a,k)=>a.includes(S.fill[P.id+":"+k]))){SFX.wrong();toast("맞지 않는 단서가 있는 것 같다. 다시 한 번 단서들을 확인해보자.");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
+ const okN=P.ans.filter((a,k)=>a.includes(S.fill[P.id+":"+k])).length;if(okN<P.ans.length){SFX.wrong();const KN=["한","두","세","네","다섯"];toast(KN[P.ans.length-1]+" 칸 중 "+(okN?KN[okN-1]+" 칸이":"한 칸도")+" 맞다. 맞지 않는 단서가 있는 것 같다. 다시 한 번 단서들을 확인해보자.");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
  S.done[P.id]=true;SFX.right();renderReport();const nx=pi+1;
  if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서에서 '"+(({workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"광장"})[PLACES[nx].id]||PLACES[nx].name)+"' 탭을 열면 "+PLACES[nx].name+"(으)로 이동할 수 있다"),300);}}
- else if(!ended)setTimeout(showEnd,900);}
+ else if(!ended){if(P.nar){setTimeout(()=>{narrate(P.nar,"");narDone=()=>{if(!ended)setTimeout(showEnd,700);};},300);}else setTimeout(showEnd,900);}}
 /* ---------- 소리와 음악: 파일 없이 브라우저에서 직접 만든다 ---------- */
 let _o={};try{_o=JSON.parse(localStorage.getItem("hyangOpt")||"{}");}catch(e){}
 const OPT=Object.assign({music:.55,sfx:.8,sens:1,bright:1},_o);
@@ -919,7 +920,7 @@ function openNote(c){S.overlay=true;for(const k in keys)keys[k]=false;const firs
 function closeAll(){if($("noteV").classList.contains("on"))SFX.card();else if($("repV").classList.contains("on"))SFX.close();if($("noteV").classList.contains("on")){unlockCheck();}$("noteV").classList.remove("on");$("repV").classList.remove("on");S.overlay=!!document.querySelector("#intro:not(.off),#pro.on");S.sel=null;}
 $("nX").addEventListener("click",closeAll);$("rX").addEventListener("click",closeAll);
 for(const v of document.querySelectorAll(".veil"))v.addEventListener("click",e=>{if(e.target===v)closeAll();});
-let toastT;function toast(s){$("toast").textContent=s;$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),1400);}
+let toastT;function toast(s){$("toast").textContent=s;$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),s.length>40?3600:1400);}
 
 /* ---------- 보고서 ---------- */
 function openReport(){S.tab=null;S.overlay=true;SFX.open();exitLock();renderReport();$("repV").classList.add("on");requestAnimationFrame(hintCheck);}
@@ -1024,11 +1025,11 @@ function showEnd(){if(ended)return;ended=true;SFX.end();S.overlay=true;exitLock(
  setTimeout(()=>$("endR").classList.add("on"),2600+ps.length*1700+600);}
 const EPI=[
  {img:"ep/1.png",lines:["장부의 주인은 소녀들을 죽이고, 그 몸에 밴 향을 모아 병에 담았다.","스물다섯 번째 병, 마지막 소녀의 향까지.","그리고 그 향들을 섞어 단 하나의 향수를 만들었다."]},
- {img:"ep/2.png",lines:["그는 붙잡혔고, 처형의 날이 왔다.","리시 일행이 떠났던 그 광장에 처형대가 세워졌다.","사람들은 살인자가 죽는 것을 보러 그곳에 모였다.","그런데 그가 마차에서 내리자, 그 향수 냄새가 광장에 퍼졌다.","사람들은 분노를 잊고 무릎을 꿇었다.","그 향을 맡은 누구도 그를 미워할 수 없었다."]},
+ {img:"ep/2.png",lines:["라 나풀의 여관 주인은 그 전날 밤 마구간에서 잔 사내를 기억했다.","그는 붙잡혔고, 처형의 날이 왔다.","리시 일행이 떠났던 그 광장에 처형대가 세워졌다.","사람들은 살인자가 죽는 것을 보러 그곳에 모였다.","그런데 그가 마차에서 내리자, 그 향수 냄새가 광장에 퍼졌다.","사람들은 분노를 잊고 무릎을 꿇었다.","그 향을 맡은 누구도 그를 미워할 수 없었다."]},
  {img:"ep/3.png",lines:["모두가 그를 사랑했지만, 그는 기뻐하지 않았다.","그는 태어날 때부터 자기 몸의 냄새가 없는 사람이었다.","사람들이 사랑한 것은 그가 아니라, 그가 소녀들에게서 훔친 향이었다."]},
  {img:"ep/4.png",lines:["마지막 소녀의 아버지가 단 위로 올라왔다.","딸을 죽인 남자를 벌하러 온 그는, 오히려 그를 끌어안고 용서를 빌었다.","그 품에서 나는 것은 딸의 향이었다."]},
  {img:"ep/5.png",lines:["그는 풀려났고, 몇 해 뒤 자신이 태어난 파리로 돌아갔다.","그는 남은 향수를 모두 머리 위로 쏟았다.","향에 취한 사람들이 몰려들었고, 그는 그들 속으로 사라졌다.","아침에는 빈 병 하나만 남았다."]},
- {img:"ep/6.png",lines:["나는 단서를 모아 그녀의 초상을 완성했다.","그는 향을 모아 그녀의 향수를 완성했다.","그러나 둘 중 어디에도, 그녀는 없다."]}];
+ {img:"ep/6.png",lines:["나는 그녀가 남긴 흔적을 모았다. 그는 그녀에게서 향을 빼앗았다.","나는 단서를 모아 그녀의 초상을 완성했다.","그는 향을 모아 그녀의 향수를 완성했다.","그러나 둘 중 어디에도, 그녀는 없다."]}];
 let epI=-1,epL=0,epF=false,epDone=false;
 function epiEnd(){if(epDone)return;epDone=true;$("epiCap").innerHTML="";$("epiFin").classList.add("on");setTimeout(()=>$("epiR").focus(),2000);}
 function epiNext(){if(epDone)return;const P0=EPI[epI];
