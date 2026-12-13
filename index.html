@@ -378,6 +378,19 @@ body.clean #portrait .plb{display:none}
 #opt .row button,#opt .foot button,#oKeys button{background:url(img_place_bg.png) center/100% 100% no-repeat!important;border:0!important;color:#2b2219;padding:6px 14px!important;filter:drop-shadow(0 1px 2px rgba(33,27,22,.4))}
 #opt .row button:hover,#opt .foot button:hover,#oKeys button:hover{filter:drop-shadow(0 1px 2px rgba(33,27,22,.4)) brightness(1.08)}
 #opt .foot button{padding:11px 14px!important;font-size:15px}
+
+/* 12-13 파일철 보고서 */
+#report{width:min(1180px,calc(100% - 16px),calc((100vh - 24px)*1300/793))!important;aspect-ratio:1300/793!important;padding:6.4% 7.6% 3.4% 5.4%!important;background:url(img_file.png) center/100% 100% no-repeat!important;image-rendering:auto!important}
+#spread{column-gap:10.6%!important}
+#rtabs{position:absolute!important;inset:0!important;left:0!important;top:0!important;display:block!important;pointer-events:none}
+#rtabs .itab{position:absolute!important;left:96.3%!important;width:3.5%!important;height:9.2%!important;min-width:0!important;padding:0!important;margin:0!important;background:transparent!important;box-shadow:none!important;border-radius:0 6px 6px 0!important;writing-mode:vertical-rl;text-orientation:upright;display:flex;align-items:center;justify-content:center;font-size:12px!important;letter-spacing:.02em!important;color:#4a3828!important;pointer-events:auto;transform:none!important;line-height:1}
+#rtabs .itab:hover{background:rgba(236,227,208,.35)!important}
+#rtabs .itab.on{background:rgba(43,34,25,.82)!important;color:#ece3d0!important}
+#rtabs .itab.done::after{content:"✓";writing-mode:horizontal-tb;margin-top:3px;font-size:10px}
+#rtabs .itab.go{margin:0!important;color:#2b2219!important}
+#rtabs .itab.go.on{background:rgba(43,34,25,.82)!important;color:#ece3d0!important}
+#rtabs .itab.off{pointer-events:none}
+#report .x,#rX{right:-3.2%!important;top:-1.2%!important;color:#ece3d0!important}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -885,7 +898,8 @@ function renderReport(){
   R+=`<div class="slips">`+(got.length?got.map(c=>{const used=Object.values(S.fill).includes(c.id);
     return `<button type="button" class="slip ${c.kind==="s"?"scent":""} ${used?"used":""} ${S.sel===c.id?"sel":""}" draggable="true" data-id="${c.id}"><i>${c.kind==="s"?"향":"물건"}</i>${esc(c.name)}</button>`;}).join(""):`<span class="none">아직 찾은 것 없음</span>`)+`</div></div>`;});
  if(S.tab==="go")R=`<div class="pl"><h3>다른 곳으로</h3><div class="travel">`+PLACES.map((P,i)=>S.open[i]?`<button type="button" class="btn" data-go="${i}" aria-current="${i===S.place}">${esc(P.name)}</button>`:"").join("")+`</div></div>`;
- const T=PLACES.map((P,i)=>S.open[i]?`<button type="button" class="itab ${S.tab===i?"on":""} ${S.done[P.id]?"done":""}" data-tab="${i}">${esc(P.name)}</button>`:"").join("")+`<button type="button" class="itab go ${S.tab==="go"?"on":""}" data-tab="go">이동</button>`;
+ const TY=[11.9,24,35.3,46.5,57.6,68.9,80],SH={workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"처형장"};
+ const T=PLACES.map((P,i)=>S.open[i]?`<button type="button" class="itab ${S.tab===i?"on":""} ${S.done[P.id]?"done":""}" data-tab="${i}" title="${esc(P.name)}" style="top:${TY[i]}%">${SH[P.id]||esc(P.name)}</button>`:`<span class="itab off" style="top:${TY[i]}%"></span>`).join("")+`<button type="button" class="itab go ${S.tab==="go"?"on":""}" data-tab="go" style="top:${TY[6]}%">이동</button>`;
  $("rtabs").innerHTML=T;$("spread").innerHTML=`<section>${L}</section><section>${R}</section><div class="rings">${[8,30,52,74,92].map(p=>`<i style="top:${p}%"></i>`).join("")}</div>`;
  drawPortrait($("rp"),n/TOTAL);hintCheck();}
 function hintCheck(){const sp=$("spread").querySelector("section:last-of-type");if(!sp)return;$("scrollHint").classList.toggle("off",sp.scrollHeight-sp.clientHeight-sp.scrollTop<8);}
