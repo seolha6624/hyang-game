@@ -398,6 +398,21 @@ body.clean #portrait .plb{display:none}
 #rtabs .itab.on,#rtabs .itab.go.on{color:#1a120b!important;font-weight:800!important;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
 #report .rphoto{height:min(46vh,290px)!important;margin-top:min(3vh,22px)!important}
 #report .confimg{right:-2%!important;bottom:-1%!important;width:min(22vh,150px)!important}
+
+#nar{z-index:97!important;bottom:auto!important;top:50%!important;transform:translate(-50%,-46%)!important;pointer-events:none;padding:30px 40px 22px!important;max-width:min(620px,88vw)!important;background:url(img_optcard.png) center/100% 100% no-repeat!important;box-shadow:none!important;filter:drop-shadow(0 14px 30px rgba(0,0,0,.7))}
+#nar.on{transform:translate(-50%,-50%)!important;pointer-events:auto}
+#nar #narT{font-size:19px;font-weight:700;line-height:1.8;color:#2b2219;margin:0 0 10px}
+#nar #narS{display:block;font-size:13.5px;font-weight:600;color:#4a3828}
+#nar .narMore{display:block;margin-top:14px;font-style:normal;font-size:12px;color:#6b5640;letter-spacing:.1em;animation:narb 1.4s ease-in-out infinite}
+@keyframes narb{50%{opacity:.35}}
+
+#report .rphoto .cap{font-size:16px!important;color:#140c06!important;font-weight:700!important;bottom:5%!important}
+#report .rphoto .cap b{font-size:14px!important;font-weight:800!important;color:#140c06!important}
+#report .confimg{right:0!important;bottom:-2%!important}
+#report .how{text-align:center!important;border-left:0!important;line-height:1.7}
+#report .line,#report .how,#nar p,#note p{word-break:keep-all;overflow-wrap:break-word}
+#report .slip{white-space:nowrap}
+#report .pl>.slips:nth-of-type(1),#report .pl>.okb+.slips,#report .pl>.okd+.slips,#report .pl>.okh+.slips{margin-top:min(9vh,70px)!important}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -457,7 +472,7 @@ body.clean #portrait .plb{display:none}
 </div></div>
 <div id="load"><span id="ltxt">불러오는 중</span><div id="bar"><i></i></div></div>
 <div id="toast" class="paper"></div>
-<div id="nar" class="paper" role="status" aria-live="polite"><p id="narT"></p><small id="narS"></small></div>
+<div id="nar" class="paper" role="status" aria-live="polite"><p id="narT"></p><small id="narS"></small><i class="narMore">▼ 클릭하여 계속</i></div>
 <script type="module">
 import * as THREE from "three";
 import { SparkRenderer, SplatMesh } from "@sparkjsdev/spark";
@@ -540,12 +555,14 @@ const PLACES = [
  ]}
 ];
 const TOTAL = PLACES.reduce((n,p)=>n+p.clues.length,0);
-let narT;function narrate(t,sub){$("narT").textContent=t;$("narS").textContent=sub||"";$("nar").classList.add("on");clearTimeout(narT);narT=setTimeout(()=>$("nar").classList.remove("on"),5200);}
+let narAt=0;function narrate(t,sub){$("narT").textContent=t;$("narS").textContent=sub||"";$("nar").classList.add("on");narAt=performance.now();}
+function narOff(e){if(!$("nar").classList.contains("on")||performance.now()-narAt<1500)return;$("nar").classList.remove("on");e.preventDefault();e.stopImmediatePropagation();}
+addEventListener("pointerdown",narOff,true);addEventListener("keydown",narOff,true);
 function unlockCheck(){}
 function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
  if(!P.ans.every((a,k)=>a.includes(S.fill[P.id+":"+k]))){SFX.wrong();toast("맞지 않는 단서가 있는 것 같다. 다시 한 번 단서들을 확인해보자.");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
  S.done[P.id]=true;SFX.right();renderReport();const nx=pi+1;
- if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서 아래 '다른 곳으로'에서 "+PLACES[nx].name+"(으)로 갈 수 있다"),300);}}
+ if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서의 '이동' 탭에서 "+PLACES[nx].name+"(으)로 갈 수 있다"),300);}}
  else if(!ended)setTimeout(showEnd,900);}
 /* ---------- 소리와 음악: 파일 없이 브라우저에서 직접 만든다 ---------- */
 let _o={};try{_o=JSON.parse(localStorage.getItem("hyangOpt")||"{}");}catch(e){}
@@ -892,7 +909,7 @@ function renderReport(){
   <div class="rphoto"><canvas id="rp"></canvas><div class="cap"><span>No. 25</span><b>${Math.round(n/TOTAL*100)}%</b></div></div>
   <div style="text-align:center"><img class="confimg" src="img_conf.png" alt="기밀"></div>`;
  const selK=S.sel?(S.sel[0]==="@"?"p":((PLACES.flatMap(x=>x.clues).find(x=>x.id===S.sel)||{}).kind)):null;
- let R=`<div class="how">${S.sel?"이제 같은 종류의 빈칸을 누르세요.":"아래 카드를 하나 고른 뒤, 문장의 빈칸을 누르세요. 채운 칸을 다시 누르면 빠집니다."}</div>`;
+ let R=`<div class="how">${S.sel?"이제 같은 종류의 빈칸을 누르세요.":"아래 카드를 하나 고른 뒤, 문장의 빈칸을 누르세요.<br>채운 칸을 다시 누르면 빠집니다."}</div>`;
  if(S.tab==null||(S.tab!=="go"&&!S.open[S.tab]))S.tab=S.open[S.place]?S.place:S.open.findIndex(Boolean);
  PLACES.forEach((P,pi)=>{if(!S.open[pi]||S.tab!==pi)return;const got=P.clues.filter(c=>S.found[c.id]);
   R+=`<div class="pl"><h3>${esc(P.name)} <small class="typed">${got.length} / ${P.clues.length}</small></h3><div class="line ${S.done[P.id]?"done":""}">`;
@@ -1008,7 +1025,7 @@ const PRO=[
  {img:"pro/3.png",lines:["벌써 스물네 명째다.","나는 다음에 죽을 소녀가 누구인지 찾기 위해 그라스로 온 수사관이다."]},
  {img:"pro/4.png",lines:["그날 아침, 길바닥에서 낡은 장부 하나를 주웠다."]},
  {img:"pro/5.png",lines:["장부에는 향의 이름만이 빼곡했다.","장부를 들어 올리자, 보이지 않던 향들이 점처럼 떠올랐다.","이 장부의 주인이 소녀들을 죽이고 있다면, 다음 소녀의 향도 여기 어딘가에 적혀 있을 것이다."]},
- {img:"pro/6.png",lines:["종이에는 꽃 기름 냄새가 배어 있었다.","그라스에서 이 냄새가 나는 곳은 향수 공방뿐이다.","나는 그곳부터 가 보기로 했다.","단서가 하나 모일 때마다, 아직 이름 모를 그 소녀의 모습을 조금씩 그려 나가기로 했다."]}];
+ {img:"pro/6.png",lines:["종이에는 꽃 기름 냄새가 배어 있었다.","그라스에서 이 냄새가 나는 곳은 향수 공방뿐이다.","나는 그곳부터 가 보기로 했다.","단서가 하나 모일 때마다, 아직 이름 모를 그 소녀의 모습이 흐릿하게 떠오르기 시작했다."]}];
 let proI=-1,proL=0,proFlip=false;const SKIP=/[?&](skip|clean|end|epi|go=)/.test(location.search);
 function proEnd(){if(!$("pro")||$("fade").classList.contains("on"))return;$("fade").classList.add("on");setTimeout(()=>{$("pro").classList.remove("on");$("pro").remove();S.overlay=false;placeAudio();setTimeout(()=>$("fade").classList.remove("on"),900);},2300);}
 function proNext(){const P0=PRO[proI];
