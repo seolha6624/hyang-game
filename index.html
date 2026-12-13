@@ -312,7 +312,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:20px
 #bookLb{left:14px!important;bottom:12px!important}
 /* 라벨 연하게 */
 #docBtn .lb,#bookLb,#portrait .plb{opacity:.8;background:rgba(14,9,5,.4)!important}
-kbd{min-width:22px;height:22px;font-size:12px}
+kbd{min-width:22px;height:22px;font-size:12px;line-height:1;padding-top:1px}
 #place{transform:translateX(-50%) scale(1.25);transform-origin:top center}
 #portrait .plb{position:absolute;left:50%;top:100%;margin-top:8px;transform:translateX(-50%) rotate(-2.5deg);white-space:nowrap;font:700 12px "EB Garamond","Nanum Myeongjo",serif;letter-spacing:.06em;color:#ece3d0;background:rgba(14,9,5,.55);padding:3px 8px;border-radius:3px}
 body.clean #portrait .plb{display:none}
@@ -756,7 +756,7 @@ const camera=new THREE.PerspectiveCamera(72,1,0.02,200); camera.rotation.order="
 scene.add(new SparkRenderer({renderer}));
 const rt=new THREE.WebGLRenderTarget(2,2); rt.texture.minFilter=rt.texture.magFilter=THREE.NearestFilter;
 const post=new THREE.ShaderMaterial({
- uniforms:{t:{value:rt.texture},res:{value:new THREE.Vector2(2,2)},ink:{value:new THREE.Color("#2b2219")},mid:{value:new THREE.Color("#8a7458")},paper:{value:new THREE.Color("#e6dcc6")},
+ uniforms:{t:{value:rt.texture},res:{value:new THREE.Vector2(2,2)},ink:{value:new THREE.Color("#1c1711")},mid:{value:new THREE.Color("#70614f")},paper:{value:new THREE.Color("#e1d8c5")},
    lo:{value:DITHER.lo},hi:{value:DITHER.hi},dim:{value:0},shade:{value:0},cl:{value:Array.from({length:12},()=>new THREE.Vector3(-9,-9,0))},asp:{value:1}},
  vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}",
  fragmentShader:`varying vec2 vUv;uniform sampler2D t;uniform vec2 res;uniform vec3 ink,mid,paper;uniform float lo,hi,dim,asp,shade;uniform vec3 cl[12];
