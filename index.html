@@ -356,6 +356,28 @@ body.clean #portrait .plb{display:none}
 #opt input[type=range]{width:50%!important}
 @media(max-width:760px){#opt .cols{flex-direction:column;gap:0}}
 #rOpt{color:#2b2219!important;text-shadow:none!important;background:rgba(227,215,189,.92);border:1.5px solid #4a3828!important;padding:4px 12px!important;top:calc(1% + 8px)!important;right:calc(1% + 52px)!important}
+
+/* 12-13 인덱스 탭 · 확인 버튼 · 옵션 */
+#report .okb{background:#4a3828!important;color:#ece3d0!important;border:0!important;font-size:13px!important;font-weight:700;letter-spacing:.08em;padding:7px 18px!important;text-shadow:none!important;box-shadow:0 2px 4px rgba(33,27,22,.45);cursor:pointer}
+#report .okb:hover{background:#2b2219!important}
+#rtabs{position:absolute;left:91.6%;top:9%;display:flex;flex-direction:column;gap:5px;z-index:3}
+#rtabs .itab{white-space:nowrap;font:inherit;font-family:"EB Garamond","Nanum Myeongjo",serif;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-align:left;min-width:96px;padding:7px 12px 6px 14px;border:0;border-radius:0 7px 7px 0;background:#b9a57f;color:#2b2219;box-shadow:2px 2px 4px rgba(33,27,22,.5),inset 3px 0 4px rgba(33,27,22,.25);cursor:pointer;transform:translateX(0);transition:transform .15s,background .15s}
+#rtabs .itab:hover{transform:translateX(4px)}
+#rtabs .itab.on{background:#ece3d0;transform:translateX(6px);box-shadow:2px 2px 5px rgba(33,27,22,.55)}
+#rtabs .itab.done::after{content:" ✓";color:#4a3828}
+#rtabs .itab.go{margin-top:10px;background:#8a7458;color:#ece3d0}
+#rtabs .itab.go.on{background:#4a3828}
+#gearBtn{position:fixed;right:18px;bottom:16px;z-index:6;width:54px;height:54px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 3px 5px rgba(0,0,0,.7));transition:transform .25s,opacity .2s}
+#gearBtn img{width:100%;height:100%;image-rendering:pixelated}
+#gearBtn:hover{transform:rotate(40deg)}
+#gearBtn.off{opacity:0;pointer-events:none}
+#scrollHint{display:none!important}
+#opt{width:min(900px,calc(100% - 32px))!important;background:url(img_optcard.png) center/100% 100% no-repeat!important;outline:0!important;padding:5.2% 7% 4.6%!important;box-shadow:none!important;filter:drop-shadow(0 18px 40px rgba(0,0,0,.65));image-rendering:auto}
+#opt h3{border-bottom:1px solid #4a382866!important}
+#opt input[type=range]{accent-color:#2b2219}
+#opt .row button,#opt .foot button,#oKeys button{background:url(img_place_bg.png) center/100% 100% no-repeat!important;border:0!important;color:#2b2219;padding:6px 14px!important;filter:drop-shadow(0 1px 2px rgba(33,27,22,.4))}
+#opt .row button:hover,#opt .foot button:hover,#oKeys button:hover{filter:drop-shadow(0 1px 2px rgba(33,27,22,.4)) brightness(1.08)}
+#opt .foot button{padding:11px 14px!important;font-size:15px}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -363,7 +385,7 @@ body.clean #portrait .plb{display:none}
 <canvas id="c"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="worn"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.1 1.5" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="c"/><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="9" result="w"/><feDisplacementMap in="c" in2="w" scale="1.6"/></filter></svg>
 <div id="place"><small>현재 장소</small><span id="placeName">그라스 향수 공방</span></div>
-<button id="docBtn" type="button" aria-label="보고서 열기">
+<button id="gearBtn" type="button" aria-label="옵션"><img src="img_gear.png" alt=""></button><button id="docBtn" type="button" aria-label="보고서 열기">
  <img src="img_folder.png" alt="" style="display:block;width:72px;height:auto;margin:0 auto;image-rendering:pixelated">
  <span class="lb">보고서 <kbd data-km="report">E</kbd></span><span class="n typed" id="docN"></span></button>
 <div id="portrait"><canvas id="pc"></canvas><div class="cap"><span class="hand">No. 25</span><b id="pct">0%</b></div><div class="plb">마지막 소녀의 초상</div></div>
@@ -372,7 +394,7 @@ body.clean #portrait .plb{display:none}
 <button id="book" type="button" aria-label="수첩 들기"><img id="bkImg" src="img_hand_closed.png" alt=""><svg id="bk" viewBox="0 0 340 300" aria-hidden="true"></svg></button>
 <div id="cross"></div><div id="aim" aria-live="polite"></div>
 <div class="veil" id="noteV"><div id="note" role="dialog" aria-modal="true"><div class="ph" id="nPh"></div><div class="stamp" id="nStamp">기록됨</div><div class="tx"><div class="no typed" id="nNo"></div><h2 id="nT"></h2><p id="nP"></p></div><button type="button" id="nX">닫기 <kbd data-km="report">E</kbd></button></div></div>
-<div class="veil" id="repV"><div id="report" role="dialog" aria-modal="true"><button class="x" id="rX" aria-label="닫기">×</button><button type="button" class="optOpen" id="rOpt">옵션</button>
+<div class="veil" id="repV"><div id="report" role="dialog" aria-modal="true"><div id="rtabs"></div><button class="x" id="rX" aria-label="닫기">×</button>
  <div id="spread"></div><div id="scrollHint">아래로 내려서 이동 ↓</div></div></div>
 <div id="warn" role="dialog" aria-modal="true" aria-labelledby="wH"><div class="wbox"><img src="img_warn.png" alt="" class="wic"><h2 id="wH">경고</h2>
 <p>본 게임은 소설 《향수》를 원작으로 하며, 연쇄 살인 사건을 소재로 합니다.</p>
@@ -617,7 +639,7 @@ function applyOpt(){canvas.style.filter=OPT.bright!==1?`brightness(${OPT.bright}
 function openOpt(){optFrom=S.overlay;S.overlay=true;exitLock();$("oMus").value=OPT.music;$("oSfx").value=OPT.sfx;$("oBri").value=OPT.bright;$("oSens").value=OPT.sens;
  $("oFull").textContent=document.fullscreenElement?"끄기":"켜기";$("oHome").classList.remove("warn");$("oHome").textContent="처음으로";keyLabels();$("optV").classList.add("on");SFX.open();}
 function closeOpt(){keyWait=null;$("optV").classList.remove("on");S.overlay=!!document.querySelector("#intro:not(.off),#pro.on,#repV.on,#noteV.on,#end.on,#epi.on");SFX.close();}
-$("inOpt").addEventListener("click",e=>{e.stopPropagation();SFX.init();openOpt();});$("rOpt").addEventListener("click",openOpt);$("oBack").addEventListener("click",closeOpt);
+$("inOpt").addEventListener("click",e=>{e.stopPropagation();SFX.init();openOpt();});$("oBack").addEventListener("click",closeOpt);
 $("oMus").addEventListener("input",e=>{OPT.music=+e.target.value;applyOpt();saveOpt();});
 $("oSfx").addEventListener("input",e=>{OPT.sfx=+e.target.value;applyOpt();saveOpt();});
 $("oSfx").addEventListener("change",()=>SFX.tick());
@@ -839,7 +861,7 @@ for(const v of document.querySelectorAll(".veil"))v.addEventListener("click",e=>
 let toastT;function toast(s){$("toast").textContent=s;$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),1400);}
 
 /* ---------- 보고서 ---------- */
-function openReport(){S.overlay=true;SFX.open();exitLock();renderReport();$("repV").classList.add("on");requestAnimationFrame(hintCheck);}
+function openReport(){S.tab=null;S.overlay=true;SFX.open();exitLock();renderReport();$("repV").classList.add("on");requestAnimationFrame(hintCheck);}
 $("docBtn").addEventListener("click",openReport);
 function renderReport(){
  const n=S.order.length;
@@ -851,7 +873,8 @@ function renderReport(){
   <div style="text-align:center"><img class="confimg" src="img_conf.png" alt="기밀"></div>`;
  const selK=S.sel?(S.sel[0]==="@"?"p":((PLACES.flatMap(x=>x.clues).find(x=>x.id===S.sel)||{}).kind)):null;
  let R=`<div class="how">${S.sel?"이제 같은 종류의 빈칸을 누르세요.":"아래 카드를 하나 고른 뒤, 문장의 빈칸을 누르세요. 채운 칸을 다시 누르면 빠집니다."}</div>`;
- PLACES.forEach((P,pi)=>{if(!S.open[pi])return;const got=P.clues.filter(c=>S.found[c.id]);
+ if(S.tab==null||(S.tab!=="go"&&!S.open[S.tab]))S.tab=S.open[S.place]?S.place:S.open.findIndex(Boolean);
+ PLACES.forEach((P,pi)=>{if(!S.open[pi]||S.tab!==pi)return;const got=P.clues.filter(c=>S.found[c.id]);
   R+=`<div class="pl"><h3>${esc(P.name)} <small class="typed">${got.length} / ${P.clues.length}</small></h3><div class="line ${S.done[P.id]?"done":""}">`;
   let b=0;for(const part of P.line){if(part===""){const key=P.id+":"+b,cid=S.fill[key],c=cid&&(cid[0]==="@"?{name:PLACES.find(x=>"@"+x.id===cid).name}:P.clues.find(x=>x.id===cid));
      const can=!c&&selK&&selK===P.need[b]&&!S.done[P.id];R+=`<span class="blank ${c?"":"empty"} ${can?"can":""}" data-k="${key}" data-need="${P.need[b]}" role="button" tabindex="0">${c?esc(c.name):{o:"물건",s:"향",p:"장소"}[P.need[b]]}</span>`;b++;}
@@ -861,8 +884,9 @@ function renderReport(){
   if(P.need.includes("p")&&!S.done[P.id])R+=`<div class="slips">`+PLACES.filter(x=>x.id!==P.id).map(x=>{const id="@"+x.id;return `<button type="button" class="slip place ${S.sel===id?"sel":""} ${Object.values(S.fill).includes(id)?"used":""}" draggable="true" data-id="${id}" title="${esc(x.desc)}"><i>장소</i>${esc(x.name)}</button>`;}).join("")+`</div>`;
   R+=`<div class="slips">`+(got.length?got.map(c=>{const used=Object.values(S.fill).includes(c.id);
     return `<button type="button" class="slip ${c.kind==="s"?"scent":""} ${used?"used":""} ${S.sel===c.id?"sel":""}" draggable="true" data-id="${c.id}"><i>${c.kind==="s"?"향":"물건"}</i>${esc(c.name)}</button>`;}).join(""):`<span class="none">아직 찾은 것 없음</span>`)+`</div></div>`;});
- R+=`<h3>다른 곳으로</h3><div class="travel">`+PLACES.map((P,i)=>S.open[i]?`<button type="button" class="btn" data-go="${i}" aria-current="${i===S.place}">${esc(P.name)}</button>`:"").join("")+`</div>`;
- $("spread").innerHTML=`<section>${L}</section><section>${R}</section><div class="rings">${[8,30,52,74,92].map(p=>`<i style="top:${p}%"></i>`).join("")}</div>`;
+ if(S.tab==="go")R=`<div class="pl"><h3>다른 곳으로</h3><div class="travel">`+PLACES.map((P,i)=>S.open[i]?`<button type="button" class="btn" data-go="${i}" aria-current="${i===S.place}">${esc(P.name)}</button>`:"").join("")+`</div></div>`;
+ const T=PLACES.map((P,i)=>S.open[i]?`<button type="button" class="itab ${S.tab===i?"on":""} ${S.done[P.id]?"done":""}" data-tab="${i}">${esc(P.name)}</button>`:"").join("")+`<button type="button" class="itab go ${S.tab==="go"?"on":""}" data-tab="go">이동</button>`;
+ $("rtabs").innerHTML=T;$("spread").innerHTML=`<section>${L}</section><section>${R}</section><div class="rings">${[8,30,52,74,92].map(p=>`<i style="top:${p}%"></i>`).join("")}</div>`;
  drawPortrait($("rp"),n/TOTAL);hintCheck();}
 function hintCheck(){const sp=$("spread").querySelector("section:last-of-type");if(!sp)return;$("scrollHint").classList.toggle("off",sp.scrollHeight-sp.clientHeight-sp.scrollTop<8);}
 function placeInto(key,need,id){SFX.tick();const pl=PLACES.find(p=>key.startsWith(p.id+":")),c=pl&&id&&id[0]!=="@"&&pl.clues.find(x=>x.id===id);
@@ -877,6 +901,9 @@ $("spread").addEventListener("click",e=>{const s=e.target.closest(".slip"),bl=e.
  else if(bl){if(S.sel)placeInto(bl.dataset.k,bl.dataset.need,S.sel);else if(S.fill[bl.dataset.k]&&!S.done[bl.dataset.k.split(":")[0]]){delete S.fill[bl.dataset.k];renderReport();}}
  else if(g){closeAll();go(+g.dataset.go);}});
 $("spread").addEventListener("scroll",hintCheck,true);
+$("rtabs").addEventListener("click",e=>{const t=e.target.closest("[data-tab]");if(!t)return;const v=t.dataset.tab;S.tab=v==="go"?"go":+v;SFX.close&&SFX.tick();renderReport();});
+$("gearBtn").addEventListener("click",e=>{e.stopPropagation();SFX.init();openOpt();});
+setInterval(()=>{$("gearBtn").classList.toggle("off",!!S.overlay||!!document.querySelector("#intro:not(.off),#warn:not(.off),#pro.on,#end.on,#epi.on,#load:not(.off)"));},200);
 $("spread").addEventListener("dragstart",e=>{const s=e.target.closest(".slip");if(s)e.dataTransfer.setData("text/plain",s.dataset.id);});
 $("spread").addEventListener("dragover",e=>{if(e.target.closest(".blank"))e.preventDefault();});
 $("spread").addEventListener("drop",e=>{const bl=e.target.closest(".blank");if(!bl)return;e.preventDefault();placeInto(bl.dataset.k,bl.dataset.need,e.dataTransfer.getData("text/plain"));});
