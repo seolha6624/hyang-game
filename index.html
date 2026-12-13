@@ -318,6 +318,44 @@ kbd{min-width:22px;height:22px;font-size:12px}
 body.clean #portrait .plb{display:none}
 
 @media(max-width:600px){#intro h1{font-size:30px}#intro dl{font-size:14px}#pro p{font-size:18px}}
+
+/* 자막 한 줄씩 */
+#pro .bar,#epi .bar{width:max-content!important;max-width:calc(100% - 40px);min-width:min(640px,calc(100% - 40px))}
+#pro p,#epi p{white-space:nowrap;max-width:none!important}
+
+/* 보고서 여백 · 확인 버튼 오른쪽 아래 */
+#report .line{margin:6px 0 4px;line-height:2.5!important}
+#report .okb,#report .okd,#report .okh{display:block;margin:6px 0 18px auto;width:max-content;text-align:right}
+#report .okh{font-size:11.5px;opacity:.75}
+#report .slips{margin-top:10px;margin-bottom:8px}
+#report .pl{margin-bottom:30px!important;padding-bottom:6px}
+
+#fade{position:fixed;inset:0;z-index:95;background:#0b0705;opacity:0;pointer-events:none;transition:opacity 1s ease}
+#fade.on{opacity:1;pointer-events:auto}
+
+/* 옵션 */
+.optOpen{font:700 13px "EB Garamond","Nanum Myeongjo",serif;letter-spacing:.12em;background:none;border:0;border-bottom:1.5px solid currentColor;color:#2b2219;cursor:pointer;padding:3px 2px}
+#inOpt{display:block;margin:14px auto 0;color:#2b2219}
+#rOpt{position:absolute;right:calc(1% + 48px);top:calc(1% + 11px);z-index:2;color:#ece3d0;text-shadow:0 1px 3px #000}
+#optV{z-index:90}
+#opt{position:relative;width:min(560px,calc(100% - 32px));max-height:calc(100% - 40px);overflow:auto;box-sizing:border-box;padding:38px 46px 30px;background:url(img_note.png) center/100% 100% no-repeat,#e6dcc6;color:#2b2219;font-family:"EB Garamond","Nanum Myeongjo",serif;box-shadow:0 20px 60px rgba(0,0,0,.6);scrollbar-width:none}
+#opt h2{margin:0 0 6px;font-size:30px;font-weight:800;letter-spacing:.2em;text-align:center}
+#opt h3{margin:18px 0 6px;font-size:13px;letter-spacing:.3em;color:#4a3828;border-bottom:1px solid #8a745888;padding-bottom:4px}
+#opt label,#opt .row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:34px;font-size:15px;font-weight:700}
+#opt input[type=range]{width:55%;accent-color:#4a3828}
+#opt .row button,#opt .foot button,#oKeys button{font:inherit;font-size:14px;font-weight:700;background:rgba(203,189,159,.5);border:1.5px solid #4a3828;color:#2b2219;padding:4px 12px;cursor:pointer;min-width:64px}
+#oKeys button.wait{background:#2b2219;color:#ece3d0}
+#opt .row.fixed b{font-size:14px;opacity:.75;padding-right:6px}
+#opt .foot{display:flex;justify-content:space-between;margin-top:24px;gap:12px}
+#opt .foot button{flex:1;padding:9px 12px}
+#oHome.warn{background:#2b2219;color:#ece3d0}
+
+#opt{width:min(860px,calc(100% - 32px))!important;background:#e3d7bd!important;padding:34px 44px 28px!important;outline:1.5px solid #4a3828;outline-offset:-12px;box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 60px rgba(120,90,50,.25)!important}
+#opt .cols{display:flex;gap:40px}#opt .col{flex:1;min-width:0}
+#opt h3{margin-top:14px!important}
+#opt input[type=range]{width:50%!important}
+@media(max-width:760px){#opt .cols{flex-direction:column;gap:0}}
+#rOpt{color:#2b2219!important;text-shadow:none!important;background:rgba(227,215,189,.92);border:1.5px solid #4a3828!important;padding:4px 12px!important;top:calc(1% + 8px)!important;right:calc(1% + 52px)!important}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -327,14 +365,14 @@ body.clean #portrait .plb{display:none}
 <div id="place"><small>현재 장소</small><span id="placeName">그라스 향수 공방</span></div>
 <button id="docBtn" type="button" aria-label="보고서 열기">
  <img src="img_folder.png" alt="" style="display:block;width:72px;height:auto;margin:0 auto;image-rendering:pixelated">
- <span class="lb">보고서 <kbd>E</kbd></span><span class="n typed" id="docN"></span></button>
+ <span class="lb">보고서 <kbd data-km="report">E</kbd></span><span class="n typed" id="docN"></span></button>
 <div id="portrait"><canvas id="pc"></canvas><div class="cap"><span class="hand">No. 25</span><b id="pct">0%</b></div><div class="plb">마지막 소녀의 초상</div></div>
 
-<div id="bookLb" aria-hidden="true">수첩 <kbd>Q</kbd></div>
+<div id="bookLb" aria-hidden="true">수첩 <kbd data-km="book">Q</kbd></div>
 <button id="book" type="button" aria-label="수첩 들기"><img id="bkImg" src="img_hand_closed.png" alt=""><svg id="bk" viewBox="0 0 340 300" aria-hidden="true"></svg></button>
 <div id="cross"></div><div id="aim" aria-live="polite"></div>
-<div class="veil" id="noteV"><div id="note" role="dialog" aria-modal="true"><div class="ph" id="nPh"></div><div class="stamp" id="nStamp">기록됨</div><div class="tx"><div class="no typed" id="nNo"></div><h2 id="nT"></h2><p id="nP"></p></div><button type="button" id="nX">닫기 <kbd>E</kbd></button></div></div>
-<div class="veil" id="repV"><div id="report" role="dialog" aria-modal="true"><button class="x" id="rX" aria-label="닫기">×</button>
+<div class="veil" id="noteV"><div id="note" role="dialog" aria-modal="true"><div class="ph" id="nPh"></div><div class="stamp" id="nStamp">기록됨</div><div class="tx"><div class="no typed" id="nNo"></div><h2 id="nT"></h2><p id="nP"></p></div><button type="button" id="nX">닫기 <kbd data-km="report">E</kbd></button></div></div>
+<div class="veil" id="repV"><div id="report" role="dialog" aria-modal="true"><button class="x" id="rX" aria-label="닫기">×</button><button type="button" class="optOpen" id="rOpt">옵션</button>
  <div id="spread"></div><div id="scrollHint">아래로 내려서 이동 ↓</div></div></div>
 <div id="warn" role="dialog" aria-modal="true" aria-labelledby="wH"><div class="wbox"><img src="img_warn.png" alt="" class="wic"><h2 id="wH">경고</h2>
 <p>본 게임은 소설 《향수》를 원작으로 하며, 연쇄 살인 사건을 소재로 합니다.</p>
@@ -348,18 +386,33 @@ body.clean #portrait .plb{display:none}
 <div class="orn" aria-hidden="true"><i></i><b>◆</b><i></i></div>
 <div class="sub">마지막 소녀를 찾는 수사</div>
 <ul class="keys">
-<li><span class="k">W</span><span class="k">A</span><span class="k">S</span><span class="k">D</span><em>이동</em></li>
+<li><span class="k" data-km="fwd">W</span><span class="k" data-km="left">A</span><span class="k" data-km="back">S</span><span class="k" data-km="right">D</span><em>이동</em></li>
 <li><span class="k wide">마우스</span><em>시점 전환</em></li>
 <li><span class="k wide">클릭</span><em>단서 수집</em></li>
-<li><span class="k">Q</span><em>수첩 들기 / 내리기</em></li><li><span class="k">M</span><em>소리 켜기 / 끄기</em></li>
-<li><span class="k">E</span><em>보고서 열기 / 닫기</em></li>
-<li><span class="k wide">Esc</span><em>시점 고정 해제</em></li>
+<li><span class="k" data-km="book">Q</span><em>수첩 들기 / 내리기</em></li>
+<li><span class="k" data-km="report">E</span><em>보고서 열기 / 닫기 · 옵션</em></li>
 </ul>
-<button type="button" id="inGo">시작하기</button></div></div>
+<button type="button" id="inGo">시작하기</button><button type="button" class="optOpen" id="inOpt">옵션</button></div></div>
 <div id="pro" aria-live="polite"><div class="stage"><div class="pimg" id="pA"></div><div class="pimg" id="pB"></div></div><div class="bar"><div class="cap" id="proCap"></div><button type="button" class="nx" id="proNx" aria-label="다음">▼</button></div><button type="button" class="skip" id="proSkip">건너뛰기 ▸▸</button></div>
 <div id="end" role="dialog" aria-modal="true" aria-label="수사 기록"><div class="ph"><canvas id="endC"></canvas><div class="cap"><span>No. 25</span><b>100%</b></div></div>
 <img class="bottle" src="img_bottle.png" alt="향수병"><div class="rec"><h2>수사 기록 · 마지막 장</h2><p>향 추출 완료.</p><p>로르 리시, 사망.</p><p>라 나풀 여관, 어젯밤.</p><button type="button" id="endR">이어서</button></div></div>
 <div id="epi" aria-live="polite"><div class="pimg" id="eA"></div><div class="pimg" id="eB"></div><div class="shade"></div><div class="bar"><div class="cap" id="epiCap"></div><button type="button" class="nx" aria-label="다음">▼</button></div><button type="button" class="skip" id="epiSkip">건너뛰기 ▸▸</button><div class="fin" id="epiFin"><button type="button" id="epiR">처음부터 다시</button></div></div>
+<div id="fade" aria-hidden="true"></div><div class="veil" id="optV"><div id="opt" role="dialog" aria-modal="true" aria-labelledby="optH">
+<h2 id="optH">옵션</h2><div class="cols"><div class="col">
+<section><h3>소리</h3>
+<label><span>배경 음악</span><input type="range" id="oMus" min="0" max="1" step="0.05"></label>
+<label><span>효과음</span><input type="range" id="oSfx" min="0" max="1" step="0.05"></label></section>
+<section><h3>화면</h3>
+<label><span>밝기</span><input type="range" id="oBri" min="0.6" max="1.5" step="0.05"></label>
+<div class="row"><span>전체 화면</span><button type="button" id="oFull">켜기</button></div></section>
+</div><div class="col"><section><h3>조작</h3>
+<label><span>마우스 감도</span><input type="range" id="oSens" min="0.3" max="2.5" step="0.05"></label>
+<div id="oKeys"></div>
+<div class="row fixed"><span>시점 전환</span><b>마우스</b></div>
+<div class="row fixed"><span>단서 살펴보기</span><b>클릭</b></div>
+<div class="row"><span></span><button type="button" id="oKeyReset">조작키 기본값으로</button></div></section></div></div>
+<div class="foot"><button type="button" id="oHome">처음으로</button><button type="button" id="oBack">계속하기</button></div>
+</div></div>
 <div id="load"><span id="ltxt">불러오는 중</span><div id="bar"><i></i></div></div>
 <div id="toast" class="paper"></div>
 <div id="nar" class="paper" role="status" aria-live="polite"><p id="narT"></p><small id="narS"></small></div>
@@ -380,7 +433,8 @@ const PLACES = [
    { id:"w6", kind:"o", name:"꽃 원료 기록장", p:[-2.1,0.78,-2.0], r:.4, t:"꽃 이름, 품질, 양이 날짜별로 적혀 있다. 공방 주인의 글씨다. 주운 장부의 글씨와는 다르다." },
    { id:"w7", kind:"s", name:"솥 위의 향", p:[-0.3,1.0,-3.0], r:.45, t:"돼지기름의 느끼한 냄새 위로 꽃향기가 무겁게 덮여 있다. 가장자리의 꽃은 이미 향이 다 빠져 아무 냄새도 나지 않는다." },
    { id:"w10", kind:"s", name:"문손잡이의 쇠 냄새", p:[1.7,0.95,-3.9], r:.35, t:"쇠기름 냄새 아래로 차가운 쇠 냄새가 희미하지만 분명하게 난다." },
-   { id:"w14", kind:"s", name:"라벨 없는 작은 병들", p:[2.63,1.82,0.98], r:.45, t:"라벨 없는 작은 병들. 하나는 치즈와 식초가 섞인 사람 냄새, 하나는 땀 냄새, 하나는 묽은 우유와 무른 나무 냄새, 하나는 역겨운 입냄새가 난다. 한 병의 목에 종이가 감겨 있다. \"몽펠리에에서 처음 만든 것과 같게.\" 글씨가 주운 장부의 글씨와 같다." }
+   { id:"w14", kind:"s", name:"라벨 없는 작은 병들", p:[2.63,1.82,0.98], r:.45, t:"라벨 없는 작은 병들. 하나는 치즈와 식초가 섞인 사람 냄새, 하나는 땀 냄새, 하나는 묽은 우유와 무른 나무 냄새, 하나는 역겨운 입냄새가 난다. 한 병의 목에 종이가 감겨 있다. \"몽펠리에에서 처음 만든 것과 같게.\" 글씨가 주운 장부의 글씨와 같다." },
+   { id:"w15", kind:"s", name:"헝겊에 밴 기름 냄새", p:[-2.1,1.0,-2.0], r:.4, t:"기록장 옆에 개켜 둔 헝겊에서 기름 냄새가 난다. 꽃잎을 싸던 헝겊이 아니다. 꽃 향은 하나도 없이, 기름만 흠뻑 먹인 채 말라 있다." },
  ]},
  { id:"lab", desc:"몽펠리에 · 사람의 몸과 공기를 연구하던 귀족의 실험실", link:"l14", nar:"그가 칠 년을 숨어 살았다는 산속의 굴로 가 봐야겠다.", close:5, name:"후작의 실험실", file:"/_blob/6d60c987826eeac577e8c9ca37ad6aeb", local:"spz/lab.zip", start:[0,1.5,3], yaw:0, tone:[0.10,0.82],
    line:["장부의 주인은 한때 이 실험실의 ", "", " 안에서 지냈다. 그런데 ", "", " 어디에도 그의 몸 냄새는 없었다. 그는 이곳에 오기 전 ", "", "에서 홀로 살았다."], ans:[["l1", "l2", "l9"], ["l14", "l6"], ["@cave"]], need:["o", "s", "p"],
@@ -402,7 +456,9 @@ const PLACES = [
    { id:"c3", kind:"o", name:"껍질이 벗겨진 뿌리", p:[3.56,0.72,2.68], r:0.3, t:"입구 쪽 나무뿌리의 껍질이 군데군데 벗겨져 있다. 주변 바위의 이끼도 뜯겨 나갔다. 이곳에서 먹을 것은 이것뿐이었던 것 같다." },
    { id:"c5", kind:"s", name:"아무 냄새도 없는 자리", p:[3.9,0.9,3.6], r:0.35, t:"누웠던 자리에 코를 대 본다. 흙과 이끼, 젖은 돌 냄새뿐이다. 몇 해를 사람이 살았는데도, 사람의 냄새는 한 점도 남아 있지 않다." },
    { id:"c6", kind:"s", name:"입구의 숲 냄새", p:[4.5,1.2,1.5], r:0.45, t:"고사리와 젖은 나무, 버섯 냄새가 바람에 실려 들어온다. 마을의 연기 냄새도, 사람의 땀 냄새도 여기까지는 닿지 않는다." },
-   { id:"c7", kind:"o", name:"바위 틈의 종이", p:[4.15,0.6,1.5], r:0.3, t:"바위 틈에 접힌 종이 한 장이 끼워져 있다. 빗물에 번졌지만 몇 줄은 읽힌다. \"파리, 발디니 향수점. 위 사람은 이 가게의 견습공으로 일하였음을 증명함.\"" }
+   { id:"c7", kind:"o", name:"바위 틈의 종이", p:[4.15,0.6,1.5], r:0.3, t:"바위 틈에 접힌 종이 한 장이 끼워져 있다. 빗물에 번졌지만 몇 줄은 읽힌다. \"파리, 발디니 향수점. 위 사람은 이 가게의 견습공으로 일하였음을 증명함.\"" },
+   { id:"c8", kind:"s", name:"굴 안쪽의 공기", p:[4.6,1.3,3.4], r:0.4, t:"안쪽으로 들어갈수록 공기가 차고 무겁다. 바람도 들지 않는다. 바깥의 냄새가 하나도 섞이지 않은, 아무것도 없는 공기다." },
+   { id:"c9", kind:"s", name:"뿌리 껍질의 쓴 냄새", p:[3.56,0.95,2.68], r:0.35, t:"벗겨진 껍질 끝에서 쓰고 떫은 풀 냄새가 난다. 씹다 뱉은 자국이 군데군데 남아 있다." },
  ]},
  { id:"baldini", floors:[{tag:"1층", file:"/_blob/f7649c725d01a6066dfd5943fa25e8a7", local:"spz/baldini1.zip", start:[6.0,1.1,8.2], yaw:0, band:[.45,1.3], spd:.6, tone:[0.10,0.95], stair:{p:[7.45,0.85,7.4], r:0.45, to:1, msg:"안쪽 문 너머 계단을 올라 2층으로", hint:"안쪽 문 너머에 2층으로 가는 계단이 있다"}}, {tag:"2층", wall:[-3.03,-2.48,-0.8,-0.6], stair:{p:[-3.15,1.0,-2.57], r:0.55, to:0, msg:"계단을 내려가 1층으로"}}], desc:"파리 · 향수와 향료를 팔던 가게", link:"b15", nar:"이 향들이 처음 시작된 거리로 가 봐야겠다.", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
    line:["장부의 주인은 이 가게의 ", "", "로 처음 향을 뽑아냈다. 그리고 ", "", "을 맡고 그대로 다시 만들어 냈다. 그런데 ", "", "은 이 가게의 향이 아니었다. 그 향이 처음 났던 곳, ", "", "(으)로 가 봐야 한다."], ans:[["b11"],["b10"],["b15"],["@marais"]], need:["o","s","s","p"],
@@ -425,7 +481,8 @@ const PLACES = [
    { id:"m6", kind:"s", name:"뒤뜰에서 흘러나온 향", p:[-0.1,1.5,-5.2], r:0.5, t:"뒤뜰 너머에서 한 줄기 향이 흘러나온다. 여러 냄새가 하나로 녹아, 마치 누군가 만든 향수처럼 골목에 퍼진다." },
    { id:"m7", kind:"s", name:"자두 냄새", p:[0.45,1.1,-5.6], r:0.4, t:"통 속에 씨를 발라낸 자두가 담겨 있다. 누군가 이곳에서 자두 꼭지를 자르고 있었다. 달고 시큼한 냄새가 아직 남아 있다." },
    { id:"m8", kind:"s", name:"꺼진 촛불 냄새", p:[-0.55,1.7,-5.95], r:0.4, t:"창가에 꺼진 초 하나가 있다. 누군가 이 방을 나서기 전에 불을 끈 것이다. 심지에서 아직 탄내가 난다." },
-   { id:"m9", kind:"s", name:"벽돌에 남은 향", p:[2.6,1.6,-3.5], r:0.4, t:"골목 끝 벽돌에 아주 희미한 향이 남아 있다. 그라스에서 죽은 소녀들의 옷에 배어 있던 향과 결이 같다. 그 옷들은 지금 그라스 광장에 증거로 걸려 있다." }
+   { id:"m9", kind:"s", name:"벽돌에 남은 향", p:[2.6,1.6,-3.5], r:0.4, t:"골목 끝 벽돌에 아주 희미한 향이 남아 있다. 그라스에서 죽은 소녀들의 옷에 배어 있던 향과 결이 같다. 그 옷들은 지금 그라스 광장에 증거로 걸려 있다." },
+   { id:"m10", kind:"o", name:"버려진 손수레", p:[-0.08,0.86,1.25], r:0.4, t:"과일 장수가 두고 간 손수레가 길가에 비스듬히 서 있다. 바닥에 자두 몇 알이 짓눌려 있다. 누군가 서둘러 자리를 뜬 것 같다." },
  ]},
  { id:"exec", desc:"그라스 · 소녀들의 옷이 걸린 쿠르 광장", name:"그라스 처형장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95],
    line:["사람들은 ", "", "까지 챙겨 살인자의 처형을 보러 모였다. 그러나 그날 광장을 채운 것은 살인자 자신의 냄새가 아니었다. 그것은 ", "", "에 불과했다."], ans:[["e2"], ["e8"]], need:["o", "s"],
@@ -435,56 +492,110 @@ const PLACES = [
    { id:"e3", kind:"o", name:"비어 있는 한가운데", p:[-38,0.4,-30], r:1.0, t:"광장 한가운데만 울타리로 막혀 텅 비어 있다. 사람들은 그 둘레를 빽빽하게 둘러싸고 섰다." },
    { id:"e4", kind:"s", name:"바람에 실린 오렌지꽃 향", p:[-34,1.8,-27], r:0.8, t:"그라스의 분지에서 오렌지꽃 향기가 부드러운 바람에 실려 온다. 날씨는 따뜻하고, 믿을 수 없을 만큼 고요하다." },
    { id:"e6", kind:"s", name:"막대기에 걸린 옷과 머리카락", p:[-38,1.7,-30], r:1.0, t:"죽은 소녀들의 옷 스물다섯 벌과 머리카락 스물다섯 뭉치가 허수아비처럼 막대기에 걸려 있다. 살인자의 오두막에서 찾아낸 증거들이다." },
-   { id:"e8", kind:"s", name:"향기의 가면", p:[-36.8,1.4,-28.8], r:0.9, t:"광장에 아직 짙은 향이 떠 있다. 성난 사람들을 무릎 꿇게 만든 향이다. 그러나 그것은 향기의 가면, 소녀들에게서 훔쳐 온 향에 불과했다." }
+   { id:"e8", kind:"s", name:"향기의 가면", p:[-36.8,1.4,-28.8], r:0.9, t:"광장에 아직 짙은 향이 떠 있다. 성난 사람들을 무릎 꿇게 만든 향이다. 그러나 그것은 향기의 가면, 소녀들에게서 훔쳐 온 향에 불과했다." },
+   { id:"e9", kind:"o", name:"아침부터 모인 구경꾼들", p:[-34.8,1.0,-28.8], r:0.5, t:"해가 뜨기 전부터 사람들이 자리를 잡았다. 지붕 위에도, 창가에도 사람이 매달려 있다. 모두 한쪽만 바라보며 살인자가 끌려 나오기를 기다린다." },
+   { id:"e10", kind:"s", name:"광장에 고인 냄새", p:[-30.3,1.4,-31.0], r:0.45, t:"수많은 사람의 땀과 먼지, 마늘과 포도주 냄새가 광장 바닥에 고여 있다. 사람들의 숨이 거칠다. 분노가 냄새처럼 무겁게 깔려 있다." },
  ]}
 ];
 const TOTAL = PLACES.reduce((n,p)=>n+p.clues.length,0);
 let narT;function narrate(t,sub){$("narT").textContent=t;$("narS").textContent=sub||"";$("nar").classList.add("on");clearTimeout(narT);narT=setTimeout(()=>$("nar").classList.remove("on"),5200);}
 function unlockCheck(){}
 function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
- if(!P.ans.every((a,k)=>a.includes(S.fill[P.id+":"+k]))){SFX.wrong();toast("맞지 않는 칸이 있다");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
+ if(!P.ans.every((a,k)=>a.includes(S.fill[P.id+":"+k]))){SFX.wrong();toast("맞지 않는 단서가 있는 것 같다. 다시 한 번 단서들을 확인해보자.");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
  S.done[P.id]=true;SFX.right();renderReport();const nx=pi+1;
  if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서 아래 '다른 곳으로'에서 "+PLACES[nx].name+"(으)로 갈 수 있다"),300);}}
  else if(!ended)setTimeout(showEnd,900);}
-/* ---------- 소리: 파일 없이 브라우저에서 직접 만든다 ---------- */
-const SFX=(()=>{let ac=null,master=null,amb=null,muted=false,nb=null;
+/* ---------- 소리와 음악: 파일 없이 브라우저에서 직접 만든다 ---------- */
+let _o={};try{_o=JSON.parse(localStorage.getItem("hyangOpt")||"{}");}catch(e){}
+const OPT=Object.assign({music:.55,sfx:.8,sens:1,bright:1},_o);
+function saveOpt(){try{localStorage.setItem("hyangOpt",JSON.stringify(OPT));}catch(e){}}
+const SFX=(()=>{let ac=null,master,sfxB,musB,verb,amb=null,nb=null,mus=null;
  const SURF={workshop:"wood",lab:"wood",baldini:"wood",cave:"stone",marais:"stone",exec:"stone"};
  const AMB={workshop:"room",lab:"room",baldini:"room",cave:"cave",marais:"street",exec:"street"};
  function init(){if(ac){if(ac.state==="suspended")ac.resume();return true;}try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return false;}
-  master=ac.createGain();master.gain.value=muted?0:.7;master.connect(ac.destination);
-  nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return true;}
- function noise(t,dur,type,f,q,g,att,out){const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const a=ac.createGain();a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+(att||.005));a.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(a);a.connect(out||master);s.start(t,Math.random()*1.5);s.stop(t+dur+.05);return fl;}
- function tone(t,f,dur,g,type,out){const o=ac.createOscillator();o.type=type||"sine";o.frequency.value=f;const a=ac.createGain();a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+.01);a.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(a);a.connect(out||master);o.start(t);o.stop(t+dur+.05);return o;}
- const ok=()=>ac&&!muted;
- return {
-  init,
-  toggle(){muted=!muted;if(master)master.gain.setTargetAtTime(muted?0:.7,ac.currentTime,.05);return muted;},
-  step(place){if(!ok())return;const t=ac.currentTime,v=.85+Math.random()*.3;
-   if(SURF[place]==="stone"){noise(t,.09,"bandpass",1800*v,1.2,.16);noise(t,.14,"lowpass",260*v,.7,.22);}
-   else{noise(t,.07,"bandpass",900*v,1.5,.1);tone(t,95*v,.12,.2,"sine");noise(t,.18,"lowpass",180,.7,.18);}},
-  book(up){if(!ok())return;const t=ac.currentTime;noise(t,.25,"bandpass",up?3200:2400,.8,.1,.04);noise(t+.06,.2,"highpass",4500,.5,.05,.03);tone(t+(up?.18:.02),up?140:110,.12,.18);},
-  paper(g){if(!ok())return;const t=ac.currentTime;g=g??1;for(let i=0;i<3;i++)noise(t+i*.045,.09,"bandpass",2600+Math.random()*1800,.9,.07*g,.01);},
-  clue(kind,first){if(!ok())return;const t=ac.currentTime;
-   if(kind==="s"){const f=noise(t,1.1,"bandpass",500,2.5,first?.12:.06,.35);f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(2600,t+1);}
-   else noise(t,.12,"bandpass",1500,1,.08);
-   if(first){tone(t+.08,523.25,1.4,.07,"triangle");tone(t+.2,783.99,1.6,.05,"triangle");tone(t+.2,1567.98,.9,.015,"sine");}},
-  tick(){if(!ok())return;const t=ac.currentTime;noise(t,.05,"bandpass",3000,2,.08);tone(t,880,.06,.03,"triangle");},
-  wrong(){if(!ok())return;const t=ac.currentTime;tone(t,98,.25,.25,"sine");noise(t,.18,"lowpass",300,.7,.15);},
-  right(){if(!ok())return;const t=ac.currentTime;[392,493.88,587.33].forEach((f,i)=>tone(t+i*.09,f,1.8,.06,"triangle"));},
-  stairs(){if(!ok())return;for(let i=0;i<6;i++)setTimeout(()=>SFX.step("baldini"),i*230);},
-  amb(id){if(!ac)return;const t=ac.currentTime;if(amb){const o=amb;o.g.gain.setTargetAtTime(0,t,.4);setTimeout(()=>{o.nodes.forEach(n=>{try{n.stop()}catch(e){}});clearInterval(o.iv);},2000);amb=null;}
-   if(!id)return;const kind=AMB[id]||"room";const g=ac.createGain();g.gain.value=0;g.connect(master);const nodes=[];let iv=null;
+  master=ac.createGain();master.gain.value=1;master.connect(ac.destination);
+  sfxB=ac.createGain();sfxB.gain.value=OPT.sfx;sfxB.connect(master);musB=ac.createGain();musB.gain.value=OPT.music*.5;musB.connect(master);
+  nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  verb=ac.createConvolver();const L=ac.sampleRate*3.2,ir=ac.createBuffer(2,L,ac.sampleRate);for(let c=0;c<2;c++){const x=ir.getChannelData(c);for(let i=0;i<L;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/L,2.6);}verb.buffer=ir;
+  const vg=ac.createGain();vg.gain.value=.55;verb.connect(vg);vg.connect(master);return true;}
+ function out(bus,wet){const g=ac.createGain();g.connect(bus);if(wet){const w=ac.createGain();w.gain.value=wet;g.connect(w);w.connect(verb);}return g;}
+ function noise(t,dur,type,f,q,g,att,dst){const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const a=ac.createGain();a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+(att||.005));a.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(a);a.connect(dst);s.start(t,Math.random()*1.5);s.stop(t+dur+.05);return fl;}
+ function tone(t,f,dur,g,type,dst,att){const o=ac.createOscillator();o.type=type||"sine";o.frequency.value=f;const a=ac.createGain();a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+(att||.01));a.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(a);a.connect(dst);o.start(t);o.stop(t+dur+.05);return o;}
+ function grains(t,dur,n,lo,hi,g,dst){for(let i=0;i<n;i++){const tt=t+Math.random()*dur;noise(tt,.02+Math.random()*.05,"bandpass",lo+Math.random()*(hi-lo),1.2,g*(.4+Math.random()*.6),.002,dst);}}
+ const ok=()=>!!ac;
+ /* 효과음 */
+ const fx={
+  step(place){if(!ok())return;const t=ac.currentTime,v=.85+Math.random()*.3,o=out(sfxB,.08);
+   if(SURF[place]==="stone"){noise(t,.09,"bandpass",1800*v,1.2,.16,.005,o);noise(t,.14,"lowpass",260*v,.7,.22,.005,o);}
+   else{noise(t,.07,"bandpass",900*v,1.5,.1,.005,o);tone(t,95*v,.12,.2,"sine",o);noise(t,.18,"lowpass",180,.7,.18,.005,o);}},
+  book(up){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.2);
+   if(up){                                                       // 책이 천천히 펼쳐지는 소리
+    noise(t,.5,"lowpass",220,.6,.12,.25,o);                      // 가죽 표지가 벌어지는 부드러운 숨
+    const f=noise(t+.15,.9,"bandpass",700,.5,.045,.35,o);f.frequency.setValueAtTime(700,t+.15);f.frequency.exponentialRampToValueAtTime(1600,t+.7);f.frequency.exponentialRampToValueAtTime(900,t+1.05);
+    grains(t+.3,.7,14,700,1900,.025,o);                          // 종이 여러 장이 넘어가는 결
+    noise(t+.95,.35,"lowpass",150,.7,.14,.02,o);}                // 펼쳐져 내려앉음
+   else{const f=noise(t,.5,"bandpass",1200,.5,.04,.15,o);f.frequency.exponentialRampToValueAtTime(600,t+.45);grains(t+.05,.35,7,700,1600,.02,o);noise(t+.4,.4,"lowpass",130,.7,.2,.02,o);}},
+  open(){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.12);      // 종이 묶음을 펼치는 소리
+   grains(t,.5,22,1400,4200,.035,o);const f=noise(t,.45,"bandpass",2400,.6,.035,.08,o);f.frequency.exponentialRampToValueAtTime(1300,t+.45);},
+  close(){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.12);     // 종이를 정리해 내려놓는 소리
+   const f=noise(t,.35,"bandpass",1800,.6,.035,.05,o);f.frequency.exponentialRampToValueAtTime(900,t+.35);grains(t,.3,10,1200,3600,.03,o);noise(t+.28,.12,"lowpass",260,.7,.06,.01,o);},
+  card(){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.12);      // 카드 한 장이 미끄러지는 소리
+   const f=noise(t,.4,"bandpass",900,.6,.035,.12,o);f.frequency.exponentialRampToValueAtTime(1800,t+.35);grains(t+.1,.25,5,1500,3000,.02,o);},
+  clue(kind,first){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.5);
+   if(kind==="s"){const f=noise(t,1.4,"bandpass",320,1.8,first?.09:.05,.55,o);f.frequency.setValueAtTime(320,t);f.frequency.exponentialRampToValueAtTime(1200,t+1.3);}
+   else{noise(t,.18,"lowpass",160,.8,.25,.01,o);grains(t+.05,.2,5,1000,2000,.03,o);}
+   if(first){tone(t+.15,73.42,3.2,.16,"sine",o,.4);tone(t+.15,110,3,.07,"sine",o,.5);tone(t+.35,146.83,2.6,.035,"triangle",o,.6);}
+   else fx.card();},
+  tick(){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.1);noise(t,.08,"lowpass",300,.8,.18,.004,o);grains(t,.06,3,1500,2500,.025,o);},
+  wrong(){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.4);noise(t,.25,"lowpass",110,.8,.35,.01,o);tone(t,55,1.4,.18,"sine",o,.05);tone(t,58.27,1.4,.1,"sine",o,.05);},
+  right(){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.6);[73.42,110,146.83,220].forEach((f,i)=>tone(t+i*.12,f,3.5,.08-i*.012,"sine",o,.5));},
+  stairs(){if(!ok())return;for(let i=0;i<6;i++)setTimeout(()=>fx.step("baldini"),i*230);},
+  amb(id){if(!ac)return;const t=ac.currentTime;if(amb){const a=amb;a.g.gain.setTargetAtTime(0,t,.5);setTimeout(()=>{a.nodes.forEach(n=>{try{n.stop()}catch(e){}});clearInterval(a.iv);},2500);amb=null;}
+   if(!id)return;const kind=AMB[id]||"room";const g=ac.createGain();g.gain.value=0;g.connect(sfxB);const nodes=[];let iv=null;
    const bed=(type,f,q,lv)=>{const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const a=ac.createGain();a.gain.value=lv;s.connect(fl);fl.connect(a);a.connect(g);s.start();nodes.push(s);return {fl,a};};
-   if(kind==="room"){bed("lowpass",220,.5,.5);iv=setInterval(()=>{if(Math.random()<.35)noise(ac.currentTime,.04,"bandpass",2200+Math.random()*2000,3,.03,.002,g);},700);}
-   if(kind==="cave"){const w=bed("bandpass",420,.8,.35);const lf=ac.createOscillator();lf.frequency.value=.07;const lg=ac.createGain();lg.gain.value=160;lf.connect(lg);lg.connect(w.fl.frequency);lf.start();nodes.push(lf);
-    iv=setInterval(()=>{if(Math.random()<.5){const tt=ac.currentTime,o=tone(tt,1300+Math.random()*900,.25,.06,"sine",g);o.frequency.exponentialRampToValueAtTime(500,tt+.2);}},1300);}
-   if(kind==="street"){const w=bed("bandpass",650,.6,.4);bed("lowpass",160,.5,.35);const lf=ac.createOscillator();lf.frequency.value=.05;const lg=ac.createGain();lg.gain.value=250;lf.connect(lg);lg.connect(w.fl.frequency);lf.start();nodes.push(lf);
-    iv=setInterval(()=>{if(Math.random()<.3)noise(ac.currentTime,.6,"bandpass",500+Math.random()*700,4,.025,.25,g);},1500);}
-   g.gain.setTargetAtTime(.22,t+.3,.8);amb={g,nodes,iv};},
-  end(){SFX.amb(null);if(!ok())return;const t=ac.currentTime;tone(t,65.41,6,.12,"sine");tone(t+.4,98,5,.06,"sine");tone(t+1.2,261.63,4,.03,"triangle");}
- };})();
+   if(kind==="room")bed("lowpass",200,.5,.4);
+   if(kind==="cave"){const w=bed("bandpass",380,.8,.3);const lf=ac.createOscillator();lf.frequency.value=.07;const lg=ac.createGain();lg.gain.value=140;lf.connect(lg);lg.connect(w.fl.frequency);lf.start();nodes.push(lf);
+    iv=setInterval(()=>{if(Math.random()<.45){const tt=ac.currentTime,o=tone(tt,900+Math.random()*500,.3,.03,"sine",out(g,.6));o.frequency.exponentialRampToValueAtTime(380,tt+.25);}},1500);}
+   if(kind==="street"){const w=bed("bandpass",600,.6,.3);bed("lowpass",150,.5,.3);const lf=ac.createOscillator();lf.frequency.value=.05;const lg=ac.createGain();lg.gain.value=220;lf.connect(lg);lg.connect(w.fl.frequency);lf.start();nodes.push(lf);}
+   g.gain.setTargetAtTime(.14,t+.3,.8);amb={g,nodes,iv};}
+ };
+ /* 배경 음악: 장면마다 느린 화음 + 드문 선율 */
+ const N=n=>440*Math.pow(2,(n-69)/12);
+ const MOOD={
+  prologue:{chords:[[50,57,62,65],[46,53,58,62],[41,48,53,57],[48,55,60,64]],len:8,mel:[74,72,69,70,69,65,67,65],melP:.55,inst:"piano",bpm:1},
+  epilogue:{chords:[[50,57,62,65],[43,50,55,58],[46,53,58,62],[45,52,57,61]],len:9,mel:[69,70,69,67,65,64,62,61],melP:.5,inst:"piano"},
+  workshop:{chords:[[45,52,57,60],[41,48,53,57],[48,55,60,64],[43,50,55,59]],len:9,mel:[69,72,71,69,67,64],melP:.35,inst:"harp"},
+  lab:{chords:[[40,47,52,53],[41,48,52,53],[38,45,50,52],[40,46,52,53]],len:10,mel:[76,77,75,76,71],melP:.25,inst:"glass"},
+  cave:{chords:[[38,45,50],[38,45,49],[36,43,50],[38,45,50]],len:12,mel:[],melP:0,inst:"none",bell:[50,7]},
+  baldini:{chords:[[50,57,62,65],[43,55,58,62],[45,52,57,61],[50,57,62,65]],len:8,mel:[62,65,69,74,72,70,69,67,65,64],melP:.6,inst:"harp",arp:true},
+  marais:{chords:[[48,55,60,63],[44,51,56,60],[39,46,51,55],[46,53,58,62]],len:9,mel:[72,70,67,68,67,63,65,63],melP:.4,inst:"piano"},
+  exec:{chords:[[38,45,50,53],[39,46,51,54],[38,45,50,53],[37,44,50,53]],len:10,mel:[],melP:0,inst:"none",bell:[43,5]}
+ };
+ function pad(t,notes,len,dst){notes.forEach((n,i)=>{const f=N(n);[-4,4].forEach(dt=>{const o=ac.createOscillator();o.type=i===0?"sine":"triangle";o.frequency.value=f;o.detune.value=dt;
+   const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=700;const a=ac.createGain();const lv=(i===0?.05:.028);
+   a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(lv,t+len*.35);a.gain.linearRampToValueAtTime(lv*.8,t+len*.8);a.gain.linearRampToValueAtTime(0,t+len*1.15);
+   o.connect(lp);lp.connect(a);a.connect(dst);o.start(t);o.stop(t+len*1.2);});});}
+ function note(t,n,inst,dst){const f=N(n);
+  if(inst==="piano"){tone(t,f,3.5,.07,"sine",dst,.006);tone(t,f*2,1.6,.018,"sine",dst,.006);tone(t,f*3,.7,.006,"sine",dst,.006);}
+  if(inst==="harp"){tone(t,f,2.2,.06,"triangle",dst,.004);tone(t,f*2,.9,.015,"sine",dst,.004);}
+  if(inst==="glass"){tone(t,f,4,.025,"sine",dst,.6);tone(t,f*1.5,3,.01,"sine",dst,.8);}}
+ function bell(t,n,dst){const f=N(n);[[1,.08,6],[2.76,.03,3],[5.4,.012,1.5]].forEach(([r,g,d])=>tone(t,f*r,d,g,"sine",dst,.005));}
+ function music(name){if(!ac)return;if(mus&&mus.name===name)return;const t0=ac.currentTime;if(mus){const m=mus;m.g.gain.setTargetAtTime(0,t0,1);clearInterval(m.iv);setTimeout(()=>m.g.disconnect(),6000);mus=null;}
+  const M=MOOD[name];if(!M)return;const g=ac.createGain();g.gain.value=0;g.connect(musB);const w=ac.createGain();w.gain.value=.9;g.connect(w);w.connect(verb);g.gain.setTargetAtTime(1,t0+.5,1.5);
+  let ci=0,next=t0+.3;const m={g,iv:null,name};
+  const sched=()=>{while(next<ac.currentTime+1.5){const ch=M.chords[ci%M.chords.length];pad(next,ch,M.len,g);
+    if(M.bell&&ci%2===0)bell(next+M.bell[1]*.3,M.bell[0],g);
+    if(M.melP){const steps=M.arp?8:4;for(let k=0;k<steps;k++){if(Math.random()<M.melP){const tt=next+k*(M.len/steps)+Math.random()*.15;const n=M.arp?ch[k%ch.length]+12:M.mel[Math.floor(Math.random()*M.mel.length)];note(tt,n,M.inst,g);}}}
+    next+=M.len;ci++;}};
+  sched();m.iv=setInterval(sched,500);mus=m;}
+ return Object.assign(fx,{init,music,
+  vol(){if(!ac)return;sfxB.gain.setTargetAtTime(OPT.sfx,ac.currentTime,.05);musB.gain.setTargetAtTime(OPT.music*.5,ac.currentTime,.05);},
+  paper(g){fx.close();},
+  end(){fx.amb(null);music("epilogue");}});})();
 window.SFX=SFX;
-addEventListener("pointerdown",()=>{if(SFX.init()&&S.place>=0&&!window.__ambOn){window.__ambOn=1;SFX.amb(PLACES[S.place].id);}},true);addEventListener("keydown",()=>{if(SFX.init()&&S.place>=0&&!window.__ambOn){window.__ambOn=1;SFX.amb(PLACES[S.place].id);}},true);
+
+function placeAudio(){if(S.place<0||document.querySelector("#pro.on,#intro:not(.off),#warn:not(.off),#end.on,#epi.on"))return;SFX.amb(PLACES[S.place].id);SFX.music(PLACES[S.place].id);}
+addEventListener("pointerdown",()=>{if(SFX.init()&&!window.__ambOn){window.__ambOn=1;placeAudio();}},true);addEventListener("keydown",()=>{if(SFX.init()&&!window.__ambOn){window.__ambOn=1;placeAudio();}},true);
 let stepAcc=0;
 const DITHER = { height:432, lo:0.18, hi:0.64 };
 const EYE=1.5, WALK=1.6, RUN=3.2;
@@ -495,6 +606,30 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 
 /* ---------- 렌더러 + 디더 ---------- */
 const canvas=$("c");
+/* ---------- 옵션 ---------- */
+const KDEF={fwd:"KeyW",back:"KeyS",left:"KeyA",right:"KeyD",book:"KeyQ",report:"KeyE"};
+const KNAME={fwd:"앞으로",back:"뒤로",left:"왼쪽",right:"오른쪽",book:"수첩 들기 / 내리기",report:"보고서 열기 / 닫기"};
+const K=Object.assign({},KDEF,OPT.keys||{});let keyWait=null,optFrom=null;
+function kLabel(c){return c.replace(/^Key/,"").replace(/^Digit/,"").replace(/^Arrow/,"").replace("ShiftLeft","Shift").replace("Space","Space");}
+function keyLabels(){document.querySelectorAll("[data-km]").forEach(el=>el.textContent=kLabel(K[el.dataset.km]));
+ $("oKeys").innerHTML=Object.keys(KDEF).map(k=>`<div class="row"><span>${KNAME[k]}</span><button type="button" data-kb="${k}">${kLabel(K[k])}</button></div>`).join("");}
+function applyOpt(){canvas.style.filter=OPT.bright!==1?`brightness(${OPT.bright})`:"";SFX.vol();}
+function openOpt(){optFrom=S.overlay;S.overlay=true;exitLock();$("oMus").value=OPT.music;$("oSfx").value=OPT.sfx;$("oBri").value=OPT.bright;$("oSens").value=OPT.sens;
+ $("oFull").textContent=document.fullscreenElement?"끄기":"켜기";$("oHome").classList.remove("warn");$("oHome").textContent="처음으로";keyLabels();$("optV").classList.add("on");SFX.open();}
+function closeOpt(){keyWait=null;$("optV").classList.remove("on");S.overlay=!!document.querySelector("#intro:not(.off),#pro.on,#repV.on,#noteV.on,#end.on,#epi.on");SFX.close();}
+$("inOpt").addEventListener("click",e=>{e.stopPropagation();SFX.init();openOpt();});$("rOpt").addEventListener("click",openOpt);$("oBack").addEventListener("click",closeOpt);
+$("oMus").addEventListener("input",e=>{OPT.music=+e.target.value;applyOpt();saveOpt();});
+$("oSfx").addEventListener("input",e=>{OPT.sfx=+e.target.value;applyOpt();saveOpt();});
+$("oSfx").addEventListener("change",()=>SFX.tick());
+$("oBri").addEventListener("input",e=>{OPT.bright=+e.target.value;applyOpt();saveOpt();});
+$("oSens").addEventListener("input",e=>{OPT.sens=+e.target.value;saveOpt();});
+$("oFull").addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});setTimeout(()=>$("oFull").textContent=document.fullscreenElement?"끄기":"켜기",300);});
+$("oKeys").addEventListener("click",e=>{const b=e.target.closest("[data-kb]");if(!b)return;keyWait=b.dataset.kb;b.textContent="키를 누르세요";b.classList.add("wait");});
+addEventListener("keydown",e=>{if(!keyWait)return;e.preventDefault();e.stopImmediatePropagation();if(e.code!=="Escape"){for(const k in K)if(K[k]===e.code&&k!==keyWait)K[k]=K[keyWait];K[keyWait]=e.code;OPT.keys=Object.assign({},K);saveOpt();}keyWait=null;keyLabels();},true);
+$("oKeyReset").addEventListener("click",()=>{Object.assign(K,KDEF);OPT.keys=Object.assign({},K);saveOpt();keyLabels();});
+$("oHome").addEventListener("click",()=>{const b=$("oHome");if(!b.classList.contains("warn")){b.classList.add("warn");b.textContent="한 번 더 누르면 처음부터 다시 시작합니다";return;}location.href=location.pathname;});
+setTimeout(()=>{keyLabels();applyOpt();},0);
+
 const renderer=new THREE.WebGLRenderer({canvas,antialias:false}); renderer.setPixelRatio(1);
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(72,1,0.02,200); camera.rotation.order="YXZ";
@@ -600,7 +735,7 @@ function robustBox(m){const xs=[],zs=[];m.forEachSplat((i,c)=>{if(i%40===0){xs.p
  const q=(a,f)=>{a.sort((x,y)=>x-y);return a[Math.floor(f*(a.length-1))];};return{x0:q(xs,.03),x1:q(xs,.97),z0:q(zs,.03),z1:q(zs,.97)};}
 function goFloor(f){const P=PLACES[S.place];SFX.stairs();toast(floorOf(P).stair.msg);go(S.place,f);}
 async function go(i,fl){
- if(S.loading||(i===S.place&&(fl??0)===S.floor))return;S.loading=true;S.place=i;S.floor=fl??0;SFX.amb(PLACES[i].id);const P=floorOf(PLACES[i]);S.spd=P.spd||1;
+ if(S.loading||(i===S.place&&(fl??0)===S.floor))return;S.loading=true;S.place=i;S.floor=fl??0;placeAudio();const P=floorOf(PLACES[i]);S.spd=P.spd||1;
  $("placeName").textContent=P.name+(P.tag?" · "+P.tag:"");$("load").classList.remove("off");$("bar").firstChild.style.width="0";$("ltxt").textContent="불러오는 중";
  try{let raw;if(/claude/.test(location.hostname)){raw=await fetchBytes(P.file);}else{try{raw=await fetchBytes(P.local);}catch(e){raw=await fetchBytes(P.file);}}const bytes=unzipStored(raw);
   $("ltxt").textContent="불러오는 중";
@@ -698,13 +833,13 @@ function openNote(c){S.overlay=true;for(const k in keys)keys[k]=false;const firs
  $("nT").textContent=c.name;$("nPh").style.backgroundImage="url(clue/"+c.id+".png)";
  $("nNo").textContent="증거 No. "+String(S.order.indexOf(c.id)+1).padStart(2,"0")+"  ·  "+PLACES[S.place].name;
  $("nP").textContent=c.t;$("nStamp").style.display=first?"none":"block";$("noteV").classList.add("on");$("nX").focus();}
-function closeAll(){if($("noteV").classList.contains("on")||$("repV").classList.contains("on"))SFX.paper(.6);if($("noteV").classList.contains("on")){unlockCheck();}$("noteV").classList.remove("on");$("repV").classList.remove("on");S.overlay=!!document.querySelector("#intro:not(.off),#pro.on");S.sel=null;}
+function closeAll(){if($("noteV").classList.contains("on"))SFX.card();else if($("repV").classList.contains("on"))SFX.close();if($("noteV").classList.contains("on")){unlockCheck();}$("noteV").classList.remove("on");$("repV").classList.remove("on");S.overlay=!!document.querySelector("#intro:not(.off),#pro.on");S.sel=null;}
 $("nX").addEventListener("click",closeAll);$("rX").addEventListener("click",closeAll);
 for(const v of document.querySelectorAll(".veil"))v.addEventListener("click",e=>{if(e.target===v)closeAll();});
 let toastT;function toast(s){$("toast").textContent=s;$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),1400);}
 
 /* ---------- 보고서 ---------- */
-function openReport(){S.overlay=true;SFX.paper();exitLock();renderReport();$("repV").classList.add("on");requestAnimationFrame(hintCheck);}
+function openReport(){S.overlay=true;SFX.open();exitLock();renderReport();$("repV").classList.add("on");requestAnimationFrame(hintCheck);}
 $("docBtn").addEventListener("click",openReport);
 function renderReport(){
  const n=S.order.length;
@@ -749,9 +884,10 @@ $("spread").addEventListener("drop",e=>{const bl=e.target.closest(".blank");if(!
 /* ---------- 조작 ---------- */
 const keys={};
 addEventListener("keydown",e=>{
+ if(keyWait){return;}if($("optV").classList.contains("on")){if(e.code==="Escape"||e.code===K.report)closeOpt();return;}
  if(e.code==="Escape"){if(S.overlay)closeAll();return;}
- if(e.code==="KeyE"){e.preventDefault();if($("noteV").classList.contains("on")){closeAll();return;}S.overlay&&$("repV").classList.contains("on")?closeAll():(!S.overlay&&openReport());return;}
- if(e.code==="KeyM"){const m=SFX.toggle();toast(m?"소리 끔":"소리 켬");return;}if(S.overlay)return;if(e.code==="KeyQ"){toggleBook();return;}keys[e.code]=true;});
+ if(e.code===K.report){e.preventDefault();if($("noteV").classList.contains("on")){closeAll();return;}S.overlay&&$("repV").classList.contains("on")?closeAll():(!S.overlay&&openReport());return;}
+ if(S.overlay)return;if(e.code===K.book){toggleBook();return;}keys[e.code]=true;});
 addEventListener("keyup",e=>{keys[e.code]=false;});addEventListener("blur",()=>{for(const k in keys)keys[k]=false;});
 const locked=()=>document.pointerLockElement===canvas;
 function exitLock(){if(locked())document.exitPointerLock();for(const k in keys)keys[k]=false;}
@@ -759,7 +895,7 @@ document.addEventListener("pointerlockchange",()=>$("cross").classList.toggle("o
 let drag=null,mouse={x:innerWidth/2,y:innerHeight/2};
 const look=(dx,dy,s)=>{camera.rotation.y-=dx*s;camera.rotation.x=Math.max(-1.3,Math.min(1.3,camera.rotation.x-dy*s));};
 canvas.addEventListener("pointerdown",e=>{if($("noteV").classList.contains("on")){closeAll();return;}if(S.overlay)return;drag={x:e.clientX,y:e.clientY,moved:false};canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener("pointermove",e=>{mouse={x:e.clientX,y:e.clientY};if(locked()){look(e.movementX,e.movementY,.0022);return;}
+canvas.addEventListener("pointermove",e=>{mouse={x:e.clientX,y:e.clientY};if(locked()){if(!S.overlay)look(e.movementX,e.movementY,.0022*(OPT.sens||1));return;}
  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.moved=true;look(dx,dy,.004);drag.x=e.clientX;drag.y=e.clientY;});
 canvas.addEventListener("pointerup",e=>{if(!drag)return;const moved=drag.moved;drag=null;if(moved||S.overlay)return;
  const c=locked()?hit(innerWidth/2,innerHeight/2):hit(e.clientX,e.clientY);
@@ -771,7 +907,7 @@ const clock=new THREE.Clock(),fwd=new THREE.Vector3(),right=new THREE.Vector3();
 renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  if(mesh&&!S.loading&&!S.overlay){const sp=(keys.ShiftLeft||keys.ShiftRight?RUN:WALK)*dt*(S.spd||1);
   fwd.set(-Math.sin(camera.rotation.y),0,-Math.cos(camera.rotation.y));right.set(-fwd.z,0,fwd.x);
-  let mx=0,mz=0;if(keys.KeyW||keys.ArrowUp)mz++;if(keys.KeyS||keys.ArrowDown)mz--;if(keys.KeyD||keys.ArrowRight)mx++;if(keys.KeyA||keys.ArrowLeft)mx--;
+  let mx=0,mz=0;if(keys[K.fwd]||keys.ArrowUp)mz++;if(keys[K.back]||keys.ArrowDown)mz--;if(keys[K.right]||keys.ArrowRight)mx++;if(keys[K.left]||keys.ArrowLeft)mx--;
   if(mx||mz){const l=Math.hypot(mx,mz),dx=(fwd.x*mz+right.x*mx)/l*sp,dz=(fwd.z*mz+right.z*mx)/l*sp,px=camera.position.x,pz=camera.position.z,inside=blocked(px,pz);
    if(inside||!blocked(px+dx,pz+dz)){camera.position.x+=dx;camera.position.z+=dz;stepAcc+=Math.hypot(dx,dz)/(S.spd||1);if(stepAcc>.62){stepAcc=0;SFX.step(PLACES[S.place].id);}}
    else if(!blocked(px+dx,pz)){camera.position.x+=dx;}else if(!blocked(px,pz+dz)){camera.position.z+=dz;}}
@@ -799,10 +935,10 @@ function showEnd(){if(ended)return;ended=true;SFX.end();S.overlay=true;exitLock(
  setTimeout(()=>$("endR").classList.add("on"),2600+ps.length*1700+600);}
 const EPI=[
  {img:"ep/1.png",lines:["장부의 주인은 소녀들을 죽이고, 그 몸에 밴 향을 모아 병에 담았다.","스물다섯 번째 병, 마지막 소녀의 향까지.","그리고 그 향들을 섞어 단 하나의 향수를 만들었다."]},
- {img:"ep/2.png",lines:["그는 붙잡혔고, 처형의 날이 왔다. 사람들은 살인자가 죽는 것을 보러 광장에 모였다.","그런데 그가 마차에서 내리자, 그 향수 냄새가 광장에 퍼졌다.","사람들은 분노를 잊고 무릎을 꿇었다. 그 향을 맡은 누구도 그를 미워할 수 없었다."]},
+ {img:"ep/2.png",lines:["그는 붙잡혔고, 처형의 날이 왔다.","사람들은 살인자가 죽는 것을 보러 광장에 모였다.","그런데 그가 마차에서 내리자, 그 향수 냄새가 광장에 퍼졌다.","사람들은 분노를 잊고 무릎을 꿇었다.","그 향을 맡은 누구도 그를 미워할 수 없었다."]},
  {img:"ep/3.png",lines:["모두가 그를 사랑했지만, 그는 기뻐하지 않았다.","그는 태어날 때부터 자기 몸의 냄새가 없는 사람이었다.","사람들이 사랑한 것은 그가 아니라, 그가 소녀들에게서 훔친 향이었다."]},
  {img:"ep/4.png",lines:["마지막 소녀의 아버지가 단 위로 올라왔다.","딸을 죽인 남자를 벌하러 온 그는, 오히려 그를 끌어안고 용서를 빌었다.","그 품에서 나는 것은 딸의 향이었다."]},
- {img:"ep/5.png",lines:["그는 풀려났고, 몇 해 뒤 자신이 태어난 파리로 돌아갔다.","그는 남은 향수를 모두 머리 위로 쏟았다. 향에 취한 사람들이 몰려들었고, 그는 그들 속으로 사라졌다.","아침에는 빈 병 하나만 남았다."]},
+ {img:"ep/5.png",lines:["그는 풀려났고, 몇 해 뒤 자신이 태어난 파리로 돌아갔다.","그는 남은 향수를 모두 머리 위로 쏟았다.","향에 취한 사람들이 몰려들었고, 그는 그들 속으로 사라졌다.","아침에는 빈 병 하나만 남았다."]},
  {img:"ep/6.png",lines:["나는 단서를 모아 그녀의 초상을 완성했다.","그는 향을 모아 그녀의 향수를 완성했다.","그러나 둘 중 어디에도, 그녀는 없다."]}];
 let epI=-1,epL=0,epF=false,epDone=false;
 function epiEnd(){if(epDone)return;epDone=true;$("epiCap").innerHTML="";$("epiFin").classList.add("on");setTimeout(()=>$("epiR").focus(),2000);}
@@ -820,20 +956,20 @@ if(/[?&]end/.test(location.search))setTimeout(showEnd,500);
 /* ---------- 시작 안내 + 프롤로그 ---------- */
 const PRO=[
  {img:"pro/1.png",lines:["17XX년 여름, 그라스","꽃 향기로 이름난 도시."],date:true},
- {img:"pro/2.png",lines:["그해 봄부터 소녀들이 죽고 있다.","모두 이제 막 어른이 되려던 소녀들이었다. 발견될 때마다 옷과 머리카락이 사라져 있었다."]},
+ {img:"pro/2.png",lines:["그해 봄부터 소녀들이 죽고 있다.","모두 이제 막 어른이 되려던 소녀들이었다.","발견될 때마다 옷과 머리카락이 사라져 있었다."]},
  {img:"pro/3.png",lines:["벌써 스물네 명째다.","나는 다음에 죽을 소녀가 누구인지 찾기 위해 그라스로 온 수사관이다."]},
  {img:"pro/4.png",lines:["그날 아침, 길바닥에서 낡은 장부 하나를 주웠다."]},
  {img:"pro/5.png",lines:["장부에는 향의 이름만이 빼곡했다.","장부를 들어 올리자, 보이지 않던 향들이 점처럼 떠올랐다.","이 장부의 주인이 소녀들을 죽이고 있다면, 다음 소녀의 향도 여기 어딘가에 적혀 있을 것이다."]},
- {img:"pro/6.png",lines:["종이에는 꽃 기름 냄새가 배어 있었다.","그라스에서 이 냄새가 나는 곳은 향수 공방뿐이다. 나는 그곳부터 가 보기로 했다.","단서가 하나 모일 때마다, 아직 이름 모를 그 소녀의 모습을 조금씩 그려 나가기로 했다."]}];
+ {img:"pro/6.png",lines:["종이에는 꽃 기름 냄새가 배어 있었다.","그라스에서 이 냄새가 나는 곳은 향수 공방뿐이다.","나는 그곳부터 가 보기로 했다.","단서가 하나 모일 때마다, 아직 이름 모를 그 소녀의 모습을 조금씩 그려 나가기로 했다."]}];
 let proI=-1,proL=0,proFlip=false;const SKIP=/[?&](skip|clean|end|epi|go=)/.test(location.search);
-function proEnd(){if(!$("pro"))return;$("pro").classList.remove("on");S.overlay=false;setTimeout(()=>{$("pro")&&$("pro").remove();},50);}
+function proEnd(){if(!$("pro")||$("fade").classList.contains("on"))return;$("fade").classList.add("on");setTimeout(()=>{$("pro").classList.remove("on");$("pro").remove();S.overlay=false;placeAudio();setTimeout(()=>$("fade").classList.remove("on"),120);},1100);}
 function proNext(){const P0=PRO[proI];
  if(P0&&proL<P0.lines.length){const p=document.createElement("p");p.textContent=P0.lines[proL];if(P0.date&&proL===0)p.className="date";$("proCap").appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add("on")));proL++;return;}
  proI++;if(proI>=PRO.length){proEnd();return;}
  proFlip=!proFlip;const on=$(proFlip?"pA":"pB"),off=$(proFlip?"pB":"pA");on.style.backgroundImage=`url(${PRO[proI].img})`;on.classList.remove("on");void on.offsetWidth;on.classList.add("on");off.classList.remove("on");
  $("proCap").innerHTML="";proL=0;setTimeout(()=>{if(proL===0)proNext();},900);}
 if(SKIP){$("warn").remove();$("intro").remove();$("pro").remove();}
-else{S.overlay=true;$("inGo").addEventListener("click",()=>{$("intro").classList.add("off");setTimeout(()=>$("intro").remove(),900);$("pro").classList.add("on");proNext();});
+else{S.overlay=true;$("inGo").addEventListener("click",()=>{SFX.init();window.__ambOn=1;SFX.music("prologue");$("intro").classList.add("off");setTimeout(()=>$("intro").remove(),900);$("pro").classList.add("on");proNext();});
  $("pro").addEventListener("click",e=>{if(e.target.id==="proSkip"){e.stopPropagation();proEnd();return;}if(e.target.closest(".bar"))proNext();});
  addEventListener("keydown",e=>{if($("pro")&&$("pro").classList.contains("on")&&(e.code==="Space"||e.code==="Enter")){e.preventDefault();e.stopImmediatePropagation();proNext();}},true);
  const wGo=()=>{if(!$("warn")||$("warn").classList.contains("off"))return;$("warn").classList.add("off");setTimeout(()=>{$("warn")&&$("warn").remove();$("inGo").focus();},800);};
