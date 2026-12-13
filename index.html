@@ -440,16 +440,25 @@ body.clean #portrait .plb{display:none}
 #nar #narT{font-size:17px!important;line-height:1.7!important}
 #load{background:#0b0705!important;transition:opacity 1.4s ease!important}#load #ltxt,#load #bar{display:none!important}
 #guide{position:fixed;inset:0;z-index:90;display:none}#guide.on{display:block}
-#gHole{position:fixed;border-radius:50%;box-shadow:0 0 0 9999px rgba(10,6,3,.74),0 0 0 2px rgba(236,227,208,.85),0 0 24px 8px rgba(236,227,208,.3);transition:all .5s ease;pointer-events:none}
 #gCard{position:fixed;left:50%;bottom:10%;transform:translateX(-50%);width:min(660px,88vw);box-sizing:border-box;background:url(img_nar.png) center/100% 100% no-repeat;padding:30px 8% 24px;text-align:center;color:#2b2219;filter:drop-shadow(0 14px 30px rgba(0,0,0,.7));transition:bottom .5s ease,top .5s ease}
 #gCard small{display:block;font-size:12px;letter-spacing:.18em;color:#6b5640;margin-bottom:6px;font-style:italic}
 #gCard h4{margin:0 0 8px;font-size:19px;font-weight:800;letter-spacing:.06em}
 #gCard p{margin:0 0 16px;font-size:15.5px;line-height:1.75;font-weight:600;word-break:keep-all}
 #gCard button{font:inherit;font-size:14px;font-weight:800;padding:9px 34px;border:0;background:url(img_place_bg.png) center/100% 100% no-repeat;color:#2b2219;cursor:pointer;letter-spacing:.08em;filter:drop-shadow(0 2px 3px rgba(33,27,22,.45))}
 #gCard button:hover{filter:drop-shadow(0 2px 3px rgba(33,27,22,.45)) brightness(1.08)}
-#gKeys{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%);display:none;gap:46px;align-items:flex-end;color:#ece3d0;font-weight:700;font-size:14px;text-align:center}
-#gKeys.on{display:flex}#gKeys .kg{display:grid;grid-template-columns:repeat(3,44px);gap:6px;justify-items:center}#gKeys kbd{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:url(img_place_bg.png) center/100% 100% no-repeat;color:#2b2219;font:800 18px "EB Garamond",serif}
-#gKeys .ms{width:40px;height:62px;border:3px solid #ece3d0;border-radius:20px;margin:0 auto;position:relative}#gKeys .ms:after{content:"";position:absolute;left:50%;top:9px;width:3px;height:12px;margin-left:-1.5px;background:#ece3d0;border-radius:2px}#gKeys small{display:block;margin-top:10px;letter-spacing:.12em}
+#gSvg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.gRing{position:fixed;background:url(img_g_circ.png) center/100% 100% no-repeat;pointer-events:none;animation:gIn .45s ease both}
+.gLine{position:fixed;background:linear-gradient(90deg,#d9b46a,#b8955c);pointer-events:none;animation:gIn .45s ease both;box-shadow:0 0 6px rgba(217,180,106,.6)}
+.gDot{position:fixed;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:#f0d08a;box-shadow:0 0 8px 2px rgba(240,208,138,.7);pointer-events:none;animation:gIn .45s ease both}
+.gCo{position:fixed;width:236px;box-sizing:border-box;padding:12px 16px 12px;background:rgba(36,27,19,.93);border:1px solid #b8955c;box-shadow:inset 0 0 0 3px rgba(36,27,19,.93),inset 0 0 0 4px rgba(184,149,92,.45),0 8px 22px rgba(0,0,0,.6);color:#d9cbab;pointer-events:none;animation:gIn .45s ease both}
+.gCo h5{margin:0 0 7px;padding-bottom:7px;border-bottom:1px solid rgba(184,149,92,.45);font-size:16.5px;font-weight:800;color:#efdcb2;letter-spacing:.05em;display:flex;align-items:center;gap:8px}
+.gCo h5 img{height:26px}
+.gCo p{margin:0;font-size:13.5px;line-height:1.65;font-weight:600;word-break:keep-all}
+@keyframes gIn{from{opacity:0}to{opacity:1}}
+#gCard.ov{width:min(560px,80vw);padding:22px 6% 18px}#gCard.ov p{margin-bottom:10px}
+#gRow{display:none;justify-content:center;align-items:flex-end;gap:0;margin:2px 0 14px}#gRow.on{display:flex}
+#gRow div{padding:0 16px;font-size:13.5px;font-weight:700;color:#4a3828;text-align:center}#gRow div+div{border-left:1px solid rgba(74,56,40,.35)}
+#gRow img{display:block;margin:0 auto 6px;height:40px}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -491,7 +500,7 @@ body.clean #portrait .plb{display:none}
 <div id="end" role="dialog" aria-modal="true" aria-label="수사 기록"><div class="ph"><canvas id="endC"></canvas><div class="cap"><span>No. 25</span><b>100%</b></div></div>
 <img class="bottle" src="img_bottle.png" alt="향수병"><div class="rec"><h2>수사 기록 · 마지막 장</h2><p>향 추출 완료.</p><p>로르 리시, 사망.</p><p>라 나풀 여관, 어젯밤.</p><button type="button" id="endR">이어서</button></div></div>
 <div id="epi" aria-live="polite"><div class="pimg" id="eA"></div><div class="pimg" id="eB"></div><div class="shade"></div><div class="bar"><div class="cap" id="epiCap"></div><button type="button" class="nx" aria-label="다음">▼</button></div><button type="button" class="skip" id="epiSkip">건너뛰기 ▸▸</button><div class="fin" id="epiFin"><button type="button" id="epiR">처음부터 다시</button></div></div>
-<div id="guide" role="dialog" aria-modal="true" aria-label="조작 안내"><div id="gHole"></div><div id="gKeys"><div><div class="kg"><span></span><kbd>W</kbd><span></span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><small>이동</small></div><div><div class="ms"></div><small>시점 전환</small></div></div><div id="gCard"><small id="gN"></small><h4 id="gH"></h4><p id="gP"></p><button type="button" id="gGo">다음</button></div></div>
+<div id="guide" role="dialog" aria-modal="true" aria-label="조작 안내"><svg id="gSvg"><defs><mask id="gM"><rect width="100%" height="100%" fill="white"/><g id="gMH"></g></mask></defs><rect width="100%" height="100%" fill="rgba(10,6,3,.68)" mask="url(#gM)"/></svg><div id="gMarks"></div><div id="gCard"><small id="gN"></small><h4 id="gH"></h4><p id="gP"></p><div id="gRow"><div><img src="img_k_wasd.png" alt="">이동</div><div><img src="img_k_mouse.png" alt="">시점 전환 · 조사</div><div><img src="img_k_q.png" alt="">수첩</div><div><img src="img_k_e.png" alt="">보고서</div></div><button type="button" id="gGo">다음</button></div></div>
 <div id="fade" aria-hidden="true"></div><div class="veil" id="optV"><div id="opt" role="dialog" aria-modal="true" aria-labelledby="optH">
 <h2 id="optH">옵션</h2><div class="cols"><div class="col">
 <section><h3>소리</h3>
@@ -1079,21 +1088,42 @@ if(/[?&]epi/.test(location.search))setTimeout(()=>{ended=true;S.overlay=true;epi
 if(/[?&]end/.test(location.search))setTimeout(showEnd,500);
 
 /* ---------- 첫 진입 안내: 실제 화면 위에서 하나씩 짚어 준다 ---------- */
+const GT={
+ place:{el:["place"],pad:12,ell:1,side:"b",h:"현재 장소",p:["지금 조사하고 있는 장소입니다."]},
+ cross:{el:["cross"],pad:34,side:"r",h:"조사하기",k:"mouse",p:["조준점을 물건에 맞추고 클릭하십시오."]},
+ book:{el:["book"],pad:0,sc:.7,side:"t",h:"수첩",k:"q",p:["Q를 누르면 수첩을 들고 내립니다."]},
+ docBtn:{el:["docBtn"],pad:10,side:"r",h:"수사 보고서",k:"e",p:["E를 누르면 보고서가 열립니다."]},
+ portrait:{el:["portrait"],pad:8,side:"b",h:"마지막 소녀의 초상",p:["단서가 모일수록 선명해집니다."]}};
 const GUIDE=[
- {el:["place"],pad:14,h:"현재 장소",p:["지금 조사하고 있는 장소입니다.","다른 장소로 옮기면 이곳의 이름이 바뀝니다."]},
- {el:["gKeys"],pad:44,h:"이동과 시점",p:["W A S D로 걸어서 이동합니다.","마우스를 움직여 시점을 돌립니다."]},
- {el:["cross"],pad:46,h:"단서 수집",p:["화면 가운데의 점이 조준점입니다.","조준점을 수상한 물건에 맞춘 뒤 클릭하면 단서가 기록됩니다."]},
- {el:["book","bookLb"],h:"수첩 · Q",p:["Q를 누르면 수첩을 들고 내립니다.","수첩을 내리면 물건이 보입니다.","수첩을 들면 향이 보입니다."]},
- {el:["docBtn"],pad:16,h:"수사 보고서 · E",p:["E를 누르면 보고서가 열립니다.","모은 단서를 문장의 빈칸에 넣으십시오.","추론이 맞으면 다음 장소가 열립니다."]},
- {el:["portrait"],pad:14,h:"마지막 소녀의 초상",p:["단서가 모일수록 마지막 소녀의 초상이 선명해집니다."]}];
+ {t:["place","cross","book","docBtn","portrait"],row:1,h:"기본 조작 안내",p:["화면의 요소를 하나씩 살펴보겠습니다."]},
+ {t:["place"],h:"현재 장소",p:["다른 장소로 옮기면 이곳의 이름이 바뀝니다."]},
+ {t:["cross"],h:"단서 수집",p:["화면 가운데의 점이 조준점입니다.","클릭한 단서는 보고서에 차례로 기록됩니다."]},
+ {t:["book"],h:"수첩 · Q",p:["수첩을 내리면 물건이 보입니다.","수첩을 들면 향이 보입니다."]},
+ {t:["docBtn"],h:"수사 보고서 · E",p:["모은 단서를 문장의 빈칸에 넣으십시오.","추론이 맞으면 다음 장소가 열립니다."]},
+ {t:["portrait"],h:"마지막 소녀의 초상",p:["모든 단서를 모으면 초상이 완성됩니다."]}];
 let gI=-1;
-function gShow(){const G=GUIDE[gI];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
- $("gKeys").classList.toggle("on",G.el[0]==="gKeys");for(const id of G.el){const el=$(id);if(!el)continue;const r=el.getBoundingClientRect();if(!r.width)continue;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom);}
- if(x0>x1){x0=innerWidth/2;x1=x0;y0=innerHeight/2;y1=y0;}const pd=G.pad||10;x0=Math.max(4,x0-pd);y0=Math.max(4,y0-pd);x1=Math.min(innerWidth-4,x1+pd);y1=Math.min(innerHeight-4,y1+pd);
- Object.assign($("gHole").style,{left:x0+"px",top:y0+"px",width:(x1-x0)+"px",height:(y1-y0)+"px"});
- const low=y1>innerHeight*.62;$("gCard").style.bottom=low?"auto":"10%";$("gCard").style.top=low?"12%":"auto";
- $("cross").style.display=G.el[0]==="cross"?"block":"";$("gN").textContent="안내 "+(gI+1)+" / "+GUIDE.length;$("gH").textContent=G.h;lines($("gP"),G.p);$("gGo").textContent=gI===GUIDE.length-1?"조사 시작":"다음";}
-function gNext(){gI++;if(gI>=GUIDE.length){$("guide").classList.remove("on");$("gKeys").classList.remove("on");S.overlay=false;try{const pl=canvas.requestPointerLock();if(pl&&pl.catch)pl.catch(()=>{});}catch(_){}$("cross").style.display="";SFX.close();return;}SFX.card();gShow();}
+function gBox(T){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const id of T.el){const el=$(id);if(!el)continue;const r=el.getBoundingClientRect();if(!r.width)continue;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom);}
+ if(x0>x1){x0=x1=innerWidth/2;y0=y1=innerHeight/2;}const cx=(x0+x1)/2,cy=(y0+y1)/2,pd=T.pad||10;let rx,ry;if(T.ell){rx=(x1-x0)/2+pd+14;ry=(y1-y0)/2+pd;}else{rx=ry=(Math.max(x1-x0,y1-y0)/2+pd)*(T.sc||1);}return{cx,cy,rx,ry};}
+function gMark(T,B){const M=$("gMarks"),k=1.108,ns="http://www.w3.org/2000/svg";
+ const h=document.createElementNS(ns,"ellipse");h.setAttribute("cx",B.cx);h.setAttribute("cy",B.cy);h.setAttribute("rx",B.rx);h.setAttribute("ry",B.ry);h.setAttribute("fill","black");$("gMH").appendChild(h);
+ const R=document.createElement("div");R.className="gRing";Object.assign(R.style,{left:(B.cx-B.rx*k)+"px",top:(B.cy-B.ry*k)+"px",width:(2*B.rx*k)+"px",height:(2*B.ry*k)+"px"});M.appendChild(R);
+ const C=document.createElement("div");C.className="gCo";const h5=document.createElement("h5");h5.textContent=T.h;if(T.k){const im=document.createElement("img");im.src="img_k_"+T.k+".png";im.alt="";h5.appendChild(im);}C.appendChild(h5);const p=document.createElement("p");lines(p,T.p);C.appendChild(p);M.appendChild(C);
+ const w=C.offsetWidth,hh=C.offsetHeight,G=44;let bx,by,ax,ay,lx,ly,lw,lh;
+ if(T.side==="r"){ax=B.cx+B.rx;ay=B.cy;bx=ax+G;by=ay-hh/2;lx=ax;ly=ay-1;lw=G;lh=2;}
+ else if(T.side==="l"){ax=B.cx-B.rx;ay=B.cy;bx=ax-G-w;by=ay-hh/2;lx=ax-G;ly=ay-1;lw=G;lh=2;}
+ else if(T.side==="b"){ax=B.cx;ay=B.cy+B.ry;by=ay+G;bx=ax-w/2;lx=ax-1;ly=ay;lw=2;lh=G;}
+ else{ax=B.cx;ay=B.cy-B.ry;by=ay-G-hh;bx=ax-w/2;lx=ax-1;ly=ay-G;lw=2;lh=G;}
+ const cbx=Math.min(Math.max(10,bx),innerWidth-w-10),cby=Math.min(Math.max(10,by),innerHeight-hh-10);
+ if(T.side==="b"||T.side==="t"){if(cbx!==bx){lx=Math.min(Math.max(lx,cbx+16),cbx+w-16);}}
+ Object.assign(C.style,{left:cbx+"px",top:cby+"px"});
+ const Ln=document.createElement("div");Ln.className="gLine";if(lh>lw)Ln.style.background="linear-gradient(180deg,#d9b46a,#b8955c)";Object.assign(Ln.style,{left:lx+"px",top:ly+"px",width:lw+"px",height:lh+"px"});M.appendChild(Ln);
+ const D=document.createElement("div");D.className="gDot";Object.assign(D.style,{left:(lh>lw?lx+1:ax)+"px",top:(lh>lw?ay:ly+1)+"px"});M.appendChild(D);return Math.max(B.cy+B.ry,cby+hh);}
+function gShow(){const G=GUIDE[gI];$("gMarks").innerHTML="";$("gMH").innerHTML="";const one=G.t.length===1;
+ $("cross").style.display=G.t.includes("cross")?"block":"";let low=0;
+ for(const id of G.t){const T=GT[id],B=gBox(T);const bot=gMark(T,B);if(one)low=bot;}
+ const toTop=one&&low>innerHeight*.6;$("gCard").style.bottom=toTop?"auto":"4%";$("gCard").classList.toggle("ov",!!G.row);$("gCard").style.top=toTop?"10%":"auto";
+ $("gRow").classList.toggle("on",!!G.row);$("gN").textContent="안내 "+(gI+1)+" / "+GUIDE.length;$("gH").textContent=G.h;lines($("gP"),G.p);$("gGo").textContent=gI===GUIDE.length-1?"조사 시작":"다음";}
+function gNext(){gI++;if(gI>=GUIDE.length){$("guide").classList.remove("on");$("gMarks").innerHTML="";S.overlay=false;try{const pl=canvas.requestPointerLock();if(pl&&pl.catch)pl.catch(()=>{});}catch(_){}$("cross").style.display="";SFX.close();return;}SFX.card();gShow();}
 function startGuide(){if(S.loading){setTimeout(startGuide,500);return;}S.overlay=true;exitLock();for(const k in keys)keys[k]=false;gI=-1;$("guide").classList.add("on");gNext();}
 $("gGo").addEventListener("click",e=>{e.stopPropagation();gNext();});
 addEventListener("keydown",e=>{if(!$("guide").classList.contains("on"))return;e.preventDefault();e.stopImmediatePropagation();if(e.code==="Space"||e.code==="Enter")gNext();},true);
