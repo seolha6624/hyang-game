@@ -830,7 +830,7 @@ function buildTrail(P){if(trail){dotScene.remove(trail);trail.geometry.dispose()
  trail=new THREE.Points(g,trailMat);trail.frustumCulled=false;dotScene.add(trail);}
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
  const ih=Math.min(DITHER.height,h),iw=Math.round(ih*w/h);rt.setSize(iw,ih);post.uniforms.res.value.set(iw,ih);dotMat.uniforms.px.value=Math.max(1.,h/ih*renderer.getPixelRatio()*.9);trailMat.uniforms.px.value=dotMat.uniforms.px.value;}
-addEventListener("resize",resize);resize();
+addEventListener("resize",resize);resize();addEventListener("resize",()=>{if($("noteV").classList.contains("on"))fitNote();});
 
 /* ---------- 장소 불러오기 ---------- */
 let mesh=null,bounds=null;const cache={};
@@ -966,7 +966,8 @@ function openNote(c){S.overlay=true;for(const k in keys)keys[k]=false;const firs
  if(first){S.found[c.id]=true;S.order.push(c.id);progress();toast("보고서에 붙임");buildTags();}
  $("nT").textContent=c.name;$("nPh").style.backgroundImage="url(clue/"+c.id+".png)";
  $("nNo").textContent="증거 No. "+String(S.order.indexOf(c.id)+1).padStart(2,"0")+"  ·  "+PLACES[S.place].name;
- lines($("nP"),c.t);$("nStamp").style.display=first?"none":"block";$("noteV").classList.add("on");$("nX").focus();}
+ lines($("nP"),c.t);$("nStamp").style.display=first?"none":"block";$("noteV").classList.add("on");fitNote();$("nX").focus();}
+function fitNote(){const p=$("nP"),box=p.parentElement;let fs=16;p.style.whiteSpace="nowrap";p.style.fontSize=fs+"px";while(p.scrollWidth>box.clientWidth+1&&fs>12.5){fs-=.5;p.style.fontSize=fs+"px";}if(p.scrollWidth>box.clientWidth+1){p.style.whiteSpace="normal";p.style.textWrap="balance";}}
 function closeAll(){if($("noteV").classList.contains("on"))SFX.card();else if($("repV").classList.contains("on"))SFX.close();if($("noteV").classList.contains("on")){unlockCheck();}$("noteV").classList.remove("on");$("repV").classList.remove("on");S.overlay=!!document.querySelector("#intro:not(.off),#pro.on");S.sel=null;}
 $("nX").addEventListener("click",closeAll);$("rX").addEventListener("click",closeAll);
 for(const v of document.querySelectorAll(".veil"))v.addEventListener("click",e=>{if(e.target===v)closeAll();});
