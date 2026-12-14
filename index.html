@@ -494,7 +494,7 @@ body.clean #portrait .plb{display:none}
 <div id="intro" role="dialog" aria-modal="true" aria-label="향의 장부"><div class="cover"><button type="button" id="inGo" aria-label="시작하기"></button><button type="button" class="optOpen" id="inOpt" aria-label="옵션"></button></div></div>
 <div id="pro" aria-live="polite"><div class="stage"><div class="pimg" id="pA"></div><div class="pimg" id="pB"></div></div><div class="bar"><div class="cap" id="proCap"></div><button type="button" class="nx" id="proNx" aria-label="다음">▼</button></div><button type="button" class="skip" id="proSkip">건너뛰기 ▸▸</button></div>
 <div id="end" role="dialog" aria-modal="true" aria-label="수사 기록"><div class="ph"><canvas id="endC"></canvas><div class="cap"><span>No. 25</span><b>100%</b></div></div>
-<img class="bottle" src="img_bottle.png" alt="향수병"><div class="rec"><h2>수사 기록 · 마지막 장</h2><p>향 추출 완료.</p><p>로르 리시, 사망.</p><p>라 나풀 여관, 어젯밤.</p><button type="button" id="endR">이어서</button></div></div>
+<img class="bottle" src="img_bottle.png" alt="향수병"><div class="rec"><h2>수사 기록 · 마지막 장</h2><p>라 나풀 여관, 어젯밤.</p><p>마지막 소녀, 로르 리시.</p><p>그녀를 찾았을 때, 그녀는 이미 죽어 있었다.</p><button type="button" id="endR">이어서</button></div></div>
 <div id="epi" aria-live="polite"><div class="pimg" id="eA"></div><div class="pimg" id="eB"></div><div class="shade"></div><div class="bar"><div class="cap" id="epiCap"></div><button type="button" class="nx" aria-label="다음">▼</button></div><button type="button" class="skip" id="epiSkip">건너뛰기 ▸▸</button><div class="fin" id="epiFin"><button type="button" id="epiR">처음부터 다시</button></div></div>
 <div id="guide" role="dialog" aria-modal="true" aria-label="조작 안내"><svg id="gSvg"><defs><mask id="gM"><rect width="100%" height="100%" fill="white"/><g id="gMH"></g></mask></defs><rect width="100%" height="100%" fill="rgba(10,6,3,.6)" mask="url(#gM)"/></svg><div id="gMarks"></div><div id="gCard"><small id="gN"></small><h4 id="gH"></h4><p id="gP"></p><div id="gRow"><div><img src="img_k_wasd.png" alt="">이동</div><div><img src="img_k_mouse.png" alt="">시점 전환</div></div><button type="button" id="gGo">다음</button></div></div>
 <div id="fade" aria-hidden="true"></div><div class="veil" id="optV"><div id="opt" role="dialog" aria-modal="true" aria-labelledby="optH">
@@ -549,7 +549,7 @@ const PLACES = [
    { id:"l14", kind:"s", name:"옷에 남은 냄새", p:[2.77,0.9,3.4], r:.45, t:"새 옷감, 벨벳, 구두 밑창의 아교, 싸구려 향수 냄새가 난다. 입었던 사람의 몸 냄새는 나지 않는다. 주머니에 실험 기록 한 장이 접혀 있다. \"이 사내의 몸에서는 아무 냄새도 나지 않는다. 칠 년 동안 플롱 뒤 캉탈 산속의 굴에서 홀로 살다 내려왔다고 한다.\"" }
  ]},
  { id:"cave", desc:"플롱 뒤 캉탈 · 사람이 닿지 않는 산속의 굴", link:"c7", nar:"산에 들어가기 전, 그는 파리의 한 향수 가게에서 향 만드는 법을 배웠다.", name:"플롱 뒤 캉탈 동굴", file:"/_blob/d23e0418057046bbe2de045f5c5079df", local:"spz/cave.zip", start:[3.9,1.1,3.0], yaw:0, fence:[4.0,2.5,1.3], spd:.6, tone:[0.10,0.95],
-   line:["", "에 남은 자국을 보면, 장부의 주인은 몇 해 동안 이곳에서 홀로 지냈다. 그런데 그가 누웠던 곳은 ", "", "였다. 이 굴에 오기 전에 그는 ", "", "에서 일했다."], ans:[["c2","c1"],["c5"],["@baldini"]], need:["o","s","p"],
+   line:["", "에 남은 자국을 보면, 장부의 주인은 몇 해 동안 이곳에서 홀로 지냈다. 그런데 그가 누웠던 곳은 ", "", "였다. 이 굴에 오기 전에 그는 ", "", "에서 일했다."], ans:[["c2"],["c5"],["@baldini"]], need:["o","s","p"],
    clues:[
    { id:"c1", kind:"o", name:"젖은 바위벽", p:[4.7,0.9,3.0], r:0.4, t:"바위를 타고 물이 가늘게 흘러내린다. 아래쪽 돌은 반들반들하게 닳아 있다. 누군가 오랫동안 이곳에 입을 대고 물을 받아 마신 자국이다." },
    { id:"c2", kind:"o", name:"굴 안쪽의 맨바닥", p:[3.9,0.78,3.7], r:0.4, t:"굴 가장 깊은 곳, 바닥 흙이 사람 몸 모양으로 눌려 있다. 몇 해 동안 한 사람이 같은 자리에 웅크려 누워 지낸 자국이다." },
@@ -579,20 +579,20 @@ const PLACES = [
    { id:"m3", kind:"o", name:"뒤뜰로 가는 통로", p:[-0.12,1.85,-5.74], r:0.6, t:"야트막한 통로가 뒤뜰로 이어진다." },
    { id:"m4", kind:"o", name:"나무 지붕", p:[1.74,2.33,-2.05], r:0.5, t:"담 위로 나무 지붕이 비스듬히 덮여 있다." },
    { id:"m6", kind:"s", name:"뒤뜰에서 흘러나온 향", p:[-0.1,1.5,-5.2], r:0.5, t:"뒤뜰 너머에서 한 줄기 향이 흘러나온다. 여러 냄새가 하나로 녹아, 마치 누군가 만든 향수처럼 골목에 퍼진다." },
-   { id:"m7", kind:"s", name:"자두 냄새", p:[0.45,1.1,-5.6], r:0.4, t:"통 속에 씨를 발라낸 자두가 담겨 있다. 누군가 이곳에서 자두 꼭지를 자르고 있었다. 달고 시큼한 냄새가 아직 남아 있다." },
+   { id:"m7", kind:"s", name:"자두 냄새", p:[0.45,1.1,-5.6], r:0.7, t:"통 속에 씨를 발라낸 자두가 담겨 있다. 누군가 이곳에서 자두 꼭지를 자르고 있었다. 달고 시큼한 냄새가 아직 남아 있다." },
    { id:"m8", kind:"s", name:"꺼진 촛불 냄새", p:[-0.55,1.7,-5.95], r:0.4, t:"창가에 꺼진 초 하나가 있다. 누군가 이 방을 나서기 전에 불을 끈 것이다. 심지에서 아직 탄내가 난다." },
    { id:"m9", kind:"s", name:"벽돌에 남은 향", p:[2.6,1.6,-3.5], r:0.4, t:"골목 끝 벽돌에 아주 희미한 향이 남아 있다. 그라스에서 죽은 소녀들에게서 맡았다는 향과 결이 같다. 이 향을 지닌 누군가가 그라스에 아직 살아 있을지도 모른다." },
    { id:"m10", kind:"o", name:"버려진 손수레", p:[-0.08,0.86,1.25], r:0.4, t:"과일 장수가 두고 간 손수레가 길가에 비스듬히 서 있다. 바닥에 자두 몇 알이 짓눌려 있다. 누군가 서둘러 자리를 뜬 것 같다." },
  ]},
- { id:"exec", link:"e6", nar:"바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다. 여관 2층의 창문 하나가 조금 열려 있었다.", desc:"그라스 · 리시 일행이 떠난 아침의 광장", name:"그라스 광장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95], fence:[-33,-27,10], band:[0.2,1.8], col:{cell:.25,r:1,base:10,ref:665632}, reach:3.6,
+ { id:"exec", link:"e6", nar:"바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다. 여관 2층의 창문 하나가 조금 열려 있었다.", desc:"그라스 · 리시 일행이 떠난 아침의 광장", name:"그라스 광장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95], fence:[-33,-27,13], band:[0.2,1.8], col:{cell:.25,r:1,base:10,ref:665632}, reach:3.6,
    line:["", "에 따르면 리시는 딸을 데리고 그르노블로 떠났다. 그러나 ", "", "은 북쪽 성문이 아니라 바다 쪽 길을 따라 이어졌다. 소문은 그르노블을 말하지만, 그녀의 향은 거짓말을 하지 않는다. 그 길 끝, 바닷가 마을 라 나풀의 여관으로 가야 한다."], ans:[["e9"], ["e6"]], need:["o", "s"],
    clues:[
    { id:"e1", reach:14, kind:"o", hl:0, name:"닫힌 2층 덧창", p:[-43.38,4.39,-20.35], r:1.2, t:"광장을 내려다보는 큰 저택의 2층 덧창이 모두 닫혀 있다. 사람들은 그 집이 이 도시에서 가장 부유한 제2집정관 리시의 집이라고 했다. 어제까지 그 창가에 붉은 머리의 딸이 서 있곤 했다." },
    { id:"e2", kind:"o", name:"새로 난 바퀴 자국", p:[-30.36,0.56,-31.12], r:0.6, t:"광장 바닥에 마차 바퀴 자국이 새로 나 있다. 새벽에 여러 대의 마차가 짐을 싣고 이 광장을 지나갔다." },
    { id:"e3", kind:"o", name:"비어 있는 한가운데", p:[-38,0.4,-30], r:1.0, t:"장날이면 꽃 수레가 서던 광장 한가운데가 텅 비어 있다. 오늘은 아무도 자리를 펴지 않았다. 사람들은 겁에 질려 딸들을 집 안에 두었다." },
-   { id:"e4", kind:"s", name:"바람에 실린 오렌지꽃 향", p:[-34,1.8,-27], r:0.8, t:"그라스의 분지에서 오렌지꽃 향기가 부드러운 바람에 실려 온다. 날씨는 따뜻하고, 믿을 수 없을 만큼 고요하다." },
-   { id:"e6", kind:"s", name:"광장을 가로지른 향", p:[-38,1.7,-30], r:1.0, t:"희미하지만 또렷한 향 한 줄기가 광장을 가로질러 남아 있다. 마레 거리의 벽돌에 남아 있던 향과 결이 같다. 향은 북쪽 성문이 아니라, 바다 쪽으로 내려가는 길로 이어진다. 그 길로 하루를 가면 바닷가 마을 라 나풀에 닿는다. 그 마을에서 밤을 묵을 곳은 여관 하나뿐이다." },
-   { id:"e8", kind:"s", name:"마차가 남긴 냄새", p:[-36.8,1.4,-28.8], r:0.9, t:"말과 가죽, 기름 먹인 바퀴 냄새가 북쪽 성문 쪽으로 길게 이어진다. 짐을 잔뜩 실은 마차들이다. 그러나 그 냄새 속에 붉은 머리의 향은 섞여 있지 않다." },
+   { id:"e4", kind:"s", name:"바람에 실린 오렌지꽃 향", p:[-26,1.8,-22], r:0.8, t:"그라스의 분지에서 오렌지꽃 향기가 부드러운 바람에 실려 온다. 날씨는 따뜻하고, 믿을 수 없을 만큼 고요하다." },
+   { id:"e6", kind:"s", name:"광장을 가로지른 향", p:[-39,1.7,-32], r:1.0, t:"희미하지만 또렷한 향 한 줄기가 광장을 가로질러 남아 있다. 마레 거리의 벽돌에 남아 있던 향과 결이 같다. 향은 북쪽 성문이 아니라, 바다 쪽으로 내려가는 길로 이어진다. 그 길로 하루를 가면 바닷가 마을 라 나풀에 닿는다. 그 마을에서 밤을 묵을 곳은 여관 하나뿐이다." },
+   { id:"e8", kind:"s", name:"마차가 남긴 냄새", p:[-39,1.4,-21], r:0.9, t:"말과 가죽, 기름 먹인 바퀴 냄새가 북쪽 성문 쪽으로 길게 이어진다. 짐을 잔뜩 실은 마차들이다. 그러나 그 냄새 속에 붉은 머리의 향은 섞여 있지 않다." },
    { id:"e9", kind:"o", name:"사람들의 수군거림", p:[-34.8,1.0,-28.8], r:0.5, t:"사람들이 모여 수군댄다. 리시가 딸을 데리고 그르노블로 떠났다고 한다. 살인자가 그르노블로 옮겨 갔다는 소문이 돌았기 때문이라고." },
    { id:"e10", kind:"s", name:"닫힌 집들의 냄새", p:[-30.3,1.4,-31.0], r:0.45, t:"닫힌 집들에서 식초와 향초 냄새가 새어 나온다. 사람들은 딸들의 방문을 걸어 잠그고, 냄새로라도 살인자를 막으려 한다." },
  ]}
@@ -1042,7 +1042,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
   if(bounds){camera.position.x=Math.max(bounds.x0+.3,Math.min(bounds.x1-.3,camera.position.x));camera.position.z=Math.max(bounds.z0+.3,Math.min(bounds.z1-.3,camera.position.z));}
   camera.position.y=EYE;}
  if((hoverT+=dt)>.12){hoverT=0;const h=!S.overlay&&(locked()?hit(innerWidth/2,innerHeight/2):hit(mouse.x,mouse.y));
-  canvas.classList.toggle("hot",!!h&&!locked());$("cross").classList.toggle("hot",!!h);const A=$("aim");if(h){A.innerHTML=h.stairGo?esc(h.msg)+" <kbd>클릭</kbd>":(S.found[h.id]?esc(h.name)+" · 다시 보기 <kbd>클릭</kbd>":(h.kind==="s"?"향을 맡아 보기":"살펴보기")+" <kbd>클릭</kbd>");A.classList.add("on");}else A.classList.remove("on");}
+  canvas.classList.toggle("hot",!!h&&!locked());$("cross").classList.toggle("hot",!!h);const A=$("aim");if(h){A.innerHTML=h.stairGo?esc(h.msg)+" <kbd>클릭</kbd>":(S.found[h.id]?esc(h.name)+" · 다시 보기 <kbd>클릭</kbd>":(esc(h.name)+" · "+(h.kind==="s"?"향을 맡아 보기":"살펴보기"))+" <kbd>클릭</kbd>");A.classList.add("on");}else A.classList.remove("on");}
  dimT+=((S.up?1:0)-dimT)*Math.min(1,dt*5);post.uniforms.dim.value=dimT;{const ov=document.querySelector("#repV.on,#noteV.on,#nar.on,#optV.on")?1:0;shT+=(ov-shT)*Math.min(1,dt*6);post.uniforms.shade.value=shT;}dotMat.uniforms.alpha.value=dimT;dotMat.uniforms.time.value=t;trailMat.uniforms.alpha.value=S.found[(PLACES[S.place]||{}).link]?0:dimT;trailMat.uniforms.time.value=t;
  {const U=post.uniforms.cl.value;let k=0;if(S.place>=0&&!S.up&&!S.loading){const FL=floorOf(PLACES[S.place]);const th=Math.tan(camera.fov*Math.PI/360);
   for(const c of curClues().filter(c=>c.kind==="o"&&c.hl!==0).concat(FL.stair?[FL.stair]:[])){if(k>=12)break;tmp.set(...c.p);const d=tmp.distanceTo(camera.position);if(d>8)continue;tmp.project(camera);if(tmp.z>1||Math.abs(tmp.x)>1.3||Math.abs(tmp.y)>1.3)continue;U[k++].set(tmp.x*.5+.5,tmp.y*.5+.5,Math.min(.45,c.r/(d*th)*.5));}}
@@ -1131,7 +1131,7 @@ const PRO=[
  {img:"pro/2.png",lines:["그해 봄부터 소녀들이 죽고 있다.","모두 이제 막 어른이 되려던 소녀들이었다.","발견될 때마다 옷과 머리카락이 사라져 있었다."]},
  {img:"pro/3.png",lines:["벌써 스물네 명째다.","나는 다음에 죽을 소녀가 누구인지 찾기 위해 그라스로 온 수사관이다."]},
  {img:"pro/4.png",lines:["그날 아침, 길바닥에서 낡은 장부 하나를 주웠다."]},
- {img:"pro/5.png",lines:["장부에는 향의 이름만이 빼곡했다.","장부를 들어 올리자, 보이지 않던 향들이 점처럼 떠올랐다.","이 장부의 주인이 소녀들을 죽이고 있다면, 다음 소녀의 향도 여기 어딘가에 적혀 있을 것이다."]},
+ {img:"pro/5.png",lines:["장부에는 향의 이름만이 빼곡했다.","장부를 들어 올리자, 보이지 않던 향들이 점처럼 떠올랐다.","이 장부는 소녀들을 죽인 자를 찾는 데 반드시 도움이 될 것이다.","그리고 그 길 끝에서, 다음 소녀에게 닿을 수 있을지도 모른다."]},
  {img:"pro/6.png",lines:["종이에는 꽃 기름 냄새가 배어 있었다.","그라스에서 이 냄새가 나는 곳은 향수 공방뿐이다.","나는 그곳부터 가 보기로 했다.","단서가 하나 모일 때마다, 아직 이름 모를 그 소녀의 모습이 흐릿하게 떠오르기 시작했다."]}];
 let proI=-1,proL=0,proFlip=false;const SKIP=/[?&](skip|clean|end|epi|go=)/.test(location.search);
 function proEnd(){if(!$("pro")||$("fade").classList.contains("on"))return;$("fade").classList.add("on");setTimeout(()=>{$("pro").classList.remove("on");$("pro").remove();S.overlay=true;for(const k in keys)keys[k]=false;placeAudio();setTimeout(()=>$("fade").classList.remove("on"),900);setTimeout(startGuide,3200);},2300);}
