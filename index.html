@@ -464,9 +464,11 @@ body.clean #portrait .plb{display:none}
 #intro{background:#0b0906!important;padding:0!important;display:block!important}
 #intro .cover{position:absolute;left:50%;top:50%;width:max(100vw,177.7vh);aspect-ratio:1672/941;transform:translate(-50%,-50%);background:url(img_cover.jpg) center/100% 100% no-repeat}
 #intro .cover button{position:absolute;margin:0!important;padding:0!important;background:none!important;border:0;filter:none!important;cursor:pointer;transition:background .3s,box-shadow .3s}
-#intro #inGo{left:64%;top:52.2%;width:19.6%;height:8%}
-#intro #inOpt{left:71.4%;top:60.8%;width:9.6%;height:6.4%}
+#intro #inGo{left:74.94%;top:56.53%;font-size:calc(max(100vw,177.7vh)*.01794)}
+#intro #inOpt{left:74.94%;top:65.04%;font-size:calc(max(100vw,177.7vh)*.01376)}
 #intro .cover button:hover,#intro .cover button:focus-visible{background:radial-gradient(ellipse at center,rgba(223,214,195,.16),rgba(223,214,195,0) 70%)!important;transform:none}
+#intro .cover button{transform:translate(-50%,-50%)!important;width:auto!important;height:auto!important;padding:.25em .7em!important;font-family:"Nanum Myeongjo",serif!important;font-weight:700!important;color:#ece4d4!important;letter-spacing:.08em;line-height:1.2;white-space:nowrap;text-shadow:0 0 6px rgba(0,0,0,.6);transition:color .3s,text-shadow .3s}
+#intro .cover button:hover,#intro .cover button:focus-visible{color:#fffaf0!important;text-shadow:0 0 10px rgba(255,240,210,.55),0 0 6px rgba(0,0,0,.6)}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -491,7 +493,7 @@ body.clean #portrait .plb{display:none}
 <p>3D 공간을 이동하는 과정에서 어지러움이나 피로를 느낄 경우, 즉시 플레이를 중단하고 휴식을 취하십시오.</p>
 <p>본 게임은 이용자의 개인정보를 수집하거나 외부로 전송하지 않습니다.</p>
 <button type="button" id="wGo">확인</button></div></div>
-<div id="intro" role="dialog" aria-modal="true" aria-label="향의 장부"><div class="cover"><button type="button" id="inGo" aria-label="시작하기"></button><button type="button" class="optOpen" id="inOpt" aria-label="옵션"></button></div></div>
+<div id="intro" role="dialog" aria-modal="true" aria-label="향의 장부"><div class="cover"><button type="button" id="inGo">시작하기</button><button type="button" class="optOpen" id="inOpt">옵션</button></div></div>
 <div id="pro" aria-live="polite"><div class="stage"><div class="pimg" id="pA"></div><div class="pimg" id="pB"></div></div><div class="bar"><div class="cap" id="proCap"></div><button type="button" class="nx" id="proNx" aria-label="다음">▼</button></div><button type="button" class="skip" id="proSkip">건너뛰기 ▸▸</button></div>
 <div id="end" role="dialog" aria-modal="true" aria-label="수사 기록"><div class="ph"><canvas id="endC"></canvas><div class="cap"><span>No. 25</span><b>100%</b></div></div>
 <img class="bottle" src="img_bottle.png" alt="향수병"><div class="rec"><h2>수사 기록 · 마지막 장</h2><p>내가 보고서의 마지막 칸을 채운 그날 밤,</p><p>로르를 찾아내기 불과 몇 시간 전.</p><p>장부의 주인, 그르누이 그 개자식은 끝내 로르를 향수로 만들었다.</p><button type="button" id="endR">이어서</button></div></div>
