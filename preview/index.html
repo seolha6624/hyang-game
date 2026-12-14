@@ -485,6 +485,10 @@ body.clean #portrait .plb{display:none}
 #end .lab{margin:10px 0 0;font:600 14px "EB Garamond","Nanum Myeongjo",serif;color:#ddd6c7;white-space:nowrap;text-align:center;opacity:0;transition:opacity 2.4s}
 #end .ph .lab{position:absolute;left:0;right:0;top:100%;margin-top:14px;transform:rotate(2deg)}
 #end .lab.on{opacity:.85}
+#end .lab{display:none!important}
+#end:not(.fin) figure.bw{display:none}
+#end.fin{z-index:90}#end.fin .rec{display:none}
+#end.fin .bottle{transition:opacity 1.2s}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -1114,7 +1118,7 @@ function innStart(){closeAll();S.overlay=true;epList=INN;epI=-1;epL=0;epDone=fal
  epAfter=()=>{$("fade").classList.add("on");setTimeout(()=>{$("epi").classList.remove("on");$("eA").classList.remove("on");$("eB").classList.remove("on");$("epiCap").innerHTML="";epList=null;epI=-1;epL=0;$("epiSkip").style.display="";innRoom();},2000);};epiNext();}
 function showEnd2(){closeAll();S.overlay=true;setTimeout(()=>$("fade").classList.remove("on"),500);
  const e=$("end");e.classList.add("on");drawPortrait($("endC"),1);requestAnimationFrame(()=>e.classList.add("show"));
- setTimeout(()=>{e.querySelector(".bottle").classList.add("on");e.querySelectorAll(".lab").forEach(l=>l.classList.add("on"));},1400);const ps=e.querySelectorAll(".rec p");ps.forEach((p,i)=>setTimeout(()=>p.classList.add("on"),2600+i*1700));
+ e.classList.remove("fin");const ps=e.querySelectorAll(".rec p");ps.forEach((p,i)=>setTimeout(()=>p.classList.add("on"),2600+i*1700));
  setTimeout(()=>$("endR").classList.add("on"),2600+ps.length*1700+600);}
 const EPI=[
  {img:"ep/1.png",lines:["그는 소녀들을 죽이고, 그 몸에 밴 향을 하나씩 병에 모았다.", "스물다섯 번째 병은 로르의 향이었다.", "그는 그 향들을 섞어 단 하나의 향수를 완성했다."]},
@@ -1124,7 +1128,9 @@ const EPI=[
  {img:"ep/5.png",lines:["그르누이는 풀려났다.", "이듬해, 그는 자신이 태어난 파리로 돌아갔다.", "그는 남은 향수를 모두 머리 위로 쏟았다.", "향에 취한 사람들이 몰려들었고, 그는 그 속으로 사라졌다.", "아침에는 빈 병 하나만 남았다."]},
  {img:"ep/6.png",lines:["그가 만든 향수에서는 그녀의 냄새가 났다.", "내가 만든 초상은 그녀를 닮았다.", "아버지가 그 향을 딸이라 믿었듯, 나도 이 초상을 그녀라 믿을 뻔했다.", "그러나 나는 끝내 그녀를 만나지 못했다."]}];
 let epI=-1,epL=0,epF=false,epDone=false;
-function epiEnd(){if(epDone)return;epDone=true;$("epiCap").innerHTML="";$("epiFin").classList.add("on");setTimeout(()=>$("epiR").focus(),2000);}
+function epiEnd(){if(epDone)return;epDone=true;$("epiCap").innerHTML="";$("fade").classList.add("on");
+ setTimeout(()=>{$("eA").classList.remove("on");$("eB").classList.remove("on");$("epi").classList.add("noBar");const e=$("end");e.classList.add("on","fin");drawPortrait($("endC"),1);e.querySelector(".bottle").classList.add("on");requestAnimationFrame(()=>e.classList.add("show"));$("fade").classList.remove("on");
+  setTimeout(()=>shatter(()=>{e.classList.remove("on","show","fin");$("epiFin").classList.add("on");setTimeout(()=>$("fade").classList.remove("on"),300);setTimeout(()=>$("epiR").focus(),2000);}),5200);},2200);}
 function epiNext(){if(epDone)return;const EL=epList||EPI,P0=EL[epI];
  if(P0&&epL<P0.lines.length){const p=document.createElement("p");p.textContent=P0.lines[epL];$("epiCap").appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add("on")));epL++;return;}
  epI++;if(epI>=EL.length){if(epAfter){const f=epAfter;epAfter=null;epDone=true;f();return;}epiEnd();return;}
@@ -1154,7 +1160,7 @@ function shatter(done){document.querySelectorAll("#end .lab").forEach(l=>l.class
   g.globalAlpha=1;if(alive&&t<9000)requestAnimationFrame(f);else{cv.remove();C.style.visibility="";B.style.visibility="";done();}
   if(t>4800&&!q5){q5=1;$("fade").classList.add("on");setTimeout(()=>$("end").classList.remove("show"),2000);}
  })(T0);}
-$("endR").addEventListener("click",()=>{$("endR").disabled=true;$("endR").classList.remove("on");shatter(epiStart);});
+$("endR").addEventListener("click",()=>{$("endR").disabled=true;$("endR").classList.remove("on");$("fade").classList.add("on");setTimeout(epiStart,2200);});
 $("epi").addEventListener("click",e=>{if(e.target.id==="epiR"){location.reload();return;}if(e.target.id==="epiSkip"){e.stopPropagation();epiEnd();return;}if(e.target.closest(".bar"))epiNext();});
 addEventListener("keydown",e=>{if($("epi").classList.contains("on")&&!epDone&&(e.code==="Space"||e.code==="Enter")){e.preventDefault();e.stopImmediatePropagation();epiNext();}},true);
 if(/[?&]epi/.test(location.search))setTimeout(()=>{ended=true;S.overlay=true;epiStart();},500);
