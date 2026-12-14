@@ -554,7 +554,7 @@ const PLACES = [
    { id:"l11", kind:"o", name:"맞춤 옷 한 벌", p:[2.77,0.9,3.4], r:.45, t:"새것에 가까운 신사 옷이다. 흰 비단 셔츠, 청색 재킷과 바지, 우단 조끼, 비단 양말. 의자 밑에 붉은 굽 구두가 있다." },
    { id:"l14", kind:"s", name:"옷에 남은 냄새", p:[2.77,0.9,3.4], r:.45, t:"새 옷감, 벨벳, 구두 밑창의 아교, 싸구려 향수 냄새가 난다. 입었던 사람의 몸 냄새는 나지 않는다. 주머니에 실험 기록 한 장이 접혀 있다. \"이 사내의 몸에서는 아무 냄새도 나지 않는다. 칠 년 동안 플롱 뒤 캉탈 산속의 굴에서 홀로 살다 내려왔다고 한다.\"" }
  ]},
- { id:"cave", local2:"spz/cave2b.zip", desc:"플롱 뒤 캉탈 · 사람이 닿지 않는 산속의 굴", link:"c7", nar:"산에 들어가기 전, 그는 파리의 한 향수 가게에서 향 만드는 법을 배웠다.", name:"플롱 뒤 캉탈 동굴", file:"/_blob/d23e0418057046bbe2de045f5c5079df", local:"spz/cave2a.zip", start:[3.6,1.15,2.6], yaw:3.0, fence:[3.8,2.95,0.5], spd:.6, tone:[0.10,0.95],
+ { id:"cave", amb:{c:[3.8,3.4],y:.74,scale:.45,tilt:0,n:3200}, local2:"spz/cave2b.zip", desc:"플롱 뒤 캉탈 · 사람이 닿지 않는 산속의 굴", link:"c7", nar:"산에 들어가기 전, 그는 파리의 한 향수 가게에서 향 만드는 법을 배웠다.", name:"플롱 뒤 캉탈 동굴", file:"/_blob/d23e0418057046bbe2de045f5c5079df", local:"spz/cave2a.zip", start:[3.6,1.15,2.6], yaw:3.0, fence:[3.8,2.95,0.5], spd:.6, tone:[0.10,0.95],
    line:["", "에 남은 자국을 보면, 장부의 주인은 몇 해 동안 이곳에서 홀로 지냈다. 그런데 그가 누웠던 곳은 ", "", "였다. 이 굴에 오기 전에 그는 ", "", "에서 일했다."], ans:[["c2"],["c5"],["@baldini"]], need:["o","s","p"],
    clues:[
    { id:"c1", kind:"o", name:"젖은 바위벽", p:[4.58,1.0,3.14], r:0.4, t:"바위를 타고 물이 가늘게 흘러내린다. 아래쪽 돌은 반들반들하게 닳아 있다. 누군가 오랫동안 이곳에 입을 대고 물을 받아 마신 자국이다." },
@@ -827,8 +827,8 @@ function bodySDF(u,v){const cap=(ax,ay,bx,by,r)=>{const px=u-ax,py=v-ay,dx=bx-ax
  return Math.min(Math.hypot(u+.98,v+.02)-.12,cap(-.84,0,-.78,0,.045),cap(-.72,0,-.2,0,.16),cap(-.2,0,-.05,0,.13),cap(-.66,.15,-1.0,.42,.045),cap(-1.0,.42,-1.2,.62,.04),cap(-.66,-.15,-.38,-.42,.045),cap(-.38,-.42,-.12,-.6,.04),cap(-.02,.08,.45,.2,.07),cap(.45,.2,.86,.34,.055),cap(-.02,-.08,.45,-.16,.07),cap(.45,-.16,.88,-.2,.055));}
 function buildAmb(P){if(amb){dotScene.remove(amb);amb.geometry.dispose();amb=null;}const A=P.amb;if(!A)return;
  const pos=[],us=[],sd=[],k=A.scale||1;let tries=0;const yw=P.yaw||0,FX=-Math.sin(yw),FZ=-Math.cos(yw),RX=-FZ,RZ=FX;
- while(pos.length/3<A.n&&tries<A.n*60){tries++;const u=(Math.random()*3.6-1.9)*k,v=(Math.random()*2.4-1.2)*k,d=bodySDF(u/k,v/k);if(d<0)continue;
-  const ro=Math.hypot(u/k/1.8,v/k/1.15),pr=(.15+.6*Math.exp(-d/.1))*Math.max(0,Math.min(1,1.25-ro));if(Math.random()>pr)continue;
+ while(pos.length/3<A.n&&tries<A.n*60){tries++;const u=(Math.random()*6.4-3.3)*k,v=(Math.random()*4.4-2.2)*k,d=bodySDF(u/k,v/k);if(d<0)continue;
+  const ro=Math.hypot(u/k/3.2,v/k/2.1),pr=(.15+.6*Math.exp(-d/.1))*Math.max(0,Math.min(1,1.25-ro));if(Math.random()>pr)continue;
   const x=A.c[0]+u*RX+v*FX,z=A.c[1]+u*RZ+v*FZ,y=A.y+(v/k+.75)*k*(A.tilt||0)+(Math.random()-.5)*.05;
   pos.push(x,y,z);us.push(0);sd.push(Math.random(),Math.random(),Math.random());}
  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("u",new THREE.Float32BufferAttribute(us,1));g.setAttribute("seed",new THREE.Float32BufferAttribute(sd,3));
