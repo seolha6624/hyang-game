@@ -469,6 +469,8 @@ body.clean #portrait .plb{display:none}
 #intro .cover button:hover,#intro .cover button:focus-visible{background:radial-gradient(ellipse at center,rgba(223,214,195,.16),rgba(223,214,195,0) 70%)!important;transform:none}
 #intro .cover button{transform:translate(-50%,-50%)!important;width:auto!important;height:auto!important;padding:.25em .7em!important;font-family:"Nanum Myeongjo",serif!important;font-weight:700!important;color:#ece4d4!important;letter-spacing:.08em;line-height:1.2;white-space:nowrap;text-shadow:0 0 6px rgba(0,0,0,.6);transition:color .3s,text-shadow .3s}
 #intro .cover button:hover,#intro .cover button:focus-visible{color:#fffaf0!important;text-shadow:0 0 10px rgba(255,240,210,.55),0 0 6px rgba(0,0,0,.6)}
+.blank.wrongb{animation:sh .35s 3;border-bottom:2px solid #8a3a28!important}
+#epi.noBar .bar{opacity:0}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -595,7 +597,7 @@ const PLACES = [
    { id:"e4", kind:"s", name:"바람에 실린 오렌지꽃 향", p:[-26,1.8,-22], r:0.8, t:"그라스의 분지에서 오렌지꽃 향기가 부드러운 바람에 실려 온다. 날씨는 따뜻하고, 믿을 수 없을 만큼 고요하다." },
    { id:"e6", kind:"s", name:"광장을 가로지른 향", p:[-39,1.7,-32], r:1.0, t:"희미하지만 또렷한 향 한 줄기가 광장을 가로질러 남아 있다. 마레 거리의 벽돌에 남아 있던 향과 결이 같다. 향은 북쪽 성문이 아니라, 바다 쪽으로 내려가는 길로 이어진다. 그 길로 하루를 가면 바닷가 마을 라 나풀에 닿는다. 그 마을에서 밤을 묵을 곳은 여관 하나뿐이다." },
    { id:"e8", kind:"s", name:"마차가 남긴 냄새", p:[-39,1.4,-21], r:0.9, t:"말과 가죽, 기름 먹인 바퀴 냄새가 북쪽 성문 쪽으로 길게 이어진다. 짐을 잔뜩 실은 마차들이다. 그러나 그 냄새 속에 붉은 머리의 향은 섞여 있지 않다." },
-   { id:"e9", kind:"o", name:"사람들의 수군거림", p:[-34.8,1.0,-28.8], r:0.5, t:"사람들이 모여 수군댄다. 리시가 딸을 데리고 그르노블로 떠났다고 한다. 살인자가 그르노블로 옮겨 갔다는 소문이 돌았기 때문이라고." },
+   { id:"e9", kind:"o", name:"사람들의 수군거림", p:[-34.8,1.0,-28.8], r:0.5, t:"사람들이 모여 수군댄다. “리시 나리가 로르 아가씨를 데리고 그르노블로 떠났다더군.” “그 붉은 머리 아가씨 말이야.” 살인자가 그르노블로 옮겨 갔다는 소문이 돌았기 때문이라고." },
    { id:"e10", kind:"s", name:"닫힌 집들의 냄새", p:[-30.3,1.4,-31.0], r:0.45, t:"닫힌 집들에서 식초와 향초 냄새가 새어 나온다. 사람들은 딸들의 방문을 걸어 잠그고, 냄새로라도 살인자를 막으려 한다." },
  ]}
 ];
@@ -605,11 +607,19 @@ function narrate(t,sub){narQ=String(t).split(/(?<=[.!?]["”’]?)\s+/).filter(x
 function narOff(e){if(!$("nar").classList.contains("on")||performance.now()-narAt<900)return;if(narQ.length){e.preventDefault();e.stopImmediatePropagation();SFX.card();narShow();return;}$("nar").classList.remove("on");e.preventDefault();e.stopImmediatePropagation();if(narDone){const f=narDone;narDone=null;f();}}
 addEventListener("pointerdown",narOff,true);addEventListener("keydown",narOff,true);
 function unlockCheck(){}
+function missHint(P,mN){const bad=P.ans.map((a,k)=>a.includes(S.fill[P.id+":"+k])?-1:k).filter(k=>k>=0);
+ bad.forEach(k=>{const el=document.querySelector(`.blank[data-k="${P.id}:${k}"]`);if(el){el.classList.remove("wrongb");void el.offsetWidth;el.classList.add("wrongb");setTimeout(()=>el.classList.remove("wrongb"),2600);}});
+ if(mN<3||!bad.length)return;const k=bad[0],need=P.need[k],a=P.ans[k];
+ const what=need==="o"?"물건":need==="s"?"향":"다음 장소";
+ let t="흔들린 칸에는 "+what+"이(가) 들어가야 한다.";
+ if(need!=="p"){const got=a.some(id=>S.found[id]);t+=got?" 이미 모은 단서 중에 있다.":(need==="s"?" 아직 맡지 못한 향이다. 수첩을 들고 이곳을 다시 둘러보자.":" 아직 살펴보지 못한 물건이다. 이곳을 다시 둘러보자.");}
+ else t+=" 이곳의 단서 중 다른 장소를 가리키는 것이 있다.";
+ toast(t);}
 function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
- const okN=P.ans.filter((a,k)=>a.includes(S.fill[P.id+":"+k])).length;if(okN<P.ans.length){SFX.wrong();const KN=["한","두","세","네","다섯"];toast((okN?KN[P.ans.length-1]+" 칸 중 "+KN[okN-1]+" 칸만 맞는 것 같다.":(P.ans.length===2?"두 칸 모두":KN[P.ans.length-1]+" 칸 모두")+" 맞지 않는 것 같다.")+" 다시 한 번 단서들을 확인해보자.");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
+ const okN=P.ans.filter((a,k)=>a.includes(S.fill[P.id+":"+k])).length;if(okN<P.ans.length){SFX.wrong();S.miss=S.miss||{};const mN=S.miss[P.id]=(S.miss[P.id]||0)+1;if(mN>=2)setTimeout(()=>missHint(P,mN),60);if(mN>=3)return;const KN=["한","두","세","네","다섯"];toast((okN?KN[P.ans.length-1]+" 칸 중 "+KN[okN-1]+" 칸만 맞는 것 같다.":(P.ans.length===2?"두 칸 모두":KN[P.ans.length-1]+" 칸 모두")+" 맞지 않는 것 같다.")+" 다시 한 번 단서들을 확인해보자.");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
  S.done[P.id]=true;SFX.right();renderReport();const nx=pi+1;
  if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서에서 '"+(({workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"광장"})[PLACES[nx].id]||PLACES[nx].name)+"' 탭을 열면 "+PLACES[nx].name+"(으)로 이동할 수 있다"),300);}}
- else if(!ended){if(P.nar){setTimeout(()=>{narrate(P.nar,"");narDone=()=>{if(!ended)setTimeout(showEnd,700);};},300);}else setTimeout(showEnd,900);}}
+ else if(!ended){if(P.nar&&P.id!=="exec"){setTimeout(()=>{narrate(P.nar,"");narDone=()=>{if(!ended)setTimeout(showEnd,700);};},300);}else setTimeout(showEnd,900);}}
 /* ---------- 소리와 음악: 파일 없이 브라우저에서 직접 만든다 ---------- */
 let _o={};try{_o=JSON.parse(localStorage.getItem("hyangOpt")||"{}");}catch(e){}
 const OPT=Object.assign({music:.55,sfx:.8,sens:1,bright:1},_o);
@@ -1059,7 +1069,11 @@ drawBook();progress();{const m=location.search.match(/[?&]go=([a-z0-9]+)(?:-(\d)
 
 /* ---------- 엔딩: 단서를 모두 모으면 ---------- */
 let ended=false;
-function showEnd(){if(ended)return;ended=true;SFX.end();S.overlay=true;exitLock();$("fade").classList.add("on");setTimeout(showEnd2,2400);}
+function showEnd(){if(ended)return;ended=true;SFX.end();S.overlay=true;exitLock();$("fade").classList.add("on");setTimeout(innStart,2400);}
+const INN=[{img:"inn/1.png",lines:["바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다."]},{img:"inn/2.png",lines:["여관 2층의 창문 하나가 조금 열려 있었다."]},{img:"inn/3.png",lines:[""]}];
+let epList=null,epAfter=null;
+function innStart(){closeAll();S.overlay=true;epList=INN;epI=-1;epL=0;epDone=false;$("epiCap").innerHTML="";$("epiSkip").style.display="none";$("epi").classList.add("on");setTimeout(()=>$("fade").classList.remove("on"),300);
+ epAfter=()=>{$("fade").classList.add("on");setTimeout(()=>{$("epi").classList.remove("on");$("eA").classList.remove("on");$("eB").classList.remove("on");$("epiCap").innerHTML="";epList=null;epI=-1;epL=0;$("epiSkip").style.display="";showEnd2();},2000);};epiNext();}
 function showEnd2(){closeAll();S.overlay=true;setTimeout(()=>$("fade").classList.remove("on"),500);
  const e=$("end");e.classList.add("on");drawPortrait($("endC"),1);requestAnimationFrame(()=>e.classList.add("show"));
  setTimeout(()=>e.querySelector(".bottle").classList.add("on"),1400);const ps=e.querySelectorAll(".rec p");ps.forEach((p,i)=>setTimeout(()=>p.classList.add("on"),2600+i*1700));
@@ -1073,12 +1087,12 @@ const EPI=[
  {img:"ep/6.png",lines:["그가 만든 향수에서는 그녀의 냄새가 났다.", "내가 만든 초상은 그녀를 닮았다.", "아버지가 그 향을 딸이라 믿었듯, 나도 이 초상을 그녀라 믿을 뻔했다.", "그러나 나는 끝내 그녀를 만나지 못했다."]}];
 let epI=-1,epL=0,epF=false,epDone=false;
 function epiEnd(){if(epDone)return;epDone=true;$("epiCap").innerHTML="";$("epiFin").classList.add("on");setTimeout(()=>$("epiR").focus(),2000);}
-function epiNext(){if(epDone)return;const P0=EPI[epI];
+function epiNext(){if(epDone)return;const EL=epList||EPI,P0=EL[epI];
  if(P0&&epL<P0.lines.length){const p=document.createElement("p");p.textContent=P0.lines[epL];$("epiCap").appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add("on")));epL++;return;}
- epI++;if(epI>=EPI.length){epiEnd();return;}
- epF=!epF;const on=$(epF?"eA":"eB"),off=$(epF?"eB":"eA");on.style.backgroundImage=`url(${EPI[epI].img})`;on.classList.remove("on");void on.offsetWidth;on.classList.add("on");off.classList.remove("on");
+ epI++;if(epI>=EL.length){if(epAfter){const f=epAfter;epAfter=null;epDone=true;f();return;}epiEnd();return;}
+ epF=!epF;const on=$(epF?"eA":"eB"),off=$(epF?"eB":"eA");$("epi").classList.toggle("noBar",!EL[epI].lines.join(""));on.style.backgroundImage=`url(${EL[epI].img})`;on.classList.remove("on");void on.offsetWidth;on.classList.add("on");off.classList.remove("on");
  $("epiCap").innerHTML="";epL=0;setTimeout(()=>{if(epL===0)epiNext();},1100);}
-function epiStart(){$("end").classList.remove("on","show");$("epi").classList.add("on");epiNext();}
+function epiStart(){epDone=false;epList=null;epI=-1;epL=0;$("end").classList.remove("on","show");$("epi").classList.add("on");epiNext();}
 $("endR").addEventListener("click",epiStart);
 $("epi").addEventListener("click",e=>{if(e.target.id==="epiR"){location.reload();return;}if(e.target.id==="epiSkip"){e.stopPropagation();epiEnd();return;}if(e.target.closest(".bar"))epiNext();});
 addEventListener("keydown",e=>{if($("epi").classList.contains("on")&&!epDone&&(e.code==="Space"||e.code==="Enter")){e.preventDefault();e.stopImmediatePropagation();epiNext();}},true);
