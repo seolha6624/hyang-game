@@ -971,7 +971,7 @@ function closeAll(){if($("noteV").classList.contains("on"))SFX.card();else if($(
 $("nX").addEventListener("click",closeAll);$("rX").addEventListener("click",closeAll);
 for(const v of document.querySelectorAll(".veil"))v.addEventListener("click",e=>{if(e.target===v)closeAll();});
 function lines(el,t){const a=Array.isArray(t)?t:String(t).split(/(?<=[.!?]["”’]?)\s+/);el.textContent="";a.forEach((x,k)=>{if(k)el.appendChild(document.createElement("br"));el.appendChild(document.createTextNode(x));});}
-let toastT;function toast(s,ms){lines($("toast"),s);$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),ms||(s.length>40?3600:1400));}
+let toastT;function toast(s,ms){lines($("toast"),s);$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),ms||Math.min(8000,Math.max(1800,900+s.length*110)));}
 
 /* ---------- 보고서 ---------- */
 function openReport(){S.tab=null;S.overlay=true;SFX.open();exitLock();renderReport();$("repV").classList.add("on");requestAnimationFrame(hintCheck);}
