@@ -471,6 +471,7 @@ body.clean #portrait .plb{display:none}
 #intro .cover button:hover,#intro .cover button:focus-visible{color:#fffaf0!important;text-shadow:0 0 10px rgba(255,240,210,.55),0 0 6px rgba(0,0,0,.6)}
 .blank.wrongb{animation:sh .35s 3;border-bottom:2px solid #8a3a28!important}
 #epi.noBar .bar{opacity:0}
+#end .rec p{font-size:18px!important}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -1070,7 +1071,7 @@ drawBook();progress();{const m=location.search.match(/[?&]go=([a-z0-9]+)(?:-(\d)
 /* ---------- 엔딩: 단서를 모두 모으면 ---------- */
 let ended=false;
 function showEnd(){if(ended)return;ended=true;SFX.end();S.overlay=true;exitLock();$("fade").classList.add("on");setTimeout(innStart,2400);}
-const INN=[{img:"inn/1.png",lines:["바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다."]},{img:"inn/2.png",lines:["여관 2층의 창문 하나가 조금 열려 있었다."]},{img:"inn/3.png",lines:[""]}];
+const INN=[{img:"inn/1.png",lines:["바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다."]},{img:"inn/2.png",lines:["여관 2층의 창문 하나가 조금 열려 있었다."]},{img:"inn/3.png",lines:["베개 위에 붉은 머리카락 한 가닥이 남아 있었다."]}];
 let epList=null,epAfter=null;
 function innStart(){closeAll();S.overlay=true;epList=INN;epI=-1;epL=0;epDone=false;$("epiCap").innerHTML="";$("epiSkip").style.display="none";$("epi").classList.add("on");setTimeout(()=>$("fade").classList.remove("on"),300);
  epAfter=()=>{$("fade").classList.add("on");setTimeout(()=>{$("epi").classList.remove("on");$("eA").classList.remove("on");$("eB").classList.remove("on");$("epiCap").innerHTML="";epList=null;epI=-1;epL=0;$("epiSkip").style.display="";showEnd2();},2000);};epiNext();}
@@ -1093,7 +1094,24 @@ function epiNext(){if(epDone)return;const EL=epList||EPI,P0=EL[epI];
  epF=!epF;const on=$(epF?"eA":"eB"),off=$(epF?"eB":"eA");$("epi").classList.toggle("noBar",!EL[epI].lines.join(""));on.style.backgroundImage=`url(${EL[epI].img})`;on.classList.remove("on");void on.offsetWidth;on.classList.add("on");off.classList.remove("on");
  $("epiCap").innerHTML="";epL=0;setTimeout(()=>{if(epL===0)epiNext();},1100);}
 function epiStart(){epDone=false;epList=null;epI=-1;epL=0;$("end").classList.remove("on","show");$("epi").classList.add("on");epiNext();}
-$("endR").addEventListener("click",epiStart);
+function shatter(done){const C=$("endC"),R=C.getBoundingClientRect(),B=document.querySelector("#end .bottle"),BR=B.getBoundingClientRect();
+ const lay=document.createElement("div");lay.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:200";document.body.appendChild(lay);
+ const names=PLACES.flatMap(P=>P.clues.filter(c=>S.found[c.id]).map(c=>c.name)).join("")||"향의장부";
+ const cols=24,rows=30,cw=R.width/cols,ch=R.height/rows,x=C.getContext("2d"),d=x.getImageData(0,0,C.width,C.height).data;let n=0;
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const px=Math.floor((c+.5)/cols*C.width),py=Math.floor((r+.5)/rows*C.height),i=(py*C.width+px)*4,l=(d[i]+d[i+1]+d[i+2])/3;
+  const e=document.createElement("span");e.textContent=names[n++%names.length];const v=Math.round(40+l*.75);
+  e.style.cssText=`position:absolute;left:${R.left+c*cw}px;top:${R.top+r*ch}px;width:${cw}px;height:${ch}px;font:700 ${ch*.95}px "Nanum Myeongjo",serif;line-height:${ch}px;text-align:center;color:rgb(${v},${v*.95|0},${v*.86|0});opacity:0;transition:opacity .6s`;lay.appendChild(e);
+  const dl=600+r*45+Math.random()*700;setTimeout(()=>{e.style.transition="transform 2.2s cubic-bezier(.4,0,.8,.6),opacity 2.2s";e.style.transform=`translate(${(Math.random()-.5)*80}px,${120+Math.random()*220}px) rotate(${(Math.random()-.5)*160}deg)`;e.style.opacity="0";},dl+500);
+  requestAnimationFrame(()=>e.style.opacity="1");}
+ setTimeout(()=>{C.style.transition="opacity .5s";C.style.opacity="0";},400);
+ const pts=[];for(let j=0;j<=5;j++)for(let i=0;i<=5;i++)pts.push([i/5*100+((i%5)?(Math.random()-.5)*14:0),j/5*100+((j%5)?(Math.random()-.5)*14:0)]);
+ for(let j=0;j<5;j++)for(let i=0;i<5;i++){const a=pts[j*6+i],b=pts[j*6+i+1],c2=pts[(j+1)*6+i+1],e2=pts[(j+1)*6+i];
+  const g=document.createElement("img");g.src=B.src;g.style.cssText=`position:fixed;left:${BR.left}px;top:${BR.top}px;width:${BR.width}px;height:${BR.height}px;image-rendering:pixelated;clip-path:polygon(${[a,b,c2,e2].map(q=>q[0]+"% "+q[1]+"%").join(",")})`;lay.appendChild(g);
+  const dl=1400+Math.random()*900;setTimeout(()=>{g.style.transition="transform 2s cubic-bezier(.5,0,.9,.6),opacity 2s";g.style.transform=`translate(${(Math.random()-.5)*160}px,${160+Math.random()*260}px) rotate(${(Math.random()-.5)*240}deg)`;g.style.opacity="0";},dl);}
+ setTimeout(()=>{B.style.transition="none";B.style.opacity="0";},1350);
+ setTimeout(()=>{$("end").classList.remove("show");},4200);
+ setTimeout(()=>{lay.remove();C.style.opacity="";B.style.opacity="";B.style.transition="";done();},6400);}
+$("endR").addEventListener("click",()=>{$("endR").disabled=true;$("endR").classList.remove("on");shatter(epiStart);});
 $("epi").addEventListener("click",e=>{if(e.target.id==="epiR"){location.reload();return;}if(e.target.id==="epiSkip"){e.stopPropagation();epiEnd();return;}if(e.target.closest(".bar"))epiNext();});
 addEventListener("keydown",e=>{if($("epi").classList.contains("on")&&!epDone&&(e.code==="Space"||e.code==="Enter")){e.preventDefault();e.stopImmediatePropagation();epiNext();}},true);
 if(/[?&]epi/.test(location.search))setTimeout(()=>{ended=true;S.overlay=true;epiStart();},500);
