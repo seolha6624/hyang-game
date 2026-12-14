@@ -464,8 +464,8 @@ body.clean #portrait .plb{display:none}
 #intro{background:#0b0906!important;padding:0!important;display:block!important}
 #intro .cover{position:absolute;left:50%;top:50%;width:max(100vw,177.7vh);aspect-ratio:1672/941;transform:translate(-50%,-50%);background:url(img_cover.jpg) center/100% 100% no-repeat}
 #intro .cover button{position:absolute;margin:0!important;padding:0!important;background:none!important;border:0;filter:none!important;cursor:pointer;transition:background .3s,box-shadow .3s}
-#intro #inGo{left:60.6%;top:51.6%;width:23%;height:7.4%}
-#intro #inOpt{left:68.2%;top:61.6%;width:9.4%;height:5.6%}
+#intro #inGo{left:64%;top:52.2%;width:19.6%;height:8%}
+#intro #inOpt{left:71.4%;top:60.8%;width:9.6%;height:6.4%}
 #intro .cover button:hover,#intro .cover button:focus-visible{background:radial-gradient(ellipse at center,rgba(223,214,195,.16),rgba(223,214,195,0) 70%)!important;transform:none}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
@@ -494,7 +494,7 @@ body.clean #portrait .plb{display:none}
 <div id="intro" role="dialog" aria-modal="true" aria-label="향의 장부"><div class="cover"><button type="button" id="inGo" aria-label="시작하기"></button><button type="button" class="optOpen" id="inOpt" aria-label="옵션"></button></div></div>
 <div id="pro" aria-live="polite"><div class="stage"><div class="pimg" id="pA"></div><div class="pimg" id="pB"></div></div><div class="bar"><div class="cap" id="proCap"></div><button type="button" class="nx" id="proNx" aria-label="다음">▼</button></div><button type="button" class="skip" id="proSkip">건너뛰기 ▸▸</button></div>
 <div id="end" role="dialog" aria-modal="true" aria-label="수사 기록"><div class="ph"><canvas id="endC"></canvas><div class="cap"><span>No. 25</span><b>100%</b></div></div>
-<img class="bottle" src="img_bottle.png" alt="향수병"><div class="rec"><h2>수사 기록 · 마지막 장</h2><p>라 나풀 여관, 어젯밤.</p><p>마지막 소녀, 로르 리시.</p><p>그녀를 찾았을 때, 그녀는 이미 죽어 있었다.</p><button type="button" id="endR">이어서</button></div></div>
+<img class="bottle" src="img_bottle.png" alt="향수병"><div class="rec"><h2>수사 기록 · 마지막 장</h2><p>내가 보고서의 마지막 칸을 채운 그날 밤,</p><p>로르를 찾아내기 불과 몇 시간 전.</p><p>장부의 주인, 그르누이 그 개자식은 끝내 로르를 향수로 만들었다.</p><button type="button" id="endR">이어서</button></div></div>
 <div id="epi" aria-live="polite"><div class="pimg" id="eA"></div><div class="pimg" id="eB"></div><div class="shade"></div><div class="bar"><div class="cap" id="epiCap"></div><button type="button" class="nx" aria-label="다음">▼</button></div><button type="button" class="skip" id="epiSkip">건너뛰기 ▸▸</button><div class="fin" id="epiFin"><button type="button" id="epiR">처음부터 다시</button></div></div>
 <div id="guide" role="dialog" aria-modal="true" aria-label="조작 안내"><svg id="gSvg"><defs><mask id="gM"><rect width="100%" height="100%" fill="white"/><g id="gMH"></g></mask></defs><rect width="100%" height="100%" fill="rgba(10,6,3,.6)" mask="url(#gM)"/></svg><div id="gMarks"></div><div id="gCard"><small id="gN"></small><h4 id="gH"></h4><p id="gP"></p><div id="gRow"><div><img src="img_k_wasd.png" alt="">이동</div><div><img src="img_k_mouse.png" alt="">시점 전환</div></div><button type="button" id="gGo">다음</button></div></div>
 <div id="fade" aria-hidden="true"></div><div class="veil" id="optV"><div id="opt" role="dialog" aria-modal="true" aria-labelledby="optH">
@@ -1063,12 +1063,12 @@ function showEnd2(){closeAll();S.overlay=true;setTimeout(()=>$("fade").classList
  setTimeout(()=>e.querySelector(".bottle").classList.add("on"),1400);const ps=e.querySelectorAll(".rec p");ps.forEach((p,i)=>setTimeout(()=>p.classList.add("on"),2600+i*1700));
  setTimeout(()=>$("endR").classList.add("on"),2600+ps.length*1700+600);}
 const EPI=[
- {img:"ep/1.png",lines:["장부의 주인은 소녀들을 죽이고, 그 몸에 밴 향을 모아 병에 담았다.","스물다섯 번째 병, 마지막 소녀의 향까지.","그리고 그 향들을 섞어 단 하나의 향수를 만들었다."]},
- {img:"ep/2.png",lines:["라 나풀의 여관 주인은 그 전날 밤 마구간에서 잔 사내를 기억했다.","그는 붙잡혔고, 처형의 날이 왔다.","리시 일행이 떠났던 그 광장에 처형대가 세워졌다.","사람들은 살인자가 죽는 것을 보러 그곳에 모였다.","그런데 그가 마차에서 내리자, 그 향수 냄새가 광장에 퍼졌다.","사람들은 분노를 잊고 무릎을 꿇었다.","그 향을 맡은 누구도 그를 미워할 수 없었다."]},
- {img:"ep/3.png",lines:["모두가 그를 사랑했지만, 그는 기뻐하지 않았다.","그는 태어날 때부터 자기 몸의 냄새가 없는 사람이었다.","사람들이 사랑한 것은 그가 아니라, 그가 소녀들에게서 훔친 향이었다."]},
- {img:"ep/4.png",lines:["마지막 소녀의 아버지가 단 위로 올라왔다.","딸을 죽인 남자를 벌하러 온 그는, 오히려 그를 끌어안고 용서를 빌었다.","그 품에서 나는 것은 딸의 향이었다."]},
- {img:"ep/5.png",lines:["그는 풀려났고, 몇 해 뒤 자신이 태어난 파리로 돌아갔다.","그는 남은 향수를 모두 머리 위로 쏟았다.","향에 취한 사람들이 몰려들었고, 그는 그들 속으로 사라졌다.","아침에는 빈 병 하나만 남았다."]},
- {img:"ep/6.png",lines:["나는 그녀가 남긴 흔적을 모았다.","그는 그녀에게서 향을 빼앗았다.","나는 단서를 모아 그녀의 초상을 완성했다.","그는 향을 모아 그녀의 향수를 완성했다.","그러나 둘 중 어디에도, 그녀는 없다."]}];
+ {img:"ep/1.png",lines:["그는 소녀들을 죽이고, 그 몸에 밴 향을 하나씩 병에 모았다.", "스물다섯 번째 병은 로르의 향이었다.", "그는 그 향들을 섞어 단 하나의 향수를 완성했다."]},
+ {img:"ep/2.png",lines:["여관 주인은 전날 밤 마구간에서 잔 사내를 기억했다.", "그르누이는 붙잡혔고, 그라스 광장에서 처형되기로 했다.", "리시 일행이 떠났던 바로 그 광장이었다.", "그날 광장은 그가 죽는 것을 보러 온 사람들로 가득했다.", "나도 그 속에 있었다.", "그가 마차에서 내리자, 그 향수 냄새가 광장에 퍼졌다.", "사람들은 분노를 잊고 그 앞에 무릎을 꿇었다."]},
+ {img:"ep/3.png",lines:["모두가 그를 사랑했지만, 그는 기쁘지 않았다.", "그는 태어날 때부터 자기 몸의 냄새가 없는 사람이었다.", "사람들이 사랑한 것은 그가 아니라, 그가 소녀들에게서 빼앗은 향이었다."]},
+ {img:"ep/4.png",lines:["그때 로르의 아버지가 처형대 위로 올라왔다.", "딸을 죽인 남자를 벌하러 온 아버지는, 오히려 그르누이를 끌어안고 용서를 빌었다.", "그 품에서 딸의 향이 났기 때문이다.", "아버지는 딸을 안고 있다고 믿었다."]},
+ {img:"ep/5.png",lines:["그르누이는 풀려났다.", "이듬해, 그는 자신이 태어난 파리로 돌아갔다.", "그는 남은 향수를 모두 머리 위로 쏟았다.", "향에 취한 사람들이 몰려들었고, 그는 그 속으로 사라졌다.", "아침에는 빈 병 하나만 남았다."]},
+ {img:"ep/6.png",lines:["그가 만든 향수에서는 그녀의 냄새가 났다.", "내가 만든 초상은 그녀를 닮았다.", "아버지가 그 향을 딸이라 믿었듯, 나도 이 초상을 그녀라 믿을 뻔했다.", "그러나 나는 끝내 그녀를 만나지 못했다."]}];
 let epI=-1,epL=0,epF=false,epDone=false;
 function epiEnd(){if(epDone)return;epDone=true;$("epiCap").innerHTML="";$("epiFin").classList.add("on");setTimeout(()=>$("epiR").focus(),2000);}
 function epiNext(){if(epDone)return;const P0=EPI[epI];
