@@ -473,6 +473,7 @@ body.clean #portrait .plb{display:none}
 .blank.wrongb{animation:sh .35s 3;border-bottom:2px solid #8a3a28!important}
 #epi.noBar .bar{opacity:0}
 #end .rec p{font-size:18px!important}
+#innRoom{position:fixed;inset:0;z-index:85;display:none;background:#0b0906;overflow:hidden;cursor:none}#innRoom.on{display:block}#innRoom .rm{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%);background:url(inn/3.png) center/100% 100% no-repeat;image-rendering:pixelated}#innRoom .hs{position:absolute}#innRoom .hs.last{z-index:0}#innRoom .hs:not(.last){z-index:1}#irCur{position:fixed;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#ddd6c7;box-shadow:0 0 0 1px #0b0906;pointer-events:none;z-index:3}#irLbl{position:fixed;transform:translateX(-50%);padding:4px 10px;font:600 14px "EB Garamond","Nanum Myeongjo",serif;color:#ddd6c7;background:rgba(11,9,6,.75);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;z-index:3}#irLbl.on{opacity:1}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -503,7 +504,7 @@ body.clean #portrait .plb{display:none}
 <img class="bottle" src="img_bottle.png" alt="향수병"><div class="rec"><h2>수사 기록 · 마지막 장</h2><p>내가 보고서의 마지막 칸을 채운 그날 밤,</p><p>로르를 찾아내기 불과 몇 시간 전.</p><p>장부의 주인, 그르누이 그 개자식은 끝내 로르를 향수로 만들었다.</p><button type="button" id="endR">이어서</button></div></div>
 <div id="epi" aria-live="polite"><div class="pimg" id="eA"></div><div class="pimg" id="eB"></div><div class="shade"></div><div class="bar"><div class="cap" id="epiCap"></div><button type="button" class="nx" aria-label="다음">▼</button></div><button type="button" class="skip" id="epiSkip">건너뛰기 ▸▸</button><div class="fin" id="epiFin"><button type="button" id="epiR">처음부터 다시</button></div></div>
 <div id="guide" role="dialog" aria-modal="true" aria-label="조작 안내"><svg id="gSvg"><defs><mask id="gM"><rect width="100%" height="100%" fill="white"/><g id="gMH"></g></mask></defs><rect width="100%" height="100%" fill="rgba(10,6,3,.6)" mask="url(#gM)"/></svg><div id="gMarks"></div><div id="gCard"><small id="gN"></small><h4 id="gH"></h4><p id="gP"></p><div id="gRow"><div><img src="img_k_wasd.png" alt="">이동</div><div><img src="img_k_mouse.png" alt="">시점 전환</div></div><button type="button" id="gGo">다음</button></div></div>
-<div id="fade" aria-hidden="true"></div><div class="veil" id="optV"><div id="opt" role="dialog" aria-modal="true" aria-labelledby="optH">
+<div id="innRoom"><div class="rm"></div><div id="irCur"></div><div id="irLbl"></div></div><div id="fade" aria-hidden="true"></div><div class="veil" id="optV"><div id="opt" role="dialog" aria-modal="true" aria-labelledby="optH">
 <h2 id="optH">옵션</h2><div class="cols"><div class="col">
 <section><h3>소리</h3>
 <label><span>배경 음악</span><input type="range" id="oMus" min="0" max="1" step="0.05"></label>
@@ -591,7 +592,7 @@ const PLACES = [
    { id:"m10", kind:"o", name:"버려진 손수레", p:[-0.08,0.86,1.25], r:0.4, t:"과일 장수가 두고 간 손수레가 길가에 비스듬히 서 있다. 바닥에 자두 몇 알이 짓눌려 있다. 누군가 서둘러 자리를 뜬 것 같다." },
  ]},
  { id:"exec", trails:[[[-34,1.2,-28.5],[-37,1.5,-31],[-39,1.7,-32]],[[-35,1.2,-22.5],[-38,1.3,-20],[-41,1.4,-18]]], deadEnds:[{p:[-41,-18],r:2,t:"마차 냄새뿐이다. 그녀의 향은 섞여 있지 않다."}], link:"e6", nar:"바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다. 여관 2층의 창문 하나가 조금 열려 있었다.", desc:"그라스 · 리시 일행이 떠난 아침의 광장", name:"그라스 광장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95], fence:[-33,-27,13], band:[0.2,1.8], col:{cell:.25,r:1,base:10,ref:665632}, reach:3.6,
-   line:["", "에 따르면 리시는 딸을 데리고 그르노블로 떠났다. 그러나 ", "", "은 북쪽 성문이 아니라 바다 쪽 길을 따라 이어졌다. 소문은 그르노블을 말하지만, 그녀의 향은 거짓말을 하지 않는다. 그 길 끝, 바닷가 마을 라 나풀의 여관으로 가야 한다."], ans:[["e9"], ["e6"]], need:["o", "s"],
+   line:["", "에 따르면 리시는 딸을 데리고 그르노블로 떠났다. 그러나 ", "", "은 북쪽 성문이 아니라 바다 쪽 길을 따라 이어졌다. 소문은 그르노블을 말하지만, 그녀의 향은 거짓말을 하지 않는다. 그 길 끝에 있는 ", "", "(으)로 가야 한다."], ans:[["e9"], ["e6"], ["@inn"]], need:["o", "s", "p"],
    clues:[
    { id:"e1", reach:14, kind:"o", hl:0, name:"닫힌 2층 덧창", p:[-43.38,4.39,-20.35], r:1.2, t:"광장을 내려다보는 큰 저택의 2층 덧창이 모두 닫혀 있다. 사람들은 그 집이 이 도시에서 가장 부유한 제2집정관 리시의 집이라고 했다. 어제까지 그 창가에 붉은 머리의 딸이 서 있곤 했다." },
    { id:"e2", kind:"o", name:"새로 난 바퀴 자국", p:[-30.36,0.56,-31.12], r:0.6, t:"광장 바닥에 마차 바퀴 자국이 새로 나 있다. 새벽에 여러 대의 마차가 짐을 싣고 이 광장을 지나갔다." },
@@ -823,6 +824,7 @@ const trailMat=new THREE.ShaderMaterial({transparent:true,depthTest:false,
 let trail=null,amb=null;const ambMat=new THREE.ShaderMaterial({transparent:true,depthTest:false,uniforms:{time:{value:0},alpha:{value:0},px:{value:3}},
  vertexShader:`attribute vec3 seed;uniform float time,px;varying float a;varying float sd;void main(){vec3 p=position+vec3(sin(time*.5+seed.x*9.)*.012,sin(time*.6+seed.y*7.)*.012,cos(time*.4+seed.z*8.)*.012);a=.75+.25*sin(time*1.3+seed.z*20.);sd=seed.y*.5;vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=px*1.1*clamp(1.6/max(-mv.z,.3),.6,2.2);gl_Position=projectionMatrix*mv;}`,
  fragmentShader:`uniform float alpha;varying float a;varying float sd;void main(){if(a*alpha<sd+.05)discard;gl_FragColor=vec4(.95,.92,.85,1.);}`});
+const INNP={id:"inn",name:"라 나풀 여관",desc:"바닷가 마을 라 나풀 · 바다 쪽 길 끝의 여관"};function PLX(){return PLACES.concat([INNP]);}
 function bodySDF(u,v){const cap=(ax,ay,bx,by,r)=>{const px=u-ax,py=v-ay,dx=bx-ax,dy=by-ay,h=Math.max(0,Math.min(1,(px*dx+py*dy)/(dx*dx+dy*dy)));return Math.hypot(px-dx*h,py-dy*h)-r;};
  return Math.min(Math.hypot(u+.98,v+.02)-.12,cap(-.84,0,-.78,0,.045),cap(-.72,0,-.2,0,.16),cap(-.2,0,-.05,0,.13),cap(-.66,.15,-1.0,.42,.045),cap(-1.0,.42,-1.2,.62,.04),cap(-.66,-.15,-.38,-.42,.045),cap(-.38,-.42,-.12,-.6,.04),cap(-.02,.08,.45,.2,.07),cap(.45,.2,.86,.34,.055),cap(-.02,-.08,.45,-.16,.07),cap(.45,-.16,.88,-.2,.055));}
 function buildAmb(P){if(amb){dotScene.remove(amb);amb.geometry.dispose();amb=null;}const A=P.amb;if(!A)return;
@@ -1005,12 +1007,12 @@ function renderReport(){
  if(S.tab==null||(S.tab!=="go"&&!S.open[S.tab]))S.tab=S.open[S.place]?S.place:S.open.findIndex(Boolean);
  PLACES.forEach((P,pi)=>{if(!S.open[pi]||S.tab!==pi)return;const got=P.clues.filter(c=>S.found[c.id]);
   R+=`<div class="pl"><h3>${esc(P.name)} <small class="typed">${pi===S.place?"지금 여기 · ":`<button type="button" class="goto" data-go="${pi}">이곳으로 이동 →</button> · `}${got.length} / ${P.clues.length}</small></h3><div class="line ${S.done[P.id]?"done":""}">`;
-  let b=0;for(const part of P.line){if(part===""){const key=P.id+":"+b,cid=S.fill[key],c=cid&&(cid[0]==="@"?{name:PLACES.find(x=>"@"+x.id===cid).name}:P.clues.find(x=>x.id===cid));
+  let b=0;for(const part of P.line){if(part===""){const key=P.id+":"+b,cid=S.fill[key],c=cid&&(cid[0]==="@"?{name:PLX().find(x=>"@"+x.id===cid).name}:P.clues.find(x=>x.id===cid));
      const can=!c&&selK&&selK===P.need[b]&&!S.done[P.id];R+=`<span class="blank ${c?"":"empty"} ${can?"can":""}" data-k="${key}" data-need="${P.need[b]}" role="button" tabindex="0">${c?esc(c.name):{o:"물건",s:"향",p:"장소"}[P.need[b]]}</span>`;b++;}
    else R+=esc(part);}
   const allFilled=P.ans.every((a,k)=>S.fill[P.id+":"+k]);
   R+=`</div>`+(S.done[P.id]?`<div class="okd typed">확인됨</div>`:(allFilled?`<button type="button" class="okb" data-ok="${pi}">이대로 확인</button>`:`<div class="okh">빈칸을 모두 채우면 확인할 수 있다</div>`));
-  if(P.need.includes("p")&&!S.done[P.id])R+=`<div class="slips">`+PLACES.filter(x=>x.id!==P.id).map(x=>{const id="@"+x.id;return `<button type="button" class="slip place ${S.sel===id?"sel":""} ${Object.values(S.fill).includes(id)?"used":""}" draggable="true" data-id="${id}" title="${esc(x.desc)}"><i>장소</i>${esc(x.name)}</button>`;}).join("")+`</div>`;
+  if(P.need.includes("p")&&!S.done[P.id])R+=`<div class="slips">`+PLX().filter(x=>x.id!==P.id).map(x=>{const id="@"+x.id;return `<button type="button" class="slip place ${S.sel===id?"sel":""} ${Object.values(S.fill).includes(id)?"used":""}" draggable="true" data-id="${id}" title="${esc(x.desc)}"><i>장소</i>${esc(x.name)}</button>`;}).join("")+`</div>`;
   R+=`<div class="slips">`+(got.length?got.map(c=>{const used=Object.values(S.fill).includes(c.id);
     return `<button type="button" class="slip ${c.kind==="s"?"scent":""} ${used?"used":""} ${S.sel===c.id?"sel":""}" draggable="true" data-id="${c.id}"><i>${c.kind==="s"?"향":"물건"}</i>${esc(c.name)}</button>`;}).join(""):`<span class="none">아직 찾은 것 없음</span>`)+`</div></div>`;});
  if(S.tab==="go")R=`<div class="pl"><h3>다른 곳으로</h3><div class="travel">`+PLACES.map((P,i)=>S.open[i]?`<button type="button" class="btn" data-go="${i}" aria-current="${i===S.place}">${esc(P.name)}</button>`:"").join("")+`</div></div>`;
@@ -1087,10 +1089,17 @@ drawBook();progress();{const m=location.search.match(/[?&]go=([a-z0-9]+)(?:-(\d)
 /* ---------- 엔딩: 단서를 모두 모으면 ---------- */
 let ended=false;
 function showEnd(){if(ended)return;ended=true;SFX.end();S.overlay=true;exitLock();$("fade").classList.add("on");setTimeout(innStart,2400);}
-const INN=[{img:"inn/1.png",lines:["바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다."]},{img:"inn/2.png",lines:["여관 2층의 창문 하나가 조금 열려 있었다."]},{img:"inn/3.png",lines:["베개 위에 붉은 머리카락 한 가닥이 남아 있었다."]}];
+const INN=[{img:"inn/1.png",lines:["바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다.","여관 2층의 창문 하나가 조금 열려 있었다.","나는 계단을 올라 그 방의 문을 열었다."]}];
+const ROOM=[{id:"win",name:"열린 창문",b:[22,0,21,35],t:"창문이 조금 열려 있다. 바깥 벽에는 사다리를 걸쳐 둔 자국이 남아 있다."},{id:"sill",name:"창틀의 발자국",b:[22,35,21,7],t:"창틀에 흙 묻은 발자국이 찍혀 있다. 누군가 밤사이 이 창으로 들어왔다가 다시 나갔다."},{id:"hair",name:"베개 위의 머리카락",b:[61,38,22,13],t:"베개 위에 붉은 머리카락 한 가닥이 남아 있었다."},{id:"bed",name:"빈 침대",b:[42,51,42,38],last:1,t:"침대는 비어 있었다."}];
+function innRoom(){const R=$("innRoom");R.classList.add("on");setTimeout(()=>$("fade").classList.remove("on"),300);const got={};const lb=$("irLbl"),cur=$("irCur");
+ const box=R.querySelector(".rm");box.innerHTML="";ROOM.forEach(h=>{const d=document.createElement("div");d.className="hs"+(h.last?" last":"");d.style.cssText=`left:${h.b[0]}%;top:${h.b[1]}%;width:${h.b[2]}%;height:${h.b[3]}%`;d.dataset.id=h.id;box.appendChild(d);
+  d.addEventListener("mouseenter",()=>{if(h.last&&Object.keys(got).length<3)return;lb.textContent=h.name+(got[h.id]?"":" · 살펴보기 ")+"";lb.classList.add("on");});d.addEventListener("mouseleave",()=>lb.classList.remove("on"));
+  d.addEventListener("click",e=>{if($("nar").classList.contains("on"))return;if(h.last&&Object.keys(got).length<3)return;if(got[h.id])return;got[h.id]=1;SFX.clue("o",true);lb.classList.remove("on");
+   if(h.last){narrate(h.t,"");narDone=()=>{$("fade").classList.add("on");setTimeout(()=>{R.classList.remove("on");showEnd2();},2400);};}else{narrate(h.t,"");if(Object.keys(got).length===3)narDone=()=>toast("이제 침대 쪽을 살펴보자.",3500);}});});
+ R.onmousemove=e=>{cur.style.left=e.clientX+"px";cur.style.top=e.clientY+"px";lb.style.left=e.clientX+"px";lb.style.top=(e.clientY+22)+"px";};}
 let epList=null,epAfter=null;
 function innStart(){closeAll();S.overlay=true;epList=INN;epI=-1;epL=0;epDone=false;$("epiCap").innerHTML="";$("epiSkip").style.display="none";$("epi").classList.add("on");setTimeout(()=>$("fade").classList.remove("on"),300);
- epAfter=()=>{$("fade").classList.add("on");setTimeout(()=>{$("epi").classList.remove("on");$("eA").classList.remove("on");$("eB").classList.remove("on");$("epiCap").innerHTML="";epList=null;epI=-1;epL=0;$("epiSkip").style.display="";showEnd2();},2000);};epiNext();}
+ epAfter=()=>{$("fade").classList.add("on");setTimeout(()=>{$("epi").classList.remove("on");$("eA").classList.remove("on");$("eB").classList.remove("on");$("epiCap").innerHTML="";epList=null;epI=-1;epL=0;$("epiSkip").style.display="";innRoom();},2000);};epiNext();}
 function showEnd2(){closeAll();S.overlay=true;setTimeout(()=>$("fade").classList.remove("on"),500);
  const e=$("end");e.classList.add("on");drawPortrait($("endC"),1);requestAnimationFrame(()=>e.classList.add("show"));
  setTimeout(()=>e.querySelector(".bottle").classList.add("on"),1400);const ps=e.querySelectorAll(".rec p");ps.forEach((p,i)=>setTimeout(()=>p.classList.add("on"),2600+i*1700));
