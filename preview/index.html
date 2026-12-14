@@ -474,6 +474,17 @@ body.clean #portrait .plb{display:none}
 #epi.noBar .bar{opacity:0}
 #end .rec p{font-size:18px!important}
 #innRoom{position:fixed;inset:0;z-index:85;display:none;background:#0b0906;overflow:hidden;cursor:none}#innRoom.on{display:block}#innRoom .rm{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%);background:url(inn/3.png) center/100% 100% no-repeat;image-rendering:pixelated}#innRoom .hs{position:absolute}#innRoom .hs.last{z-index:0}#innRoom .hs:not(.last){z-index:1}#irCur{position:fixed;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#ddd6c7;box-shadow:0 0 0 1px #0b0906;pointer-events:none;z-index:3}#irLbl{position:fixed;transform:translateX(-50%);padding:4px 10px;font:600 14px "EB Garamond","Nanum Myeongjo",serif;color:#ddd6c7;background:rgba(11,9,6,.75);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;z-index:3}#irLbl.on{opacity:1}
+#innRoom svg.hair{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#innRoom svg.hair path{stroke-width:1.6px}
+#innRoom .mk{position:absolute;width:0;height:0;pointer-events:none;transition:opacity 1s}
+#innRoom .mk.wait,#innRoom .mk.gone{opacity:0}
+#innRoom .mk i{position:absolute;width:4px;height:4px;margin:-2px;box-shadow:0 0 3px rgba(221,214,199,.6);background:#ddd6c7;border-radius:50%;opacity:0;animation:irDot 2.4s ease-in-out infinite}
+@keyframes irDot{0%,100%{opacity:0;transform:translateY(2px)}45%{opacity:.85}70%{opacity:.4;transform:translateY(-6px)}}
+#end figure.bw{margin:0;align-self:center;margin-top:min(14vh,120px);display:flex;flex-direction:column;align-items:center}
+#end figure.bw .bottle{margin:0}
+#end .lab{margin:10px 0 0;font:600 14px "EB Garamond","Nanum Myeongjo",serif;color:#ddd6c7;white-space:nowrap;text-align:center;opacity:0;transition:opacity 2.4s}
+#end .ph .lab{position:absolute;left:0;right:0;top:100%;margin-top:14px;transform:rotate(2deg)}
+#end .lab.on{opacity:.85}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -500,8 +511,8 @@ body.clean #portrait .plb{display:none}
 <button type="button" id="wGo">확인</button></div></div>
 <div id="intro" role="dialog" aria-modal="true" aria-label="향의 장부"><div class="cover"><button type="button" id="inGo">시작하기</button><button type="button" class="optOpen" id="inOpt">옵션</button></div></div>
 <div id="pro" aria-live="polite"><div class="stage"><div class="pimg" id="pA"></div><div class="pimg" id="pB"></div></div><div class="bar"><div class="cap" id="proCap"></div><button type="button" class="nx" id="proNx" aria-label="다음">▼</button></div><button type="button" class="skip" id="proSkip">건너뛰기 ▸▸</button></div>
-<div id="end" role="dialog" aria-modal="true" aria-label="수사 기록"><div class="ph"><canvas id="endC"></canvas><div class="cap"><span>No. 25</span><b>100%</b></div></div>
-<img class="bottle" src="img_bottle.png" alt="향수병"><div class="rec"><h2>수사 기록 · 마지막 장</h2><p>내가 보고서의 마지막 칸을 채운 그날 밤,</p><p>로르를 찾아내기 불과 몇 시간 전.</p><p>장부의 주인, 그르누이 그 개자식은 끝내 로르를 향수로 만들었다.</p><button type="button" id="endR">이어서</button></div></div>
+<div id="end" role="dialog" aria-modal="true" aria-label="수사 기록"><div class="ph"><canvas id="endC"></canvas><div class="cap"><span>No. 25</span><b>100%</b></div><p class="lab">내가 단서를 모아 그린 그녀</p></div>
+<figure class="bw"><img class="bottle" src="img_bottle.png" alt="향수병"><p class="lab">그가 향을 모아 만든 그녀</p></figure><div class="rec"><h2>수사 기록 · 마지막 장</h2><p>내가 보고서의 마지막 칸을 채운 그날 밤,</p><p>로르를 찾아내기 불과 몇 시간 전.</p><p>장부의 주인, 그르누이 그 개자식은 끝내 로르를 향수로 만들었다.</p><button type="button" id="endR">이어서</button></div></div>
 <div id="epi" aria-live="polite"><div class="pimg" id="eA"></div><div class="pimg" id="eB"></div><div class="shade"></div><div class="bar"><div class="cap" id="epiCap"></div><button type="button" class="nx" aria-label="다음">▼</button></div><button type="button" class="skip" id="epiSkip">건너뛰기 ▸▸</button><div class="fin" id="epiFin"><button type="button" id="epiR">처음부터 다시</button></div></div>
 <div id="guide" role="dialog" aria-modal="true" aria-label="조작 안내"><svg id="gSvg"><defs><mask id="gM"><rect width="100%" height="100%" fill="white"/><g id="gMH"></g></mask></defs><rect width="100%" height="100%" fill="rgba(10,6,3,.6)" mask="url(#gM)"/></svg><div id="gMarks"></div><div id="gCard"><small id="gN"></small><h4 id="gH"></h4><p id="gP"></p><div id="gRow"><div><img src="img_k_wasd.png" alt="">이동</div><div><img src="img_k_mouse.png" alt="">시점 전환</div></div><button type="button" id="gGo">다음</button></div></div>
 <div id="innRoom"><div class="rm"></div><div id="irCur"></div><div id="irLbl"></div></div><div id="fade" aria-hidden="true"></div><div class="veil" id="optV"><div id="opt" role="dialog" aria-modal="true" aria-labelledby="optH">
@@ -840,8 +851,9 @@ function buildTrail(P){if(trail){dotScene.remove(trail);trail.geometry.dispose()
  const st=[P.start[0]-Math.sin(P.yaw)*1.2,1.1,P.start[2]-Math.cos(P.yaw)*1.2];
  const paths=P.trails?P.trails.map(t=>[st,...t]):[[st,L.p]];const pos=[],us=[],sd=[];
  for(const pts of paths){let curve;if(pts.length===2){const a=new THREE.Vector3(...pts[0]),b=new THREE.Vector3(...pts[1]),mid=a.clone().lerp(b,.5);mid.y+=.6;curve=new THREE.QuadraticBezierCurve3(a,mid,b);}else curve=new THREE.CatmullRomCurve3(pts.map(q=>new THREE.Vector3(...q)));
-  const len=curve.getLength(),N=Math.round((P.trails?700:320)*Math.max(1,len/5));
-  for(let i=0;i<N;i++){const u=Math.random(),q=curve.getPoint(u),r=.42*(1-u*.4);
+  if(P.trails){const L0=curve.getLength(),ph=Math.random()*6,W=[];for(let k=0;k<=28;k++){const u=k/28,q=curve.getPoint(u),t=curve.getTangent(u),sd=new THREE.Vector3(-t.z,0,t.x).normalize(),a=Math.min(1,u*4)*(.55+.35*Math.sin(u*2.3+ph));q.addScaledVector(sd,Math.sin(u*L0*.55+ph)*a*1.1);q.y+=Math.sin(u*L0*.8+ph*2)*.18;W.push(q);}curve=new THREE.CatmullRomCurve3(W);}
+  const len=curve.getLength(),N=Math.round((P.trails?900:320)*Math.max(1,len/5));
+  for(let i=0;i<N;i++){const u=Math.random(),q=curve.getPoint(u),r=P.trails?.7+1.1*u:.42*(1-u*.4);
    pos.push(q.x+(Math.random()-.5)*r,q.y+(Math.random()-.5)*r,q.z+(Math.random()-.5)*r);us.push(u*Math.max(1,len/5));sd.push(Math.random(),Math.random(),Math.random());}}
  const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setAttribute("u",new THREE.Float32BufferAttribute(us,1));g.setAttribute("seed",new THREE.Float32BufferAttribute(sd,3));
  trail=new THREE.Points(g,trailMat);trail.frustumCulled=false;dotScene.add(trail);}
@@ -1090,11 +1102,11 @@ drawBook();progress();{const m=location.search.match(/[?&]go=([a-z0-9]+)(?:-(\d)
 let ended=false;
 function showEnd(){if(ended)return;ended=true;SFX.end();S.overlay=true;exitLock();$("fade").classList.add("on");setTimeout(innStart,2400);}
 const INN=[{img:"inn/1.png",lines:["바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다.","여관 2층의 창문 하나가 조금 열려 있었다.","나는 계단을 올라 그 방의 문을 열었다."]}];
-const ROOM=[{id:"win",name:"열린 창문",b:[22,0,21,35],t:"창문이 조금 열려 있다. 바깥 벽에는 사다리를 걸쳐 둔 자국이 남아 있다."},{id:"sill",name:"창틀의 발자국",b:[22,35,21,7],t:"창틀에 흙 묻은 발자국이 찍혀 있다. 누군가 밤사이 이 창으로 들어왔다가 다시 나갔다."},{id:"hair",name:"베개 위의 머리카락",b:[61,38,22,13],t:"베개 위에 붉은 머리카락 한 가닥이 남아 있었다."},{id:"bed",name:"빈 침대",b:[42,51,42,38],last:1,t:"침대는 비어 있었다."}];
+const ROOM=[{id:"win",name:"열린 창문",b:[22,0,21,35],m:[33,17],t:"창문이 조금 열려 있다. 바깥 벽에는 사다리를 걸쳐 둔 자국이 남아 있다."},{id:"sill",name:"창틀의 발자국",b:[22,35,21,7],m:[30,38.5],t:"창틀에 흙 묻은 발자국이 찍혀 있다. 누군가 밤사이 이 창으로 들어왔다가 다시 나갔다."},{id:"hair",name:"베개 위의 머리카락",b:[61,38,22,13],m:[69,46.5],t:"베개 위에 붉은 머리카락 한 가닥이 남아 있었다."},{id:"bed",name:"빈 침대",b:[42,51,42,38],m:[62,66],last:1,t:"침대는 비어 있었다."}];
 function innRoom(){const R=$("innRoom");R.classList.add("on");setTimeout(()=>$("fade").classList.remove("on"),300);const got={};const lb=$("irLbl"),cur=$("irCur");
- const box=R.querySelector(".rm");box.innerHTML="";ROOM.forEach(h=>{const d=document.createElement("div");d.className="hs"+(h.last?" last":"");d.style.cssText=`left:${h.b[0]}%;top:${h.b[1]}%;width:${h.b[2]}%;height:${h.b[3]}%`;d.dataset.id=h.id;box.appendChild(d);
+ const box=R.querySelector(".rm");box.innerHTML='<svg class="hair" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M66.4 46.6 C67.2 45.4 67.9 47.4 68.8 46.2 S70.1 45.6 70.6 46.9 S71.6 47.6 72.2 46.8" fill="none" stroke="#a8392a" stroke-width=".32" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';const mk={};ROOM.forEach(h=>{const m=document.createElement("div");m.className="mk"+(h.last?" wait":"");m.style.left=h.m[0]+"%";m.style.top=h.m[1]+"%";for(let i=0;i<22;i++){const o=document.createElement("i");const a=Math.random()*6.28,r=Math.random()**.7*26;o.style.cssText=`left:${Math.cos(a)*r}px;top:${Math.sin(a)*r*.7}px;animation-delay:${(Math.random()*2.4).toFixed(2)}s`;m.appendChild(o);}box.appendChild(m);mk[h.id]=m;const d=document.createElement("div");d.className="hs"+(h.last?" last":"");d.style.cssText=`left:${h.b[0]}%;top:${h.b[1]}%;width:${h.b[2]}%;height:${h.b[3]}%`;d.dataset.id=h.id;box.appendChild(d);
   d.addEventListener("mouseenter",()=>{if(h.last&&Object.keys(got).length<3)return;lb.textContent=h.name+(got[h.id]?"":" · 살펴보기 ")+"";lb.classList.add("on");});d.addEventListener("mouseleave",()=>lb.classList.remove("on"));
-  d.addEventListener("click",e=>{if($("nar").classList.contains("on"))return;if(h.last&&Object.keys(got).length<3)return;if(got[h.id])return;got[h.id]=1;SFX.clue("o",true);lb.classList.remove("on");
+  d.addEventListener("click",e=>{if($("nar").classList.contains("on"))return;if(h.last&&Object.keys(got).length<3)return;if(got[h.id])return;got[h.id]=1;mk[h.id].classList.add("gone");if(Object.keys(got).length===3)mk.bed.classList.remove("wait");SFX.clue("o",true);lb.classList.remove("on");
    if(h.last){narrate(h.t,"");narDone=()=>{$("fade").classList.add("on");setTimeout(()=>{R.classList.remove("on");showEnd2();},2400);};}else{narrate(h.t,"");if(Object.keys(got).length===3)narDone=()=>toast("이제 침대 쪽을 살펴보자.",3500);}});});
  R.onmousemove=e=>{cur.style.left=e.clientX+"px";cur.style.top=e.clientY+"px";lb.style.left=e.clientX+"px";lb.style.top=(e.clientY+22)+"px";};}
 let epList=null,epAfter=null;
@@ -1102,7 +1114,7 @@ function innStart(){closeAll();S.overlay=true;epList=INN;epI=-1;epL=0;epDone=fal
  epAfter=()=>{$("fade").classList.add("on");setTimeout(()=>{$("epi").classList.remove("on");$("eA").classList.remove("on");$("eB").classList.remove("on");$("epiCap").innerHTML="";epList=null;epI=-1;epL=0;$("epiSkip").style.display="";innRoom();},2000);};epiNext();}
 function showEnd2(){closeAll();S.overlay=true;setTimeout(()=>$("fade").classList.remove("on"),500);
  const e=$("end");e.classList.add("on");drawPortrait($("endC"),1);requestAnimationFrame(()=>e.classList.add("show"));
- setTimeout(()=>e.querySelector(".bottle").classList.add("on"),1400);const ps=e.querySelectorAll(".rec p");ps.forEach((p,i)=>setTimeout(()=>p.classList.add("on"),2600+i*1700));
+ setTimeout(()=>{e.querySelector(".bottle").classList.add("on");e.querySelectorAll(".lab").forEach(l=>l.classList.add("on"));},1400);const ps=e.querySelectorAll(".rec p");ps.forEach((p,i)=>setTimeout(()=>p.classList.add("on"),2600+i*1700));
  setTimeout(()=>$("endR").classList.add("on"),2600+ps.length*1700+600);}
 const EPI=[
  {img:"ep/1.png",lines:["그는 소녀들을 죽이고, 그 몸에 밴 향을 하나씩 병에 모았다.", "스물다섯 번째 병은 로르의 향이었다.", "그는 그 향들을 섞어 단 하나의 향수를 완성했다."]},
@@ -1118,8 +1130,8 @@ function epiNext(){if(epDone)return;const EL=epList||EPI,P0=EL[epI];
  epI++;if(epI>=EL.length){if(epAfter){const f=epAfter;epAfter=null;epDone=true;f();return;}epiEnd();return;}
  epF=!epF;const on=$(epF?"eA":"eB"),off=$(epF?"eB":"eA");$("epi").classList.toggle("noBar",!EL[epI].lines.join(""));on.style.backgroundImage=`url(${EL[epI].img})`;on.classList.remove("on");void on.offsetWidth;on.classList.add("on");off.classList.remove("on");
  $("epiCap").innerHTML="";epL=0;setTimeout(()=>{if(epL===0)epiNext();},1100);}
-function epiStart(){epDone=false;epList=null;epI=-1;epL=0;$("end").classList.remove("on","show");$("epi").classList.add("on");epiNext();}
-function shatter(done){const C=$("endC"),R=C.getBoundingClientRect(),B=document.querySelector("#end .bottle"),BR=B.getBoundingClientRect();
+function epiStart(){epDone=false;epList=null;epI=-1;epL=0;$("end").classList.remove("on","show");$("epi").classList.add("on");setTimeout(()=>$("fade").classList.remove("on"),400);epiNext();}
+function shatter(done){document.querySelectorAll("#end .lab").forEach(l=>l.classList.remove("on"));const C=$("endC"),R=C.getBoundingClientRect(),B=document.querySelector("#end .bottle"),BR=B.getBoundingClientRect();
  const cv=document.createElement("canvas"),dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cv.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:200";document.body.appendChild(cv);
  const g=cv.getContext("2d");g.scale(dpr,dpr);
  const names=PLACES.flatMap(P=>P.clues.filter(c=>S.found[c.id]).map(c=>c.name)).join("").replace(/\s/g,"")||"향의장부";let ni=0;
@@ -1140,7 +1152,7 @@ function shatter(done){const C=$("endC"),R=C.getBoundingClientRect(),B=document.
    if(a<=0)continue;alive++;g.globalAlpha=a;g.fillStyle=q.c;
    if(q.l&&t>q.t){g.font=`700 ${Math.max(9,q.s*3)}px "Nanum Myeongjo",serif`;g.fillText(q.l,x,y);}else g.fillRect(x,y,q.s+.3,q.s+.3);}
   g.globalAlpha=1;if(alive&&t<9000)requestAnimationFrame(f);else{cv.remove();C.style.visibility="";B.style.visibility="";done();}
-  if(t>4800&&!q5){q5=1;$("end").classList.remove("show");}
+  if(t>4800&&!q5){q5=1;$("fade").classList.add("on");setTimeout(()=>$("end").classList.remove("show"),2000);}
  })(T0);}
 $("endR").addEventListener("click",()=>{$("endR").disabled=true;$("endR").classList.remove("on");shatter(epiStart);});
 $("epi").addEventListener("click",e=>{if(e.target.id==="epiR"){location.reload();return;}if(e.target.id==="epiSkip"){e.stopPropagation();epiEnd();return;}if(e.target.closest(".bar"))epiNext();});
