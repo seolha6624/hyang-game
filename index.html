@@ -553,7 +553,7 @@ const PLACES = [
    { id:"l11", kind:"o", name:"맞춤 옷 한 벌", p:[2.77,0.9,3.4], r:.45, t:"새것에 가까운 신사 옷이다. 흰 비단 셔츠, 청색 재킷과 바지, 우단 조끼, 비단 양말. 의자 밑에 붉은 굽 구두가 있다." },
    { id:"l14", kind:"s", name:"옷에 남은 냄새", p:[2.77,0.9,3.4], r:.45, t:"새 옷감, 벨벳, 구두 밑창의 아교, 싸구려 향수 냄새가 난다. 입었던 사람의 몸 냄새는 나지 않는다. 주머니에 실험 기록 한 장이 접혀 있다. \"이 사내의 몸에서는 아무 냄새도 나지 않는다. 칠 년 동안 플롱 뒤 캉탈 산속의 굴에서 홀로 살다 내려왔다고 한다.\"" }
  ]},
- { id:"cave", desc:"플롱 뒤 캉탈 · 사람이 닿지 않는 산속의 굴", link:"c7", nar:"산에 들어가기 전, 그는 파리의 한 향수 가게에서 향 만드는 법을 배웠다.", name:"플롱 뒤 캉탈 동굴", file:"/_blob/d23e0418057046bbe2de045f5c5079df", local:"spz/cave.zip", start:[3.9,1.1,3.0], yaw:0, fence:[4.0,2.5,1.3], spd:.6, tone:[0.10,0.95],
+ { id:"cave", desc:"플롱 뒤 캉탈 · 사람이 닿지 않는 산속의 굴", link:"c7", nar:"산에 들어가기 전, 그는 파리의 한 향수 가게에서 향 만드는 법을 배웠다.", name:"플롱 뒤 캉탈 동굴", file:"/_blob/d23e0418057046bbe2de045f5c5079df", local:"spz/cave.zip", start:[3.9,0.95,3.0], yaw:0, fence:[4.0,2.5,1.3], spd:.6, tone:[0.10,0.95],
    line:["", "에 남은 자국을 보면, 장부의 주인은 몇 해 동안 이곳에서 홀로 지냈다. 그런데 그가 누웠던 곳은 ", "", "였다. 이 굴에 오기 전에 그는 ", "", "에서 일했다."], ans:[["c2"],["c5"],["@baldini"]], need:["o","s","p"],
    clues:[
    { id:"c1", kind:"o", name:"젖은 바위벽", p:[4.7,0.9,3.0], r:0.4, t:"바위를 타고 물이 가늘게 흘러내린다. 아래쪽 돌은 반들반들하게 닳아 있다. 누군가 오랫동안 이곳에 입을 대고 물을 받아 마신 자국이다." },
@@ -582,10 +582,10 @@ const PLACES = [
    clues:[
    { id:"m1", kind:"o", name:"빈 거리", p:[-4.21,0.4,-5.49], r:0.6, t:"길에는 인적이 없고 건물들은 텅 비어 조용하다. 사람들은 모두 저 아래 강가에 나가 불꽃놀이를 보고 있다." },
    { id:"m3", kind:"o", name:"뒤뜰로 가는 통로", p:[-0.12,1.85,-5.74], r:0.6, t:"야트막한 통로가 뒤뜰로 이어진다." },
-   { id:"m4", kind:"o", name:"나무 지붕", p:[1.74,2.33,-2.05], r:0.5, t:"담 위로 나무 지붕이 비스듬히 덮여 있다." },
+   { id:"m4", kind:"o", name:"나무 지붕", p:[1.74,2.33,-2.05], r:0.9, reach:6, t:"담 위로 나무 지붕이 비스듬히 덮여 있다." },
    { id:"m6", kind:"s", name:"뒤뜰에서 흘러나온 향", p:[-0.1,1.5,-5.2], r:0.5, t:"뒤뜰 너머에서 한 줄기 향이 흘러나온다. 여러 냄새가 하나로 녹아, 마치 누군가 만든 향수처럼 골목에 퍼진다." },
    { id:"m7", kind:"s", name:"자두 냄새", p:[0.45,1.1,-5.6], r:0.7, t:"통 속에 씨를 발라낸 자두가 담겨 있다. 누군가 이곳에서 자두 꼭지를 자르고 있었다. 달고 시큼한 냄새가 아직 남아 있다." },
-   { id:"m8", kind:"s", name:"꺼진 촛불 냄새", p:[-0.55,1.7,-5.95], r:0.4, t:"창가에 꺼진 초 하나가 있다. 누군가 이 방을 나서기 전에 불을 끈 것이다. 심지에서 아직 탄내가 난다." },
+   { id:"m8", kind:"s", name:"꺼진 촛불 냄새", p:[-3.0,1.6,-7.6], r:0.4, t:"창가에 꺼진 초 하나가 있다. 누군가 이 방을 나서기 전에 불을 끈 것이다. 심지에서 아직 탄내가 난다." },
    { id:"m9", kind:"s", name:"문틀에 남은 향", p:[2.6,1.6,-3.5], r:0.4, t:"골목 끝 낡은 문틀에 아주 희미한 향이 남아 있다. 그라스에서 죽은 소녀들에게서 맡았다는 향과 결이 같다. 이 향을 지닌 누군가가 그라스에 아직 살아 있을지도 모른다." },
    { id:"m10", kind:"o", name:"버려진 손수레", p:[-0.08,0.86,1.25], r:0.4, t:"과일 장수가 두고 간 손수레가 길가에 비스듬히 서 있다. 바닥에 자두 몇 알이 짓눌려 있다. 누군가 서둘러 자리를 뜬 것 같다." },
  ]},
@@ -1053,7 +1053,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.e
    if(inside||!blocked(px+dx,pz+dz)){camera.position.x+=dx;camera.position.z+=dz;stepAcc+=Math.hypot(dx,dz)/(S.spd||1);if(stepAcc>.62){stepAcc=0;SFX.step(PLACES[S.place].id);}}
    else if(!blocked(px+dx,pz)){camera.position.x+=dx;}else if(!blocked(px,pz+dz)){camera.position.z+=dz;}}
   if(bounds){camera.position.x=Math.max(bounds.x0+.3,Math.min(bounds.x1-.3,camera.position.x));camera.position.z=Math.max(bounds.z0+.3,Math.min(bounds.z1-.3,camera.position.z));}
-  camera.position.y=EYE;}
+  {const FP=floorOf(PLACES[S.place]);camera.position.y=(FP.start||PLACES[S.place].start||[0,EYE])[1];}}
  if((hoverT+=dt)>.12){hoverT=0;const h=!S.overlay&&(locked()?hit(innerWidth/2,innerHeight/2):hit(mouse.x,mouse.y));
   canvas.classList.toggle("hot",!!h&&!locked());$("cross").classList.toggle("hot",!!h);const A=$("aim");if(h){A.innerHTML=h.stairGo?esc(h.msg)+" <kbd>클릭</kbd>":(S.found[h.id]?esc(h.name)+" · 다시 보기 <kbd>클릭</kbd>":(esc(h.name)+" · "+(h.kind==="s"?"향을 맡아 보기":"살펴보기"))+" <kbd>클릭</kbd>");A.classList.add("on");}else A.classList.remove("on");}
  dimT+=((S.up?1:0)-dimT)*Math.min(1,dt*5);post.uniforms.dim.value=dimT;{const ov=document.querySelector("#repV.on,#noteV.on,#nar.on,#optV.on")?1:0;shT+=(ov-shT)*Math.min(1,dt*6);post.uniforms.shade.value=shT;}dotMat.uniforms.alpha.value=dimT;dotMat.uniforms.time.value=t;trailMat.uniforms.alpha.value=S.found[(PLACES[S.place]||{}).link]?0:dimT;trailMat.uniforms.time.value=t;
