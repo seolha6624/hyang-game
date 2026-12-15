@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><base href="../">
 <meta charset="utf-8">
-<meta name="viewport" id="vpm" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><script>(function(){if(!(/[?&]mobile/.test(location.search)||matchMedia("(pointer:coarse)").matches))return;const M=document.getElementById("vpm");
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="향의 장부"><link rel="manifest" href="preview/manifest.json"><meta name="viewport" id="vpm" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><script>(function(){if(!(/[?&]mobile/.test(location.search)||matchMedia("(pointer:coarse)").matches))return;const M=document.getElementById("vpm");
 const W=()=>{const vw=(window.visualViewport?visualViewport.width*visualViewport.scale:innerWidth),vh=(window.visualViewport?visualViewport.height*visualViewport.scale:innerHeight);const sw=screen.width,sh=screen.height;const r=Math.max(vw,vh)/Math.min(vw,vh)||2;return Math.round(Math.max(1180,620*r));};
 const setVp=()=>{M.setAttribute("content","width="+W()+", user-scalable=no, viewport-fit=cover");};setVp();
 const setVh=()=>{const h=window.visualViewport?visualViewport.height:innerHeight;document.documentElement.style.setProperty("--vh",(h/100)+"px");};
@@ -1151,6 +1151,7 @@ if(MOB){document.body.classList.add("mob");
  J.addEventListener("pointermove",e=>{if(e.pointerId===jid)set(e.clientX,e.clientY);});
  const end=e=>{if(e.pointerId!==jid)return;jid=null;JOY.x=JOY.y=0;N.style.transform="";};J.addEventListener("pointerup",end);J.addEventListener("pointercancel",end);
  $("cross").classList.add("on");if($("wGo"))$("wGo").textContent="다음";
+ {let fsTried=false;addEventListener("pointerdown",()=>{if(fsTried)return;fsTried=true;const d=document.documentElement;const f=d.requestFullscreen||d.webkitRequestFullscreen;if(f&&!document.fullscreenElement){try{const r=f.call(d,{navigationUI:"hide"});if(r&&r.then)r.then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape").catch(()=>{});}catch(_){}}).catch(()=>{});}catch(_){}}},{capture:true});}
  setTimeout(()=>{GT.joy={el:["joy"],pad:10,side:"r",h:"이동",p:["원을 끌어 걸어서 이동합니다."]};
  GT.cross.p=["살펴볼 곳을 두 번 연달아 누르십시오."];delete GT.cross.k;
  GT.book.p=["수첩을 누르면 들고 내립니다."];delete GT.book.k;
