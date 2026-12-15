@@ -500,6 +500,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body:has(#nar.on) #aim,body:has(#noteV.on) #aim,body:has(#repV.on) #aim,body:has(#optV.on) #aim,body:has(#nar.on) #cross,body:has(#repV.on) #cross,body:has(#optV.on) #cross{opacity:0!important;transition:opacity .3s}
 #nar #narT{white-space:nowrap;overflow:visible}
 #nar{width:min(1000px,94vw)!important}
+#toast.big{top:32%;bottom:auto;font-size:21px;font-weight:700;padding:16px 34px;line-height:1.8;white-space:nowrap;z-index:120}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -939,7 +940,7 @@ function blocked(x,z){if(wall&&(x-wall[0])*wall[2]+(z-wall[1])*wall[3]>0)return 
  if(gx<0||gz<0||gx>=grid.W||gz>=grid.H)return true;return grid.blk[gz*grid.W+gx]===1;}
 window.__blocked=(x,z)=>blocked(x,z);function robustBox(m){const xs=[],zs=[];m.forEachSplat((i,c)=>{if(i%40===0){xs.push(c.x);zs.push(c.z);}});
  const q=(a,f)=>{a.sort((x,y)=>x-y);return a[Math.floor(f*(a.length-1))];};return{x0:q(xs,.03),x1:q(xs,.97),z0:q(zs,.03),z1:q(zs,.97)};}
-function goFloor(f){const P=PLACES[S.place];SFX.stairs();toast(floorOf(P).stair.msg,3500);go(S.place,f);}
+function goFloor(f){const P=PLACES[S.place];SFX.stairs();toast(floorOf(P).stair.msg,3500,1);go(S.place,f);}
 async function go(i,fl){
  if(S.loading||(i===S.place&&(fl??0)===S.floor))return;S.loading=true;S.place=i;S.floor=fl??0;placeAudio();const P=floorOf(PLACES[i]);S.spd=P.spd||1;
  $("placeName").textContent=P.name+(P.tag?" · "+P.tag:"");const fadeIn=mesh?new Promise(r=>setTimeout(r,1400)):Promise.resolve();$("load").classList.remove("off");{const LC=$("lcap");LC.querySelector("b").textContent=P.name+(P.tag?" · "+P.tag:"");LC.querySelector("p").textContent=LOADL[P.id]||"";LC.classList.remove("on");requestAnimationFrame(()=>requestAnimationFrame(()=>LC.classList.add("on")));}$("bar").firstChild.style.width="0";$("ltxt").textContent="";
@@ -947,7 +948,7 @@ async function go(i,fl){
   $("ltxt").textContent="불러오는 중";
   const next=new SplatMesh({fileBytes:bytes,fileName:P.id+".spz"});await next.initialized;if(P.local2&&!/claude/.test(location.hostname)){const b2=unzipStored(await fetchBytes(P.local2));const m2=new SplatMesh({fileBytes:b2,fileName:P.id+"2.spz"});await m2.initialized;next.add(m2);}
   await fadeIn;if(mesh){scene.remove(mesh);mesh.dispose?.();}mesh=next;scene.add(mesh);buildOcc(P);bounds=robustBox(mesh);buildGrid(mesh,P);
-  camera.position.set(...P.start);camera.rotation.set(0,P.yaw,0);post.uniforms.lo.value=P.tone[0];post.uniforms.hi.value=P.tone[1];buildDots(P);buildTrail(P);buildAmb(P);buildTags();setTimeout(()=>$("load").classList.add("off"),250);if(P.stair&&P.stair.hint)setTimeout(()=>toast(P.stair.hint,5500),1600);
+  camera.position.set(...P.start);camera.rotation.set(0,P.yaw,0);post.uniforms.lo.value=P.tone[0];post.uniforms.hi.value=P.tone[1];buildDots(P);buildTrail(P);buildAmb(P);buildTags();setTimeout(()=>$("load").classList.add("off"),250);if(P.stair&&P.stair.hint)setTimeout(()=>toast(P.stair.hint,5500,1),1600);
  }catch(e){console.error(e);$("ltxt").textContent=P.name+"을(를) 불러오지 못함";}
  S.loading=false;
 }
@@ -1035,7 +1036,7 @@ function hit(cx,cy){if(S.place<0||S.loading)return null;
   if(pt){const d=pt.distanceTo(camera.position);if(d<bd&&d<(c.reach||PLACES[S.place].reach||3.2)){bd=d;best=c;}}}
  return best;}
 function openNote(c){S.overlay=true;for(const k in keys)keys[k]=false;const first=!S.found[c.id];SFX.clue(c.kind,first);
- if(first){S.found[c.id]=true;S.order.push(c.id);progress();toast("보고서에 붙임");buildTags();{const RP=PLACES[S.place];if(RP&&RP.req)for(const k in RP.req){const v=RP.req[k];if((c.id===k&&S.found[v])||(c.id===v&&S.found[k]))setTimeout(()=>toast(RP.reqYes),1600);}}}
+ if(first){S.found[c.id]=true;S.order.push(c.id);progress();toast("보고서에 붙임");buildTags();{const RP=PLACES[S.place];if(RP&&RP.req)for(const k in RP.req){const v=RP.req[k];if((c.id===k&&S.found[v])||(c.id===v&&S.found[k]))setTimeout(()=>toast(RP.reqYes,6000,1),1600);}}}
  $("nT").textContent=c.name;$("nPh").style.backgroundImage="url("+(PLACES[S.place].clueDir||"clue/")+c.id+".png)";
  $("nNo").textContent="증거 No. "+String(S.order.indexOf(c.id)+1).padStart(2,"0")+"  ·  "+PLACES[S.place].name;
  lines($("nP"),c.t);$("nStamp").style.display=first?"none":"block";$("noteV").classList.add("on");fitNote();$("nX").focus();}
@@ -1044,7 +1045,7 @@ function closeAll(){if($("noteV").classList.contains("on"))SFX.card();else if($(
 $("nX").addEventListener("click",closeAll);$("rX").addEventListener("click",closeAll);
 for(const v of document.querySelectorAll(".veil"))v.addEventListener("click",e=>{if(e.target===v)closeAll();});
 function lines(el,t){const a=Array.isArray(t)?t:String(t).split(/(?<=[.!?]["”’]?)\s+/);el.textContent="";if(el.id==="nP"){a.forEach(x=>{const sp=document.createElement("span");sp.className="ln";sp.textContent=x;el.appendChild(sp);});return;}a.forEach((x,k)=>{if(k)el.appendChild(document.createElement("br"));el.appendChild(document.createTextNode(x));});}
-let toastT;function toast(s,ms){lines($("toast"),s);$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),ms||Math.min(8000,Math.max(1800,900+s.length*110)));}
+let toastT;function toast(s,ms,big){lines($("toast"),s);$("toast").classList.toggle("big",!!big);$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),ms||Math.min(8000,Math.max(1800,900+s.length*110)));}
 
 /* ---------- 보고서 ---------- */
 function openReport(){S.tab=null;S.overlay=true;SFX.open();exitLock();renderReport();$("repV").classList.add("on");requestAnimationFrame(hintCheck);}
@@ -1079,7 +1080,7 @@ function hintCheck(){const sp=$("spread").querySelector("section:last-of-type");
 function placeInto(key,need,id){SFX.tick();const pl=PLACES.find(p=>key.startsWith(p.id+":")),c=pl&&id&&id[0]!=="@"&&pl.clues.find(x=>x.id===id);
  const el=$("spread").querySelector(`[data-k="${key}"]`);
  if(S.done[pl&&pl.id]){toast("이미 확인한 문장이다");return;}if(id&&id[0]==="@"){if(need!=="p"){const el2=$("spread").querySelector(`[data-k="${key}"]`);el2.classList.add("shake");setTimeout(()=>el2.classList.remove("shake"),300);toast("장소 카드는 넣을 수 없다");return;}for(const k in S.fill)if(S.fill[k]===id&&k.startsWith(pl.id+":"))delete S.fill[k];S.fill[key]=id;S.sel=null;renderReport();return;}
- if(!c){return;}const bi=+key.split(":")[1];if(need==="p")return (el.classList.add("shake"),setTimeout(()=>el.classList.remove("shake"),300),toast("장소 카드만 넣을 수 있다"));const bad=m=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);toast(m);};if(pl.req&&pl.req[id]&&!S.found[pl.req[id]])return bad(pl.reqNo);
+ if(!c){return;}const bi=+key.split(":")[1];if(need==="p")return (el.classList.add("shake"),setTimeout(()=>el.classList.remove("shake"),300),toast("장소 카드만 넣을 수 있다"));const bad=m=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);toast(m);};if(pl.req&&pl.req[id]&&!S.found[pl.req[id]]){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);return toast(pl.reqNo,6000,1);}
  if(need==="s"&&c.kind!=="s")return bad("향 단서만 넣을 수 있다");
  if(need==="o"&&c.kind!=="o")return bad("물건 단서만 넣을 수 있다");
   for(const k in S.fill)if(S.fill[k]===id)delete S.fill[k];S.fill[key]=id;S.sel=null;renderReport();}
