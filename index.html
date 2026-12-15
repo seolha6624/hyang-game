@@ -514,6 +514,12 @@ body:has(#nar.on)::after{opacity:1}
 #theEnd p.on{opacity:1}
 #theEnd p.last{margin-top:44px;margin-bottom:22px;font-size:30px;font-weight:800;color:#c9675d}
 #theEnd p.te{margin:0;font:500 13px "EB Garamond",serif;letter-spacing:.35em;color:#8f826e}
+#warn .wcopy{margin:18px 0 4px;padding-top:14px;border-top:1px solid rgba(221,214,199,.22)}
+#warn .wcopy h3{margin:0 0 8px;font:700 13px "Nanum Myeongjo",serif;letter-spacing:.2em;color:#a89b85}
+#warn .wcopy p{margin:0 0 4px!important;font-size:12.5px!important;line-height:1.6!important;color:#bfb4a1!important;white-space:nowrap}
+#warn .wbox{width:min(860px,100%)}
+body.mob #warn .wcopy p{font-size:17px!important}
+body.mob #warn .wcopy h3{font-size:17px}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -540,6 +546,7 @@ body:has(#nar.on)::after{opacity:1}
 <p>본 게임은 PC의 Chrome 브라우저에서 키보드와 마우스로 플레이하는 것을 권장합니다.</p>
 <p>장소를 처음 불러올 때 시간이 걸릴 수 있으니, 화면이 나타날 때까지 기다려 주십시오.</p>
 <p>원활한 감상을 위해 소리를 켜고, 가능하면 이어폰이나 헤드폰을 착용하십시오.</p>
+<div class="wcopy"><h3>저작권 안내</h3><p>본 게임은 파트리크 쥐스킨트의 소설 《향수》를 바탕으로 만든 비상업적 학습용 2차 창작물입니다.</p><p>게임 속 이미지와 3D 공간, 내레이션 음성은 생성형 AI로 제작했습니다.</p><p>배경음악과 효과음은 Pixabay와 Freesound의 무료 음원을, 글꼴은 Google Fonts의 공개 글꼴을 사용했습니다.</p></div>
 <button type="button" id="wGo">확인</button></div></div>
 <div id="intro" role="dialog" aria-modal="true" aria-label="향의 장부"><div class="cover"><button type="button" id="inGo">시작하기</button><button type="button" class="optOpen" id="inOpt">옵션</button></div></div>
 <div id="pro" aria-live="polite"><div class="stage"><div class="pimg" id="pA"></div><div class="pimg" id="pB"></div></div><div class="bar"><div class="cap" id="proCap"></div><button type="button" class="nx" id="proNx" aria-label="다음">▼</button></div><button type="button" class="skip" id="proSkip">건너뛰기 ▸▸</button></div>
