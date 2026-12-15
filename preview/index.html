@@ -524,6 +524,7 @@ body.mob #gearBtn{right:auto;left:22px;top:calc(var(--vh,1vh)*28);bottom:auto;wi
 body.mob #warn .pg2{display:none}body.mob #warn.p2 .pg1{display:none}body.mob #warn.p2 .pg2{display:block}
 body.mob #warn{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 body.mob #bookLb{left:auto!important;right:22px!important}
+body.mob:has(#guide.on) #joy{display:block!important}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -722,7 +723,7 @@ const SFX=(()=>{let ac=null,master,sfxB,musB,verb,amb=null,nb=null,mus=null;cons
    const f=noise(t,.35,"bandpass",1800,.6,.035,.05,o);f.frequency.exponentialRampToValueAtTime(900,t+.35);grains(t,.3,10,1200,3600,.03,o);noise(t+.28,.12,"lowpass",260,.7,.06,.01,o);},
   card(){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.12);      // 카드 한 장이 미끄러지는 소리
    const f=noise(t,.4,"bandpass",900,.6,.035,.12,o);f.frequency.exponentialRampToValueAtTime(1800,t+.35);grains(t+.1,.25,5,1500,3000,.02,o);},
-  clue(kind,first){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.5);o.gain.value=3;
+  clue(kind,first){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.5);o.gain.value=1.6;
    if(kind==="s"){const f=noise(t,1.4,"bandpass",320,1.8,first?.09:.05,.55,o);f.frequency.setValueAtTime(320,t);f.frequency.exponentialRampToValueAtTime(1200,t+1.3);}
    else{noise(t,.18,"lowpass",160,.8,.25,.01,o);grains(t+.05,.2,5,1000,2000,.03,o);}
    if(first){tone(t+.15,146.83,3.2,.14,"sine",o,.4);tone(t+.15,220,3,.07,"sine",o,.5);tone(t+.35,293.66,2.6,.035,"triangle",o,.6);}
@@ -1150,6 +1151,16 @@ if(MOB){document.body.classList.add("mob");
  J.addEventListener("pointermove",e=>{if(e.pointerId===jid)set(e.clientX,e.clientY);});
  const end=e=>{if(e.pointerId!==jid)return;jid=null;JOY.x=JOY.y=0;N.style.transform="";};J.addEventListener("pointerup",end);J.addEventListener("pointercancel",end);
  $("cross").classList.add("on");if($("wGo"))$("wGo").textContent="다음";
+ setTimeout(()=>{GT.joy={el:["joy"],pad:10,side:"r",h:"이동",p:["원을 끌어 걸어서 이동합니다."]};
+ GT.cross.p=["살펴볼 곳을 두 번 연달아 누르십시오."];delete GT.cross.k;
+ GT.book.p=["수첩을 누르면 들고 내립니다."];delete GT.book.k;
+ GT.docBtn.p=["보고서를 누르면 열립니다."];delete GT.docBtn.k;
+ GT.gearBtn.p=["톱니바퀴를 누르면 설정이 열립니다."];
+ GUIDE[1]={t:["joy"],h:"이동과 시점",p:["왼쪽 아래의 원을 끌어 걸어서 이동합니다.","화면의 빈 곳을 손가락으로 끌어 시점을 돌립니다."]};
+ GUIDE[2]={t:["cross"],h:"단서 수집",p:["살펴볼 곳을 두 번 연달아 누르십시오.","단서 카드는 아무 곳이나 한 번 더 누르면 닫힙니다.","모은 단서는 보고서에 차례로 기록됩니다."]};
+ GUIDE[3]={t:["book"],h:"수첩",p:["오른쪽 아래의 수첩을 누르면 들고 내립니다.","수첩을 내리면 물건이 보입니다.","수첩을 들면 향이 보입니다."]};
+ GUIDE[4]={t:["docBtn"],h:"수사 보고서",p:["왼쪽 위의 보고서를 누르면 열립니다.","모은 단서를 문장의 빈칸에 넣으십시오.","추론이 맞으면 다음 장소로 이동합니다."]};
+ GUIDE[6]={t:["gearBtn"],h:"설정",p:["왼쪽의 톱니바퀴를 누르면 설정이 열립니다.","소리와 밝기를 바꿀 수 있습니다."]};},0);
  $("noteV").addEventListener("click",e=>{if(performance.now()-(window.__noteT||0)<600)return;if($("noteV").classList.contains("on"))closeAll();});
  setInterval(()=>{const over=S.overlay||S.loading||!mesh||[...document.querySelectorAll("#warn,#intro,#pro,#epi,#end,#guide,#innRoom")].some(x=>x&&x.classList.contains("on")&&getComputedStyle(x).display!=="none");document.body.classList.toggle("over",over);if(over){JOY.x=JOY.y=0;}if(!drag)mouse={x:innerWidth/2,y:innerHeight/2};},250);
 }
