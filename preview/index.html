@@ -685,6 +685,7 @@ function missHint(P,mN){const bad=P.ans.map((a,k)=>a.includes(S.fill[P.id+":"+k]
  else t+=" 이곳의 단서 중 다른 장소를 가리키는 것이 있다.";
  toast(t);}
 const LOADL={workshop:"꽃 기름 냄새가 골목 끝까지 배어 있었다.",lab:"오래 비워 둔 저택에는 아직 낯선 약품 냄새가 남아 있었다.",cave:"사람이 칠 년을 숨어 지냈다기엔, 굴은 너무 조용했다.",baldini:"한때 파리에서 가장 향기롭던 가게였다.",marais:"온갖 냄새가 뒤섞인 골목에서, 단 하나의 향이 시작되었다.",exec:"광장에는 아침부터 사람들이 모여 수군거리고 있었다."};
+function porPulse(){requestAnimationFrame(()=>document.querySelectorAll("#report .rphoto").forEach(e=>{e.classList.remove("glow");void e.offsetWidth;e.classList.add("glow");setTimeout(()=>e.classList.remove("glow"),2400);}));}
 function stampFx(){try{const a=new Audio("snd/stamp.mp3");a.volume=Math.min(1,OPT.sfx*1.6);a.play().catch(()=>{});}catch(e){}
  let st=$("bigStamp");if(!st){st=document.createElement("div");st.id="bigStamp";document.body.appendChild(st);}st.classList.remove("on");void st.offsetWidth;st.classList.add("on");setTimeout(()=>st.classList.remove("on"),2200);
  document.querySelectorAll("#report .rphoto,#portrait").forEach(e=>{e.classList.remove("glow");void e.offsetWidth;e.classList.add("glow");setTimeout(()=>e.classList.remove("glow"),2400);});}
@@ -1113,11 +1114,11 @@ function renderReport(){
 function hintCheck(){const sp=$("spread").querySelector("section:last-of-type");if(!sp)return;$("scrollHint").classList.toggle("off",sp.scrollHeight-sp.clientHeight-sp.scrollTop<8);}
 function placeInto(key,need,id){SFX.tick();const pl=PLACES.find(p=>key.startsWith(p.id+":")),c=pl&&id&&id[0]!=="@"&&pl.clues.find(x=>x.id===id);
  const el=$("spread").querySelector(`[data-k="${key}"]`);
- if(S.done[pl&&pl.id]){toast("이미 확인한 문장이다");return;}if(id&&id[0]==="@"){if(need!=="p"){const el2=$("spread").querySelector(`[data-k="${key}"]`);el2.classList.add("shake");setTimeout(()=>el2.classList.remove("shake"),300);toast("장소 카드는 넣을 수 없다");return;}for(const k in S.fill)if(S.fill[k]===id&&k.startsWith(pl.id+":"))delete S.fill[k];S.fill[key]=id;S.sel=null;renderReport();return;}
+ if(S.done[pl&&pl.id]){toast("이미 확인한 문장이다");return;}if(id&&id[0]==="@"){if(need!=="p"){const el2=$("spread").querySelector(`[data-k="${key}"]`);el2.classList.add("shake");setTimeout(()=>el2.classList.remove("shake"),300);toast("장소 카드는 넣을 수 없다");return;}for(const k in S.fill)if(S.fill[k]===id&&k.startsWith(pl.id+":"))delete S.fill[k];S.fill[key]=id;S.sel=null;renderReport();porPulse();return;}
  if(!c){return;}const bi=+key.split(":")[1];if(need==="p")return (el.classList.add("shake"),setTimeout(()=>el.classList.remove("shake"),300),toast("장소 카드만 넣을 수 있다"));const bad=m=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);toast(m);};if(pl.req&&pl.req[id]&&!S.found[pl.req[id]]){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);return toast(pl.reqNo,6000,1);}
  if(need==="s"&&c.kind!=="s")return bad("향 단서만 넣을 수 있다");
  if(need==="o"&&c.kind!=="o")return bad("물건 단서만 넣을 수 있다");
-  for(const k in S.fill)if(S.fill[k]===id)delete S.fill[k];S.fill[key]=id;S.sel=null;renderReport();}
+  for(const k in S.fill)if(S.fill[k]===id)delete S.fill[k];S.fill[key]=id;S.sel=null;renderReport();porPulse();}
 $("spread").addEventListener("click",e=>{const s=e.target.closest(".slip"),bl=e.target.closest(".blank"),g=e.target.closest("[data-go]"),ok=e.target.closest("[data-ok]");if(ok){confirmPlace(+ok.dataset.ok);return;}
  if(s){S.sel=S.sel===s.dataset.id?null:s.dataset.id;renderReport();}
  else if(bl){if(S.sel)placeInto(bl.dataset.k,bl.dataset.need,S.sel);else if(S.fill[bl.dataset.k]&&!S.done[bl.dataset.k.split(":")[0]]){delete S.fill[bl.dataset.k];renderReport();}}
