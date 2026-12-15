@@ -370,7 +370,7 @@ body.clean #portrait .plb{display:none}
 #gearBtn{position:fixed;right:16px;bottom:14px;z-index:6;width:44px;height:44px;padding:4px;border:0;border-radius:50%;background:none;cursor:pointer;filter:brightness(1.35) contrast(1.1) drop-shadow(0 2px 4px rgba(0,0,0,.8));transition:transform .25s,opacity .2s}
 #gearBtn img{width:100%;height:100%;image-rendering:pixelated}
 #gearBtn:hover{transform:rotate(40deg)}
-#gearBtn.off{opacity:0;pointer-events:none}#gearBtn:focus,#gearBtn:focus-visible,#gearBtn:active{outline:none!important;box-shadow:none!important}
+#gearBtn.off{opacity:0;pointer-events:none}body:has(#guide.on) #gearBtn.off{opacity:1}#gearBtn:focus,#gearBtn:focus-visible,#gearBtn:active{outline:none!important;box-shadow:none!important}
 #scrollHint{display:none!important}
 #opt{width:min(900px,calc(100% - 32px))!important;background:url(img_optcard.png) center/100% 100% no-repeat!important;outline:0!important;padding:5.2% 7% 4.6%!important;box-shadow:none!important;filter:drop-shadow(0 18px 40px rgba(0,0,0,.65));image-rendering:auto}
 #opt h3{border-bottom:1px solid #352b2166!important}
@@ -411,7 +411,7 @@ body.clean #portrait .plb{display:none}
 #report .confimg{right:0!important;bottom:-2%!important}
 #report .how{text-align:center!important;border-left:0!important;line-height:1.7}
 #report .line,#report .how,#nar p,#note p{word-break:keep-all;overflow-wrap:break-word}
-#note .tx{display:flex;flex-direction:column}#note .tx h2{margin-top:2%}#note .tx p{margin:auto 0!important;padding-bottom:4%;line-height:2.25!important}
+#note .tx{display:flex;flex-direction:column}#note .tx h2{margin-top:2%}#note .tx p{margin:auto 0!important;padding-bottom:4%;line-height:1.6!important}#note .tx p .ln{display:block;margin:0 0 .75em}#note .tx p .ln:last-child{margin-bottom:0}
 #report .slip{white-space:nowrap}
 #report .pl>.slips:nth-of-type(1),#report .pl>.okb+.slips,#report .pl>.okd+.slips,#report .pl>.okh+.slips{margin-top:min(9vh,70px)!important}
 
@@ -512,6 +512,9 @@ body.clean #portrait .plb{display:none}
 <p>폭력 장면을 직접 묘사하지 않으나, 죽음과 신체 훼손을 암시하는 표현이 포함되어 있습니다.</p>
 <p>3D 공간을 이동하는 과정에서 어지러움이나 피로를 느낄 경우, 즉시 플레이를 중단하고 휴식을 취하십시오.</p>
 <p>본 게임은 이용자의 개인정보를 수집하거나 외부로 전송하지 않습니다.</p>
+<p>본 게임은 PC의 Chrome 브라우저에서 키보드와 마우스로 플레이하는 것을 권장합니다.</p>
+<p>장소를 처음 불러올 때 시간이 걸릴 수 있으니, 화면이 나타날 때까지 기다려 주십시오.</p>
+<p>원활한 감상을 위해 소리를 켜고, 가능하면 이어폰이나 헤드폰을 착용하십시오.</p>
 <button type="button" id="wGo">확인</button></div></div>
 <div id="intro" role="dialog" aria-modal="true" aria-label="향의 장부"><div class="cover"><button type="button" id="inGo">시작하기</button><button type="button" class="optOpen" id="inOpt">옵션</button></div></div>
 <div id="pro" aria-live="polite"><div class="stage"><div class="pimg" id="pA"></div><div class="pimg" id="pB"></div></div><div class="bar"><div class="cap" id="proCap"></div><button type="button" class="nx" id="proNx" aria-label="다음">▼</button></div><button type="button" class="skip" id="proSkip">건너뛰기 ▸▸</button></div>
@@ -580,7 +583,7 @@ const PLACES = [
    { id:"c6", kind:"s", name:"입구의 숲 냄새", p:[4.56,1.15,1.37], r:0.45, t:"고사리와 젖은 나무, 버섯 냄새가 바람에 실려 들어온다. 마을의 연기 냄새도, 사람의 땀 냄새도 여기까지는 닿지 않는다." },
    { id:"c7", kind:"o", name:"바위 틈의 종이", p:[4.59,0.66,1.93], r:0.3, t:"바위 틈에 접힌 종이 한 장이 끼워져 있다. 빗물에 번졌지만 몇 줄은 읽힌다. \"파리, 발디니 향수점. 위 사람은 이 가게의 견습공으로 일하였음을 증명함.\"" },
    { id:"c8", kind:"s", name:"굴 안쪽의 공기", p:[3.96,1.3,3.97], r:0.4, t:"안쪽으로 들어갈수록 공기가 차고 무겁다. 바람도 들지 않는다. 바깥의 냄새가 하나도 섞이지 않은, 아무것도 없는 공기다." },
-   { id:"c9", kind:"s", name:"뿌리 껍질의 쓴 냄새", p:[3.39,0.9,1.9], r:0.35, t:"벗겨진 껍질 끝에서 쓰고 떫은 풀 냄새가 난다. 씹다 뱉은 자국이 군데군데 남아 있다." },
+   { id:"c9", kind:"s", name:"뿌리 껍질의 쓴 냄새", p:[3.05,1.32,2.83], r:0.35, t:"벗겨진 껍질 끝에서 쓰고 떫은 풀 냄새가 난다. 씹다 뱉은 자국이 군데군데 남아 있다." },
  ]},
  { id:"baldini", req:{b10:"b5"}, reqNo:"손수건의 머스크 냄새가 어디서 왔는지 아직 모른다. 같은 냄새를 가게 안에서 찾아보자.", reqYes:"손수건의 머스크 냄새는 1층의 카펫에서 나던 것과 같다.", floors:[{tag:"1층", file:"/_blob/f7649c725d01a6066dfd5943fa25e8a7", local:"spz/baldini1.zip", start:[6.0,1.1,8.2], yaw:0, band:[.45,1.3], spd:.6, tone:[0.10,0.95], stair:{p:[7.45,0.85,7.4], r:0.45, to:1, msg:"안쪽 문 너머 계단을 올라 2층으로", hint:"안쪽 문 너머에 2층으로 가는 계단이 있다"}}, {tag:"2층", wall:[-3.03,-2.48,-0.8,-0.6], stair:{p:[-3.15,1.0,-2.57], r:0.55, to:0, msg:"계단을 내려가 1층으로"}}], desc:"파리 · 향수와 향료를 팔던 가게", link:"b15", nar:"향수를 배우기 전, 그에게는 처음으로 마음을 빼앗긴 향이 있었다. 그 향이 난 곳은 파리의 한 뒷골목이었다.", name:"발디니 향수점", file:"/_blob/2e28d111cb8e45383d49140e257e22e3", local:"spz/baldini.zip", start:[-1.5,1.5,-1], yaw:0, tone:[0.10,0.95],
    line:["장부의 주인은 이 가게의 ", "", "로 처음 향을 뽑아냈다. 그리고 ", "", "을 맡고 그대로 다시 만들어 냈다. 그런데 ", "", "은 이 가게의 향이 아니었다. 그 향이 처음 났던 곳, ", "", "(으)로 가 봐야 한다."], ans:[["b11"],["b10"],["b15"],["@marais"]], need:["o","s","s","p"],
@@ -601,12 +604,12 @@ const PLACES = [
    { id:"m3", kind:"o", name:"뒤뜰로 가는 통로", p:[-0.12,1.85,-5.74], r:0.6, t:"야트막한 통로가 뒤뜰로 이어진다." },
    { id:"m4", kind:"o", name:"나무 지붕", p:[1.74,2.33,-2.05], r:0.9, reach:6, t:"담 위로 나무 지붕이 비스듬히 덮여 있다." },
    { id:"m6", kind:"s", name:"뒤뜰에서 흘러나온 향", p:[-0.1,1.5,-5.2], r:0.5, t:"뒤뜰 너머에서 한 줄기 향이 흘러나온다. 여러 냄새가 하나로 녹아, 마치 누군가 만든 향수처럼 골목에 퍼진다." },
-   { id:"m7", kind:"s", name:"자두 냄새", p:[0.45,1.1,-5.6], r:0.7, t:"어두운 창가에서 자두 냄새가 난다. 누군가 이 안쪽에서 자두 꼭지를 따고 씨를 발라내고 있었다. 달고 시큼한 냄새가 아직 남아 있다." },
+   { id:"m7", kind:"s", name:"자두 냄새", p:[0.45,1.1,-5.6], r:0.7, t:"열린 문틈 안쪽의 어둠에서 자두 냄새가 흘러나온다. 누군가 이 안에서 자두 꼭지를 따고 씨를 발라내고 있었다. 달고 시큼한 냄새가 아직 남아 있다." },
    { id:"m8", kind:"s", name:"꺼진 촛불 냄새", p:[-3.0,1.6,-7.6], r:0.4, t:"창가에 꺼진 초 하나가 있다. 누군가 이 방을 나서기 전에 불을 끈 것이다. 심지에서 아직 탄내가 난다." },
    { id:"m9", kind:"s", name:"골목 끝에 남은 향", p:[2.6,1.6,-3.5], r:0.4, t:"골목 끝 어둠 속에 아주 희미한 향이 남아 있다. 그라스에서 죽은 소녀들에게서 맡았다는 향과 결이 같다. 이 향을 지닌 누군가가 그라스에 아직 살아 있을지도 모른다." },
    { id:"m10", kind:"o", name:"버려진 손수레", p:[-0.08,0.86,1.25], r:0.4, t:"과일 장수가 두고 간 손수레가 길가에 비스듬히 서 있다. 바닥에 자두 몇 알이 짓눌려 있다. 누군가 서둘러 자리를 뜬 것 같다." },
  ]},
- { id:"exec", trails:[[[-34,1.2,-28.5],[-37,1.5,-31],[-39,1.7,-32]],[[-35,1.2,-22.5],[-38,1.3,-20],[-41,1.4,-18]]], deadEnds:[{p:[-41,-18],r:2,t:"마차 냄새뿐이다. 그녀의 향은 섞여 있지 않다."}], link:"e6", nar:"바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다. 여관 2층의 창문 하나가 조금 열려 있었다.", desc:"그라스 · 리시 일행이 떠난 아침의 광장", name:"그라스 광장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95], fence:[-33,-27,13], band:[0.2,1.8], col:{cell:.25,r:1,base:10,ref:665632}, reach:3.6,
+ { id:"exec", trails:[[[-34,1.2,-28.5],[-37,1.5,-31],[-39,1.7,-32]],[[-35,1.2,-22.5],[-38,1.3,-20],[-41,1.4,-18]]], deadEnds:[{p:[-41,-18],r:2,t:"마차 냄새뿐이다. 그녀의 향은 섞여 있지 않다."}], link:"e6", nar:"그녀의 향은 북쪽 성문이 아니라 바다 쪽 길로 이어져 있었다. 나는 밤새 그 길을 따라 걸었다.", desc:"그라스 · 리시 일행이 떠난 아침의 광장", name:"그라스 광장", file:"/_blob/2db5f19ab1704ffd29583e4135ba0f24", local:"spz/exec.zip", start:[-30,1.3,-25], yaw:0.785, tone:[0.10,0.95], fence:[-33,-27,13], band:[0.2,1.8], col:{cell:.25,r:1,base:10,ref:665632}, reach:3.6,
    line:["", "에 따르면 리시는 딸을 데리고 그르노블로 떠났다. 그러나 ", "", "은 북쪽 성문이 아니라 바다 쪽 길을 따라 이어졌다. 소문은 그르노블을 말하지만, 그녀의 향은 거짓말을 하지 않는다. 그 길 끝에 있는 ", "", "(으)로 가야 한다."], ans:[["e9"], ["e6"], ["@inn"]], need:["o", "s", "p"],
    clues:[
    { id:"e1", reach:14, kind:"o", hl:0, name:"닫힌 2층 덧창", p:[-43.38,4.39,-20.35], r:1.2, t:"광장을 내려다보는 큰 저택의 2층 덧창이 모두 닫혀 있다. 사람들은 그 집이 이 도시에서 가장 부유한 제2집정관 리시의 집이라고 했다. 어제까지 그 창가에 붉은 머리의 딸이 서 있곤 했다." },
@@ -639,9 +642,9 @@ function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
  if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서에서 '"+(({workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"광장"})[PLACES[nx].id]||PLACES[nx].name)+"' 탭을 열면 "+PLACES[nx].name+"(으)로 이동할 수 있다"),300);}}
  else if(!ended){if(P.nar&&P.id!=="exec"){setTimeout(()=>{narrate(P.nar,"");narDone=()=>{if(!ended)setTimeout(showEnd,700);};},300);}else setTimeout(showEnd,900);}}
 /* ---------- 소리와 음악: 파일 없이 브라우저에서 직접 만든다 ---------- */
-let _o={};try{_o=JSON.parse(localStorage.getItem("hyangOpt")||"{}");}catch(e){}
-const OPT=Object.assign({music:.55,sfx:.8,sens:1,bright:1},_o);
-function saveOpt(){try{localStorage.setItem("hyangOpt",JSON.stringify(OPT));}catch(e){}}
+let _o={};try{_o=JSON.parse(localStorage.getItem("hyangOpt2")||"{}");}catch(e){}
+const OPT=Object.assign({music:.3,sfx:.5,sens:1,bright:1},_o);
+function saveOpt(){try{localStorage.setItem("hyangOpt2",JSON.stringify(OPT));}catch(e){}}
 const SFX=(()=>{let ac=null,master,sfxB,musB,verb,amb=null,nb=null,mus=null;const BUF={},BUFSRC={wood:"snd/step_wood.mp3",stone:"snd/step_stone.mp3",stairs:"snd/stairs.mp3",square:"snd/amb_square.mp3"};
  const MFILE={prologue:"snd/m_prologue.mp3",workshop:"snd/m_workshop.mp3",baldini:"snd/m_baldini.mp3",marais:"snd/m_marais.mp3",epilogue:"snd/m_epilogue.mp3"};
  const SURF={workshop:"wood",lab:"wood",baldini:"wood",cave:"stone",marais:"stone",exec:"plaza"};
@@ -1010,11 +1013,11 @@ function openNote(c){S.overlay=true;for(const k in keys)keys[k]=false;const firs
  $("nT").textContent=c.name;$("nPh").style.backgroundImage="url("+(PLACES[S.place].clueDir||"clue/")+c.id+".png)";
  $("nNo").textContent="증거 No. "+String(S.order.indexOf(c.id)+1).padStart(2,"0")+"  ·  "+PLACES[S.place].name;
  lines($("nP"),c.t);$("nStamp").style.display=first?"none":"block";$("noteV").classList.add("on");fitNote();$("nX").focus();}
-function fitNote(){const p=$("nP"),box=p.parentElement;let fs=16;p.style.whiteSpace="nowrap";p.style.fontSize=fs+"px";while(p.scrollWidth>box.clientWidth+1&&fs>12.5){fs-=.5;p.style.fontSize=fs+"px";}if(p.scrollWidth>box.clientWidth+1){p.style.whiteSpace="normal";p.style.textWrap="balance";}}
+function fitNote(){const p=$("nP");p.style.fontSize="";p.style.whiteSpace="normal";p.style.textWrap="pretty";}
 function closeAll(){if($("noteV").classList.contains("on"))SFX.card();else if($("repV").classList.contains("on"))SFX.close();if($("noteV").classList.contains("on")){unlockCheck();}$("noteV").classList.remove("on");$("repV").classList.remove("on");S.overlay=!!document.querySelector("#intro:not(.off),#pro.on");S.sel=null;}
 $("nX").addEventListener("click",closeAll);$("rX").addEventListener("click",closeAll);
 for(const v of document.querySelectorAll(".veil"))v.addEventListener("click",e=>{if(e.target===v)closeAll();});
-function lines(el,t){const a=Array.isArray(t)?t:String(t).split(/(?<=[.!?]["”’]?)\s+/);el.textContent="";a.forEach((x,k)=>{if(k)el.appendChild(document.createElement("br"));el.appendChild(document.createTextNode(x));});}
+function lines(el,t){const a=Array.isArray(t)?t:String(t).split(/(?<=[.!?]["”’]?)\s+/);el.textContent="";if(el.id==="nP"){a.forEach(x=>{const sp=document.createElement("span");sp.className="ln";sp.textContent=x;el.appendChild(sp);});return;}a.forEach((x,k)=>{if(k)el.appendChild(document.createElement("br"));el.appendChild(document.createTextNode(x));});}
 let toastT;function toast(s,ms){lines($("toast"),s);$("toast").classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>$("toast").classList.remove("on"),ms||Math.min(8000,Math.max(1800,900+s.length*110)));}
 
 /* ---------- 보고서 ---------- */
@@ -1189,7 +1192,8 @@ const GUIDE=[
  {t:["cross"],h:"단서 수집",p:["화면 가운데의 점이 조준점입니다.","클릭한 단서는 보고서에 차례로 기록됩니다."]},
  {t:["book"],h:"수첩 · Q",p:["수첩을 내리면 물건이 보입니다.","수첩을 들면 향이 보입니다."]},
  {t:["docBtn"],h:"수사 보고서 · E",p:["모은 단서를 문장의 빈칸에 넣으십시오.","추론이 맞으면 다음 장소가 열립니다."]},
- {t:["portrait"],h:"마지막 소녀의 초상",p:["모든 단서를 모으면 초상이 완성됩니다."]}];
+ {t:["portrait"],h:"마지막 소녀의 초상",p:["모든 단서를 모으면 초상이 완성됩니다."]},
+ {t:["gearBtn"],h:"설정",p:["오른쪽 아래의 톱니바퀴를 누르면 설정이 열립니다.","소리, 밝기, 마우스 감도, 키 배치를 바꿀 수 있습니다."]}];
 let gI=-1;
 function gBox(T){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const id of T.el){const el=$(id);if(!el)continue;const r=el.getBoundingClientRect();if(!r.width)continue;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom);}
  if(x0>x1){x0=x1=innerWidth/2;y0=y1=innerHeight/2;}const cx=(x0+x1)/2,cy=(y0+y1)/2,pd=T.pad||10;let rx,ry;if(T.ell){rx=(x1-x0)/2+pd+14;ry=(y1-y0)/2+pd;}else{rx=ry=(Math.max(x1-x0,y1-y0)/2+pd)*(T.sc||1);}return{cx,cy,rx,ry};}
