@@ -2,7 +2,7 @@
 <html lang="ko">
 <head><base href="../">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" id="vpm" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"><script>if(/[?&]mobile/.test(location.search)||matchMedia("(pointer:coarse)").matches)document.getElementById("vpm").setAttribute("content","width=1280, user-scalable=no, viewport-fit=cover");</script>
 <title>향의 장부</title>
 <meta name="claude:search" content="18세기 향수 공방과 실험실을 1인칭으로 걸으며 단서를 모으는 디더 그래픽 수사 게임 화면. 손에 든 장부를 펼치면 향만 보이고, 단서를 클릭하면 쪽지가 뜨며, 서류 아이콘을 열면 빈칸이 있는 수사 보고서가 나온다. 오른쪽 위 초상이 진행도를 보여 준다. 탐정 게임, 케이스북 UI.">
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Gowun+Batang:wght@400;700&family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=IM+Fell+English:ital@0;1&family=Hahmlet:wght@400..900&display=swap" rel="stylesheet">
@@ -496,6 +496,17 @@ body.clean #portrait .plb{display:none}
 @keyframes bigStamp{0%{opacity:0;transform:translateY(-50%) rotate(-8deg) scale(2.4)}14%{opacity:.95;transform:translateY(-50%) rotate(-8deg) scale(.96)}20%{transform:translateY(-50%) rotate(-8deg) scale(1)}75%{opacity:.95}100%{opacity:0;transform:translateY(-50%) rotate(-8deg) scale(1)}}
 #report .rphoto.glow{animation:porGlow 2.4s ease}#portrait.glow{animation:porGlow2 2.4s ease}@keyframes porGlow2{0%{filter:drop-shadow(0 4px 6px rgba(22,19,17,.85))}25%{filter:brightness(1.45) drop-shadow(0 0 14px rgba(232,223,205,.75));transform:rotate(2.5deg) scale(1.1)}100%{transform:rotate(2.5deg)}}
 @keyframes porGlow{0%{filter:none}25%{filter:brightness(1.45) drop-shadow(0 0 14px rgba(232,223,205,.75));transform:scale(1.06)}100%{filter:none;transform:none}}
+
+body.mob canvas{touch-action:none}body.mob{overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+#joy,#mBtns,#rotHint{display:none}
+body.mob #joy{display:block;position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:200px;height:200px;border-radius:50%;background:rgba(221,214,199,.13);border:2px solid rgba(221,214,199,.45);z-index:9;touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(221,214,199,.6);border:2px solid rgba(56,50,43,.6)}
+body.mob #mBtns{display:flex;flex-direction:column;gap:16px;position:fixed;right:calc(24px + env(safe-area-inset-right));bottom:calc(110px + env(safe-area-inset-bottom));z-index:9}
+#mBtns button{min-width:140px;padding:18px 22px;font:700 24px "Nanum Myeongjo",serif;color:#ddd6c7;background:rgba(43,34,25,.82);border:1.5px solid rgba(221,214,199,.55);border-radius:8px;touch-action:manipulation}
+#mBtns button:active{background:rgba(115,101,82,.9)}
+body.mob.over #joy,body.mob.over #mBtns{display:none}
+body.mob #rotHint{position:fixed;inset:0;z-index:999;background:#1c1712;color:#ddd6c7;display:none;align-items:center;justify-content:center;text-align:center;font:700 18px/1.8 "Nanum Myeongjo",serif}
+@media (orientation:portrait){body.mob #rotHint{display:flex}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -1111,13 +1122,28 @@ canvas.addEventListener("pointerup",e=>{if(!drag)return;const moved=drag.moved;d
  if(c&&c.stairGo){goFloor(c.to);return;}if(c){openNote(c);return;}
  if(e.pointerType==="mouse"&&!locked()){try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(_){}}});
 
+
+const JOY={x:0,y:0};
+const MOB=/[?&]mobile/.test(location.search)||matchMedia("(pointer:coarse)").matches;
+if(MOB){document.body.classList.add("mob");
+ const J=$("joy"),N=J.querySelector("i");let jid=null,cx=0,cy=0;
+ const set=(x,y)=>{const R=80;let dx=x-cx,dy=y-cy;const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d;}N.style.transform=`translate(${dx}px,${dy}px)`;JOY.x=dx/R;JOY.y=-dy/R;};
+ J.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();jid=e.pointerId;try{J.setPointerCapture(jid);}catch(_){}const r=J.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;set(e.clientX,e.clientY);});
+ J.addEventListener("pointermove",e=>{if(e.pointerId===jid)set(e.clientX,e.clientY);});
+ const end=e=>{if(e.pointerId!==jid)return;jid=null;JOY.x=JOY.y=0;N.style.transform="";};J.addEventListener("pointerup",end);J.addEventListener("pointercancel",end);
+ $("mBook").addEventListener("click",e=>{e.stopPropagation();if(!S.overlay)toggleBook();});
+ $("mRep").addEventListener("click",e=>{e.stopPropagation();if(!S.overlay)openReport();});
+ $("mLook").addEventListener("click",e=>{e.stopPropagation();if(S.overlay)return;const c=hit(innerWidth/2,innerHeight/2);if(c&&c.stairGo){goFloor(c.to);return;}if(c)openNote(c);else toast("조준점을 대상에 맞춰 보세요.");});
+ $("cross").classList.add("on");
+ setInterval(()=>{const over=S.overlay||S.loading||!mesh||[...document.querySelectorAll("#warn,#intro,#pro,#epi,#end,#guide,#innRoom")].some(x=>x&&x.classList.contains("on")&&getComputedStyle(x).display!=="none");document.body.classList.toggle("over",over);if(over){JOY.x=JOY.y=0;}if(!drag)mouse={x:innerWidth/2,y:innerHeight/2};},250);
+}
 /* ---------- 루프 ---------- */
 const clock=new THREE.Clock(),fwd=new THREE.Vector3(),right=new THREE.Vector3();let hoverT=0;
 renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
  if(mesh&&!S.loading&&!S.overlay){const sp=(keys.ShiftLeft||keys.ShiftRight?RUN:WALK)*dt*(S.spd||1);
   fwd.set(-Math.sin(camera.rotation.y),0,-Math.cos(camera.rotation.y));right.set(-fwd.z,0,fwd.x);
-  let mx=0,mz=0;if(keys[K.fwd]||keys.ArrowUp)mz++;if(keys[K.back]||keys.ArrowDown)mz--;if(keys[K.right]||keys.ArrowRight)mx++;if(keys[K.left]||keys.ArrowLeft)mx--;
-  if(mx||mz){const l=Math.hypot(mx,mz),dx=(fwd.x*mz+right.x*mx)/l*sp,dz=(fwd.z*mz+right.z*mx)/l*sp,px=camera.position.x,pz=camera.position.z,inside=blocked(px,pz);
+  let mx=JOY.x,mz=JOY.y;if(keys[K.fwd]||keys.ArrowUp)mz++;if(keys[K.back]||keys.ArrowDown)mz--;if(keys[K.right]||keys.ArrowRight)mx++;if(keys[K.left]||keys.ArrowLeft)mx--;
+  if(mx||mz){const l=Math.max(1,Math.hypot(mx,mz)),dx=(fwd.x*mz+right.x*mx)/l*sp,dz=(fwd.z*mz+right.z*mx)/l*sp,px=camera.position.x,pz=camera.position.z,inside=blocked(px,pz);
    if(inside||!blocked(px+dx,pz+dz)){camera.position.x+=dx;camera.position.z+=dz;stepAcc+=Math.hypot(dx,dz)/(S.spd||1);if(stepAcc>.62){stepAcc=0;SFX.step(PLACES[S.place].id);}}
    else if(!blocked(px+dx,pz)){camera.position.x+=dx;}else if(!blocked(px,pz+dz)){camera.position.z+=dz;}}
   if(bounds){camera.position.x=Math.max(bounds.x0+.3,Math.min(bounds.x1-.3,camera.position.x));camera.position.z=Math.max(bounds.z0+.3,Math.min(bounds.z1-.3,camera.position.z));}
@@ -1278,5 +1304,5 @@ else{S.overlay=true;$("inGo").addEventListener("click",()=>{SFX.init();window.__
 
 }
 </script>
-</body>
+<div id="joy"><i></i></div><div id="mBtns"><button type="button" id="mLook">살펴보기</button><button type="button" id="mBook">수첩</button><button type="button" id="mRep">보고서</button></div><div id="rotHint">휴대폰을 가로로 돌려 주세요.<br>PC의 크롬에서 가장 잘 동작합니다.</div></body>
 </html>
