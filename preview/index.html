@@ -532,6 +532,8 @@ body:has(#nar.on) #aim,body:has(#noteV.on) #aim,body:has(#repV.on) #aim,body:has
 #nar #narT{white-space:nowrap;overflow:visible}
 #nar{width:min(1000px,94vw)!important}
 #toast.big{top:32%;bottom:auto;font-size:21px;font-weight:700;padding:16px 34px;line-height:1.8;white-space:nowrap;z-index:120}
+body::after{content:"";position:fixed;inset:0;background:rgba(8,6,4,.62);z-index:96;opacity:0;pointer-events:none;transition:opacity .5s}
+body:has(#nar.on)::after{opacity:1}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
