@@ -1316,8 +1316,11 @@ const PRO=[
  {img:"pro/5.png",lines:["장부에는 향의 이름만이 빼곡했다.","장부를 들어 올리자, 보이지 않던 향들이 점처럼 떠올랐다.","이 장부는 소녀들을 죽인 자를 찾는 데 반드시 도움이 될 것이다.","그리고 그 길 끝에서, 다음 소녀에게 닿을 수 있을지도 모른다."]},
  {img:"pro/6.png",lines:["종이에는 꽃 기름 냄새가 배어 있었다.","그라스에서 이 냄새가 나는 곳은 향수 공방뿐이다.","나는 그곳부터 가 보기로 했다.","단서가 하나 모일 때마다, 아직 이름 모를 그 소녀의 모습이 흐릿하게 떠오르기 시작했다."]}];
 let proI=-1,proL=0,proFlip=false;const SKIP=/[?&](skip|clean|end|epi|inn|go=)/.test(location.search);
-const VO={a:null,play(i,cb){this.stop();const a=new Audio("vo/"+String(i).padStart(2,"0")+".mp3");a.volume=.95;this.a=a;SFX.duck(1);const fin=()=>{if(this.a===a){this.a=null;SFX.duck(0);}cb&&cb();};a.onended=fin;a.play().catch(fin);},
- stop(){const a=this.a;if(!a)return;this.a=null;a.onended=null;let v=a.volume;const iv=setInterval(()=>{v-=.12;if(v<=0){a.pause();clearInterval(iv);}else a.volume=v;},30);SFX.duck(0);}};
+const VO={a:null,els:[new Audio(),new Audio()],k:0,iv:[0,0],
+ unlock(){if(this.ok)return;this.ok=1;this.els.forEach(e=>{e.preload="auto";e.muted=true;e.src="vo/00.mp3";const p=e.play();if(p&&p.then)p.then(()=>{e.pause();e.currentTime=0;e.muted=false;}).catch(()=>{e.muted=false;});else e.muted=false;});},
+ play(i,cb){this.stop();this.k^=1;const n=this.k,a=this.els[n];clearInterval(this.iv[n]);a.onended=null;a.muted=false;a.src="vo/"+String(i).padStart(2,"0")+".mp3";a.volume=.95;this.a=a;SFX.duck(1);const fin=()=>{if(this.a===a){this.a=null;SFX.duck(0);}cb&&cb();};a.onended=fin;const p=a.play();if(p&&p.catch)p.catch(fin);},
+ stop(){const a=this.a;if(!a)return;this.a=null;a.onended=null;const n=this.els.indexOf(a);let v=a.volume;clearInterval(this.iv[n]);this.iv[n]=setInterval(()=>{v-=.12;if(v<=0){a.pause();clearInterval(this.iv[n]);}else a.volume=v;},30);SFX.duck(0);}};
+addEventListener("pointerdown",()=>VO.unlock(),{capture:true,once:true});addEventListener("keydown",()=>VO.unlock(),{capture:true,once:true});
 const voOff=(L,i)=>L.slice(0,i).reduce((n,x)=>n+x.lines.length,0);
 function proEnd(){VO.stop();if(!$("pro")||$("fade").classList.contains("on"))return;$("fade").classList.add("on");setTimeout(()=>{$("pro").classList.remove("on");$("pro").remove();S.overlay=true;for(const k in keys)keys[k]=false;placeAudio();setTimeout(()=>$("fade").classList.remove("on"),900);setTimeout(startGuide,3200);},2300);}
 function proNext(){const P0=PRO[proI];
