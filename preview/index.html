@@ -490,6 +490,12 @@ body.clean #portrait .plb{display:none}
 #end.fin{z-index:90}#end.fin .rec{display:none}
 #end.fin .bottle{transition:opacity 1.2s}
 #irCur{width:36.8px;height:37.4px;margin:-12.2px 0 0 -12.1px;background:url(img_mag.png) 0 0/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;image-rendering:pixelated;pointer-events:none}#irCur::after{content:none}
+#lcap{display:flex;flex-direction:column;align-items:center;gap:16px;color:#ddd6c7;opacity:0;transition:opacity 1.2s ease .3s;text-align:center;padding:0 8vw}#lcap.on{opacity:1}#lcap b{font-size:26px;letter-spacing:.3em;font-weight:700}#lcap p{margin:0;font-size:16px;letter-spacing:.04em;opacity:.8}
+#bigStamp{position:fixed;left:50%;top:44%;width:min(300px,26vw);aspect-ratio:420/230;margin-left:calc(min(300px,26vw)/-2);background:url(img_stamp.png) center/contain no-repeat;z-index:150;pointer-events:none;opacity:0;transform:translateY(-50%) rotate(-8deg) scale(2.4)}
+#bigStamp.on{animation:bigStamp 2.2s ease forwards}
+@keyframes bigStamp{0%{opacity:0;transform:translateY(-50%) rotate(-8deg) scale(2.4)}14%{opacity:.95;transform:translateY(-50%) rotate(-8deg) scale(.96)}20%{transform:translateY(-50%) rotate(-8deg) scale(1)}75%{opacity:.95}100%{opacity:0;transform:translateY(-50%) rotate(-8deg) scale(1)}}
+#report .rphoto.glow{animation:porGlow 2.4s ease}#portrait.glow{animation:porGlow2 2.4s ease}@keyframes porGlow2{0%{filter:drop-shadow(0 4px 6px rgba(22,19,17,.85))}25%{filter:brightness(1.45) drop-shadow(0 0 14px rgba(232,223,205,.75));transform:rotate(2.5deg) scale(1.1)}100%{transform:rotate(2.5deg)}}
+@keyframes porGlow{0%{filter:none}25%{filter:brightness(1.45) drop-shadow(0 0 14px rgba(232,223,205,.75));transform:scale(1.06)}100%{filter:none;transform:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -539,7 +545,7 @@ body.clean #portrait .plb{display:none}
 <div class="row"><span></span><button type="button" id="oKeyReset">조작키 기본값으로</button></div></section></div></div>
 <div class="foot"><button type="button" id="oHome">처음으로</button><button type="button" id="oBack">계속하기</button></div>
 </div></div>
-<div id="load"><span id="ltxt">불러오는 중</span><div id="bar"><i></i></div></div>
+<div id="load"><div id="lcap"><b></b><p></p></div><span id="ltxt">불러오는 중</span><div id="bar"><i></i></div></div>
 <div id="toast" class="paper"></div>
 <div id="nar" class="paper" role="status" aria-live="polite"><p id="narT"></p><small id="narS"></small><i class="narMore">▼ 클릭하여 계속</i></div>
 <script type="module">
@@ -637,9 +643,13 @@ function missHint(P,mN){const bad=P.ans.map((a,k)=>a.includes(S.fill[P.id+":"+k]
  if(need!=="p"){const got=a.some(id=>S.found[id]);t+=got?" 이미 모은 단서 중에 있다.":(need==="s"?" 아직 맡지 못한 향이다. 수첩을 들고 이곳을 다시 둘러보자.":" 아직 살펴보지 못한 물건이다. 이곳을 다시 둘러보자.");}
  else t+=" 이곳의 단서 중 다른 장소를 가리키는 것이 있다.";
  toast(t);}
+const LOADL={workshop:"꽃 기름 냄새가 골목 끝까지 배어 있었다.",lab:"오래 비워 둔 저택에는 아직 낯선 약품 냄새가 남아 있었다.",cave:"사람이 칠 년을 숨어 지냈다기엔, 굴은 너무 조용했다.",baldini:"한때 파리에서 가장 향기롭던 가게였다.",marais:"온갖 냄새가 뒤섞인 골목에서, 단 하나의 향이 시작되었다.",exec:"광장에는 아침부터 사람들이 모여 수군거리고 있었다."};
+function stampFx(){try{const a=new Audio("snd/stamp.mp3");a.volume=Math.min(1,OPT.sfx*1.6);a.play().catch(()=>{});}catch(e){}
+ let st=$("bigStamp");if(!st){st=document.createElement("div");st.id="bigStamp";document.body.appendChild(st);}st.classList.remove("on");void st.offsetWidth;st.classList.add("on");setTimeout(()=>st.classList.remove("on"),2200);
+ document.querySelectorAll("#report .rphoto,#portrait").forEach(e=>{e.classList.remove("glow");void e.offsetWidth;e.classList.add("glow");setTimeout(()=>e.classList.remove("glow"),2400);});}
 function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
  const okN=P.ans.filter((a,k)=>a.includes(S.fill[P.id+":"+k])).length;if(okN<P.ans.length){SFX.wrong();S.miss=S.miss||{};const mN=S.miss[P.id]=(S.miss[P.id]||0)+1;if(mN>=2)setTimeout(()=>missHint(P,mN),60);if(mN>=3)return;const KN=["한","두","세","네","다섯"];toast((okN?KN[P.ans.length-1]+" 칸 중 "+KN[okN-1]+" 칸만 맞는 것 같다.":(P.ans.length===2?"두 칸 모두":KN[P.ans.length-1]+" 칸 모두")+" 맞지 않는 것 같다.")+" 다시 한 번 단서들을 확인해보자.");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
- S.done[P.id]=true;SFX.right();renderReport();const nx=pi+1;
+ S.done[P.id]=true;SFX.right();renderReport();stampFx();const nx=pi+1;
  if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서에서 '"+(({workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"광장"})[PLACES[nx].id]||PLACES[nx].name)+"' 탭을 열면 "+PLACES[nx].name+"(으)로 이동할 수 있다"),300);}}
  else if(!ended){if(P.nar&&P.id!=="exec"){setTimeout(()=>{narrate(P.nar,"");narDone=()=>{if(!ended)setTimeout(showEnd,700);};},300);}else setTimeout(showEnd,900);}}
 /* ---------- 소리와 음악: 파일 없이 브라우저에서 직접 만든다 ---------- */
@@ -918,7 +928,7 @@ window.__blocked=(x,z)=>blocked(x,z);function robustBox(m){const xs=[],zs=[];m.f
 function goFloor(f){const P=PLACES[S.place];SFX.stairs();toast(floorOf(P).stair.msg,3500);go(S.place,f);}
 async function go(i,fl){
  if(S.loading||(i===S.place&&(fl??0)===S.floor))return;S.loading=true;S.place=i;S.floor=fl??0;placeAudio();const P=floorOf(PLACES[i]);S.spd=P.spd||1;
- $("placeName").textContent=P.name+(P.tag?" · "+P.tag:"");const fadeIn=mesh?new Promise(r=>setTimeout(r,1400)):Promise.resolve();$("load").classList.remove("off");$("bar").firstChild.style.width="0";$("ltxt").textContent="";
+ $("placeName").textContent=P.name+(P.tag?" · "+P.tag:"");const fadeIn=mesh?new Promise(r=>setTimeout(r,1400)):Promise.resolve();$("load").classList.remove("off");{const LC=$("lcap");LC.querySelector("b").textContent=P.name+(P.tag?" · "+P.tag:"");LC.querySelector("p").textContent=LOADL[P.id]||"";LC.classList.remove("on");requestAnimationFrame(()=>requestAnimationFrame(()=>LC.classList.add("on")));}$("bar").firstChild.style.width="0";$("ltxt").textContent="";
  try{let raw;if(/claude/.test(location.hostname)){raw=await fetchBytes(P.file);}else{try{raw=await fetchBytes(P.local);}catch(e){raw=await fetchBytes(P.file);}}const bytes=unzipStored(raw);
   $("ltxt").textContent="불러오는 중";
   const next=new SplatMesh({fileBytes:bytes,fileName:P.id+".spz"});await next.initialized;if(P.local2&&!/claude/.test(location.hostname)){const b2=unzipStored(await fetchBytes(P.local2));const m2=new SplatMesh({fileBytes:b2,fileName:P.id+"2.spz"});await m2.initialized;next.add(m2);}
