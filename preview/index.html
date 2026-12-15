@@ -528,6 +528,7 @@ body.mob:has(#guide.on) #joy{display:block!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #joy,#joy i{image-rendering:pixelated}
 .mobOnly{display:none!important}body.mob #warn.p2 .mobOnly{display:block!important}body.mob .pcOnly{display:none!important}
+body:has(#nar.on) #aim,body:has(#noteV.on) #aim,body:has(#repV.on) #aim,body:has(#optV.on) #aim,body:has(#nar.on) #cross,body:has(#repV.on) #cross,body:has(#optV.on) #cross{opacity:0!important;transition:opacity .3s}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -663,9 +664,10 @@ const PLACES = [
  ]}
 ];
 const TOTAL = PLACES.reduce((n,p)=>n+p.clues.length,0);
-let narAt=0,narDone=null,narQ=[],narSub="";let narVo=[];const NVO={workshop:0,lab:3,cave:4,baldini:5,marais:7,exec:11};function narShow(){const t=narQ.shift();if(narVo.length)VO.play(narVo.shift());$("narT").textContent=t;$("narS").textContent=narQ.length?"":narSub;$("nar").classList.add("on");narAt=performance.now();}
+let narAt=0,narDone=null,narQ=[],narSub="";let narVo=[];const NVO={workshop:0,lab:3,cave:4,baldini:5,marais:7,exec:11};let narTok=0;function narShow(){const t=narQ.shift(),tok=++narTok;if(narVo.length){const t0=performance.now();VO.play(narVo.shift(),()=>{if(performance.now()-t0<1200)return;setTimeout(()=>{if(tok===narTok&&$("nar").classList.contains("on"))narAdv();},900);});}$("narT").textContent=t;$("narS").textContent=narQ.length?"":narSub;$("nar").classList.add("on");narAt=performance.now();}
 function narrate(t,sub,vo){narQ=String(t).split(/(?<=[.!?]["”’]?)\s+/).filter(x=>x.trim());narVo=vo!=null?narQ.map((_,k)=>"n"+(vo+k)):[];narSub=sub||"";narShow();}
-function narOff(e){if(!$("nar").classList.contains("on")||performance.now()-narAt<900)return;if(narQ.length){e.preventDefault();e.stopImmediatePropagation();SFX.card();narShow();return;}$("nar").classList.remove("on");e.preventDefault();e.stopImmediatePropagation();if(narDone){const f=narDone;narDone=null;f();}}
+function narAdv(){narTok++;if(narQ.length){SFX.card();narShow();return;}$("nar").classList.remove("on");if(narDone){const f=narDone;narDone=null;f();}}
+function narOff(e){if(!$("nar").classList.contains("on"))return;if(e.repeat||performance.now()-narAt<900){if(e.type==="keydown"){e.preventDefault();e.stopImmediatePropagation();}return;}e.preventDefault();e.stopImmediatePropagation();narAdv();}
 addEventListener("pointerdown",narOff,true);addEventListener("keydown",narOff,true);
 function unlockCheck(){}
 function missHint(P,mN){const bad=P.ans.map((a,k)=>a.includes(S.fill[P.id+":"+k])?-1:k).filter(k=>k>=0);
