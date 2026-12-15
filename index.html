@@ -677,7 +677,7 @@ const SFX=(()=>{let ac=null,master,sfxB,musB,verb,amb=null,nb=null,mus=null;cons
   const vg=ac.createGain();vg.gain.value=.55;verb.connect(vg);vg.connect(master);
   for(const k in BUFSRC)fetch(BUFSRC[k]).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(d=>{BUF[k]=d;if(k==="square"&&amb&&amb.want==="exec")fx.amb("exec",true);}).catch(()=>{});
   return true;}
- function play(buf,off,dur,g,rate,dst){const s=ac.createBufferSource();s.buffer=buf;s.playbackRate.value=rate||1;const a=ac.createGain();a.gain.value=g;s.connect(a);a.connect(dst);s.start(ac.currentTime,off||0,dur);return s;}
+ function play(buf,off,dur,g,rate,dst){const s=ac.createBufferSource();s.buffer=buf;s.playbackRate.value=rate||1;const a=ac.createGain();a.gain.value=g;if(dur>2){const e=ac.currentTime+dur/(rate||1);a.gain.setValueAtTime(g,e-.5);a.gain.linearRampToValueAtTime(0,e);}s.connect(a);a.connect(dst);s.start(ac.currentTime,off||0,dur);return s;}
  function out(bus,wet){const g=ac.createGain();g.connect(bus);if(wet){const w=ac.createGain();w.gain.value=wet;g.connect(w);w.connect(verb);}return g;}
  function noise(t,dur,type,f,q,g,att,dst){const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const a=ac.createGain();a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+(att||.005));a.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(a);a.connect(dst);s.start(t,Math.random()*1.5);s.stop(t+dur+.05);return fl;}
  function tone(t,f,dur,g,type,dst,att){const o=ac.createOscillator();o.type=type||"sine";o.frequency.value=f;const a=ac.createGain();a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(g,t+(att||.01));a.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(a);a.connect(dst);o.start(t);o.stop(t+dur+.05);return o;}
@@ -710,7 +710,7 @@ const SFX=(()=>{let ac=null,master,sfxB,musB,verb,amb=null,nb=null,mus=null;cons
   tick(){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.1);noise(t,.08,"lowpass",300,.8,.18,.004,o);grains(t,.06,3,1500,2500,.025,o);},
   wrong(){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.4);noise(t,.25,"lowpass",110,.8,.35,.01,o);tone(t,55,1.4,.18,"sine",o,.05);tone(t,58.27,1.4,.1,"sine",o,.05);},
   right(){if(!ok())return;const t=ac.currentTime,o=out(sfxB,.6);[73.42,110,146.83,220].forEach((f,i)=>tone(t+i*.12,f,3.5,.08-i*.012,"sine",o,.5));},
-  stairs(){if(!ok())return;if(BUF.stairs){play(BUF.stairs,0,7,.8,1,out(sfxB,.1));return;}for(let i=0;i<7;i++)setTimeout(()=>{const t=ac.currentTime,o=out(sfxB,.25),v=.9+Math.random()*.2;
+  stairs(){if(!ok())return;if(BUF.stairs){play(BUF.stairs,0,6,.8,1,out(sfxB,.1));return;}for(let i=0;i<7;i++)setTimeout(()=>{const t=ac.currentTime,o=out(sfxB,.25),v=.9+Math.random()*.2;
     tone(t,70*v,.35,.22,"sine",o,.01);noise(t,.3,"lowpass",220*v,.7,.16,.015,o);
     if(Math.random()<.7){const c=ac.createOscillator();c.type="sawtooth";const f=ac.createBiquadFilter();f.type="bandpass";f.frequency.value=900;f.Q.value=6;const a=ac.createGain();const st=t+.05+Math.random()*.1,d=.25+Math.random()*.25;
      c.frequency.setValueAtTime(140+Math.random()*60,st);c.frequency.linearRampToValueAtTime(110+Math.random()*40,st+d);a.gain.setValueAtTime(0,st);a.gain.linearRampToValueAtTime(.02,st+.05);a.gain.exponentialRampToValueAtTime(.0001,st+d);
@@ -1033,7 +1033,7 @@ $("book").addEventListener("click",toggleBook);
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),tmp=new THREE.Vector3();
 function hit(cx,cy){if(S.place<0||S.loading)return null;
  v2.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);ray.setFromCamera(v2,camera);
- let best=null,bd=1e9;const FL=floorOf(PLACES[S.place]);for(const c of curClues().concat(FL.stair&&!S.up?[Object.assign({stairGo:true},FL.stair)]:[])){if(!c.stairGo&&(c.kind==="s")!==S.up)continue;
+ let best=null,bd=1e9;const FL=floorOf(PLACES[S.place]);for(const c of curClues().concat(FL.stair?[Object.assign({stairGo:true},FL.stair)]:[])){if(!c.stairGo&&(c.kind==="s")!==S.up)continue;
   tmp.set(...c.p);const sph=new THREE.Sphere(tmp,c.r);const pt=ray.ray.intersectSphere(sph,new THREE.Vector3());
   if(pt){const d=pt.distanceTo(camera.position);if(d<bd&&d<(c.reach||PLACES[S.place].reach||3.2)){bd=d;best=c;}}}
  return best;}
