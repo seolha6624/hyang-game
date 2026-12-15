@@ -834,7 +834,11 @@ $("oSfx").addEventListener("input",e=>{OPT.sfx=+e.target.value;applyOpt();saveOp
 $("oSfx").addEventListener("change",()=>SFX.tick());
 $("oBri").addEventListener("input",e=>{OPT.bright=+e.target.value;applyOpt();saveOpt();});
 $("oSens").addEventListener("input",e=>{OPT.sens=+e.target.value;saveOpt();});
-$("oFull").addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});setTimeout(()=>$("oFull").textContent=document.fullscreenElement?"끄기":"켜기",300);});
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function fsOn(){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(!f||fsEl())return;try{const r=f.call(d);if(r&&r.catch)r.catch(()=>{});}catch(e){}}
+function fsOff(){const f=document.exitFullscreen||document.webkitExitFullscreen;if(f)try{const r=f.call(document);if(r&&r.catch)r.catch(()=>{});}catch(e){}}
+$("oFull").addEventListener("click",()=>{if(fsEl())fsOff();else fsOn();setTimeout(()=>$("oFull").textContent=fsEl()?"끄기":"켜기",300);});
+if(navigator.maxTouchPoints>1&&!/Windows|Android/.test(navigator.userAgent)){let t=0;const go=()=>{if(t++>2||fsEl())return;fsOn();};addEventListener("pointerup",go,true);addEventListener("touchend",go,true);}
 $("oKeys").addEventListener("click",e=>{const b=e.target.closest("[data-kb]");if(!b)return;keyWait=b.dataset.kb;b.textContent="키를 누르세요";b.classList.add("wait");});
 addEventListener("keydown",e=>{if(!keyWait)return;e.preventDefault();e.stopImmediatePropagation();if(e.code!=="Escape"){for(const k in K)if(K[k]===e.code&&k!==keyWait)K[k]=K[keyWait];K[keyWait]=e.code;OPT.keys=Object.assign({},K);saveOpt();}keyWait=null;keyLabels();},true);
 $("oKeyReset").addEventListener("click",()=>{Object.assign(K,KDEF);OPT.keys=Object.assign({},K);saveOpt();keyLabels();});

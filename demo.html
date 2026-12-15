@@ -2,6 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="향의 장부">
+<link rel="manifest" href="manifest_demo.json">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>향의 장부</title>
 <meta name="claude:search" content="18세기 향수 공방과 실험실을 1인칭으로 걸으며 단서를 모으는 디더 그래픽 수사 게임 화면. 손에 든 장부를 펼치면 향만 보이고, 단서를 클릭하면 쪽지가 뜨며, 서류 아이콘을 열면 빈칸이 있는 수사 보고서가 나온다. 오른쪽 위 초상이 진행도를 보여 준다. 탐정 게임, 케이스북 UI.">
@@ -803,7 +808,11 @@ $("oSfx").addEventListener("input",e=>{OPT.sfx=+e.target.value;applyOpt();saveOp
 $("oSfx").addEventListener("change",()=>SFX.tick());
 $("oBri").addEventListener("input",e=>{OPT.bright=+e.target.value;applyOpt();saveOpt();});
 $("oSens").addEventListener("input",e=>{OPT.sens=+e.target.value;saveOpt();});
-$("oFull").addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});setTimeout(()=>$("oFull").textContent=document.fullscreenElement?"끄기":"켜기",300);});
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function fsOn(){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;if(!f||fsEl())return;try{const r=f.call(d);if(r&&r.catch)r.catch(()=>{});}catch(e){}}
+function fsOff(){const f=document.exitFullscreen||document.webkitExitFullscreen;if(f)try{const r=f.call(document);if(r&&r.catch)r.catch(()=>{});}catch(e){}}
+$("oFull").addEventListener("click",()=>{if(fsEl())fsOff();else fsOn();setTimeout(()=>$("oFull").textContent=fsEl()?"끄기":"켜기",300);});
+if(navigator.maxTouchPoints>1&&!/Windows|Android/.test(navigator.userAgent)){let t=0;const go=()=>{if(t++>2||fsEl())return;fsOn();};addEventListener("pointerup",go,true);addEventListener("touchend",go,true);}
 $("oKeys").addEventListener("click",e=>{const b=e.target.closest("[data-kb]");if(!b)return;keyWait=b.dataset.kb;b.textContent="키를 누르세요";b.classList.add("wait");});
 addEventListener("keydown",e=>{if(!keyWait)return;e.preventDefault();e.stopImmediatePropagation();if(e.code!=="Escape"){for(const k in K)if(K[k]===e.code&&k!==keyWait)K[k]=K[keyWait];K[keyWait]=e.code;OPT.keys=Object.assign({},K);saveOpt();}keyWait=null;keyLabels();},true);
 $("oKeyReset").addEventListener("click",()=>{Object.assign(K,KDEF);OPT.keys=Object.assign({},K);saveOpt();keyLabels();});
