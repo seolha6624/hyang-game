@@ -790,7 +790,7 @@ window.SFX=SFX;
 function placeAudio(){if(S.place<0||document.querySelector("#pro.on,#intro:not(.off),#warn:not(.off),#end.on,#epi.on"))return;SFX.amb(PLACES[S.place].id);SFX.music(PLACES[S.place].id);}
 addEventListener("pointerdown",()=>{if(SFX.init()&&!window.__ambOn){window.__ambOn=1;placeAudio();}},true);addEventListener("keydown",()=>{if(SFX.init()&&!window.__ambOn){window.__ambOn=1;placeAudio();}},true);
 let stepAcc=0;
-const DITHER = { height:432, lo:0.18, hi:0.64 };
+const DITHER = { height:(/[?&]mobile/.test(location.search)||matchMedia("(pointer:coarse)").matches)?640:432, lo:0.18, hi:0.64 };
 const EYE=1.5, WALK=1.6, RUN=3.2;
 const S = { done:{}, open:{0:true}, place:-1, floor:0, up:false, found:{}, order:[], fill:{}, sel:null, overlay:false, loading:false };
 if(/[?&](all|go=)/.test(location.search))PLACES.forEach((_,i)=>S.open[i]=true);
