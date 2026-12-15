@@ -476,7 +476,7 @@ body.clean #portrait .plb{display:none}
 #innRoom{position:fixed;inset:0;z-index:85;display:none;background:#0b0906;overflow:hidden;cursor:none}#innRoom.on{display:block}#innRoom .rm{position:absolute;left:50%;top:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%);background:url(inn/3.png) center/100% 100% no-repeat;image-rendering:pixelated}#innRoom .hs{position:absolute}#innRoom .hs.last{z-index:0}#innRoom .hs:not(.last){z-index:1}#irCur{position:fixed;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#ddd6c7;box-shadow:0 0 0 1px #0b0906;pointer-events:none;z-index:3}#irLbl{position:fixed;transform:translateX(-50%);padding:4px 10px;font:600 14px "EB Garamond","Nanum Myeongjo",serif;color:#ddd6c7;background:rgba(11,9,6,.75);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;z-index:3}#irLbl.on{opacity:1}
 #innRoom svg.hair{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #innRoom svg.hair path{stroke-width:1.6px}
-#innRoom .mk{position:absolute;width:0;height:0;pointer-events:none;transition:opacity 1s}
+#innRoom .mk{position:absolute;pointer-events:none;transition:opacity 1s;backdrop-filter:brightness(1.55) contrast(1.25);-webkit-backdrop-filter:brightness(1.55) contrast(1.25);-webkit-mask:radial-gradient(closest-side,#000 62%,transparent);mask:radial-gradient(closest-side,#000 62%,transparent);animation:irHl 2.6s ease-in-out infinite}@keyframes irHl{0%,100%{opacity:.55}50%{opacity:1}}#innRoom .mk.wait,#innRoom .mk.gone{opacity:0!important;animation:none}
 #innRoom .mk.wait,#innRoom .mk.gone{opacity:0}
 #innRoom .mk i{position:absolute;width:4px;height:4px;margin:-2px;box-shadow:0 0 3px rgba(221,214,199,.6);background:#ddd6c7;border-radius:50%;opacity:0;animation:irDot 2.4s ease-in-out infinite}
 @keyframes irDot{0%,100%{opacity:0;transform:translateY(2px)}45%{opacity:.85}70%{opacity:.4;transform:translateY(-6px)}}
@@ -1120,9 +1120,9 @@ drawBook();progress();{const m=location.search.match(/[?&]go=([a-z0-9]+)(?:-(\d)
 let ended=false;
 function showEnd(){if(ended)return;ended=true;SFX.end();S.overlay=true;exitLock();$("fade").classList.add("on");setTimeout(innStart,2400);}
 const INN=[{img:"inn/1.png",lines:["바다 쪽 길을 따라 라 나풀에 닿았을 때는 이미 아침이었다.","여관 2층의 창문 하나가 조금 열려 있었다.","나는 계단을 올라 그 방의 문을 열었다."]}];
-const ROOM=[{id:"win",name:"열린 창문",b:[22,0,21,35],m:[33,17],t:"창문이 조금 열려 있다. 바깥 벽에는 사다리를 걸쳐 둔 자국이 남아 있다."},{id:"sill",name:"창틀의 발자국",b:[22,35,21,7],m:[30,38.5],t:"창틀에 흙 묻은 발자국이 찍혀 있다. 누군가 밤사이 이 창으로 들어왔다가 다시 나갔다."},{id:"hair",name:"베개 위의 머리카락",b:[61,38,22,13],m:[69,46.5],t:"베개 위에 붉은 머리카락 한 가닥이 남아 있었다."},{id:"bed",name:"빈 침대",b:[42,51,42,38],m:[62,66],last:1,t:"침대는 비어 있었다."}];
+const ROOM=[{id:"win",name:"열린 창문",b:[22,0,21,35],m:[33,17],t:"창문이 조금 열려 있다. 바깥 벽에는 사다리를 걸쳐 둔 자국이 남아 있다."},{id:"sill",name:"창틀의 발자국",b:[22,35,21,7],m:[30,38.5],t:"창틀에 흙 묻은 발자국이 찍혀 있다. 누군가 밤사이 이 창으로 들어왔다가 다시 나갔다."},{id:"hair",name:"베개 위의 머리카락",b:[67,38.5,11.5,13],m:[69,46.5],t:"베개 위에 붉은 머리카락 한 가닥이 남아 있었다."},{id:"bed",name:"빈 침대",b:[42,51,42,38],m:[62,66],last:1,t:"침대는 비어 있었다."}];
 function innRoom(){const R=$("innRoom");R.classList.add("on");setTimeout(()=>$("fade").classList.remove("on"),300);const got={};const lb=$("irLbl"),cur=$("irCur");
- const box=R.querySelector(".rm");box.innerHTML='<svg class="hair" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M66.4 46.6 C67.2 45.4 67.9 47.4 68.8 46.2 S70.1 45.6 70.6 46.9 S71.6 47.6 72.2 46.8" fill="none" stroke="#a8392a" stroke-width=".32" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';const mk={};ROOM.forEach(h=>{const m=document.createElement("div");m.className="mk"+(h.last?" wait":"");m.style.left=h.m[0]+"%";m.style.top=h.m[1]+"%";for(let i=0;i<22;i++){const o=document.createElement("i");const a=Math.random()*6.28,r=Math.random()**.7*26;o.style.cssText=`left:${Math.cos(a)*r}px;top:${Math.sin(a)*r*.7}px;animation-delay:${(Math.random()*2.4).toFixed(2)}s`;m.appendChild(o);}box.appendChild(m);mk[h.id]=m;const d=document.createElement("div");d.className="hs"+(h.last?" last":"");d.style.cssText=`left:${h.b[0]}%;top:${h.b[1]}%;width:${h.b[2]}%;height:${h.b[3]}%`;d.dataset.id=h.id;box.appendChild(d);
+ const box=R.querySelector(".rm");box.innerHTML='';const mk={};ROOM.forEach(h=>{const m=document.createElement("div");m.className="mk"+(h.last?" wait":"");m.style.cssText=`left:${h.b[0]}%;top:${h.b[1]}%;width:${h.b[2]}%;height:${h.b[3]}%`;box.appendChild(m);mk[h.id]=m;const d=document.createElement("div");d.className="hs"+(h.last?" last":"");d.style.cssText=`left:${h.b[0]}%;top:${h.b[1]}%;width:${h.b[2]}%;height:${h.b[3]}%`;d.dataset.id=h.id;box.appendChild(d);
   d.addEventListener("mouseenter",()=>{if(h.last&&Object.keys(got).length<3)return;lb.textContent=h.name+(got[h.id]?"":" · 살펴보기 ")+"";lb.classList.add("on");});d.addEventListener("mouseleave",()=>lb.classList.remove("on"));
   d.addEventListener("click",e=>{if($("nar").classList.contains("on"))return;if(h.last&&Object.keys(got).length<3)return;if(got[h.id])return;got[h.id]=1;mk[h.id].classList.add("gone");if(Object.keys(got).length===3)mk.bed.classList.remove("wait");SFX.clue("o",true);lb.classList.remove("on");
    if(h.last){narrate(h.t,"");narDone=()=>{$("fade").classList.add("on");setTimeout(()=>{R.classList.remove("on");showEnd2();},2400);};}else{narrate(h.t,"");if(Object.keys(got).length===3)narDone=()=>toast("이제 침대 쪽을 살펴보자.",3500);}});});
@@ -1132,7 +1132,7 @@ function innStart(){closeAll();S.overlay=true;epList=INN;epI=-1;epL=0;epDone=fal
  epAfter=()=>{$("fade").classList.add("on");setTimeout(()=>{$("epi").classList.remove("on");$("eA").classList.remove("on");$("eB").classList.remove("on");$("epiCap").innerHTML="";epList=null;epI=-1;epL=0;$("epiSkip").style.display="";innRoom();},2000);};epiNext();}
 function showEnd2(){closeAll();S.overlay=true;setTimeout(()=>$("fade").classList.remove("on"),500);
  const e=$("end");e.classList.add("on");drawPortrait($("endC"),1);requestAnimationFrame(()=>e.classList.add("show"));
- e.classList.remove("fin");const ps=e.querySelectorAll(".rec p");let k=0;const nx=()=>{if(k>=ps.length){setTimeout(()=>$("endR").classList.add("on"),500);return;}ps[k].classList.add("on");VO.play(17+k,()=>{k++;setTimeout(nx,350);});};
+ e.classList.remove("fin");const ps=e.querySelectorAll(".rec p");let k=0;const nx=()=>{if(k>=ps.length){setTimeout(()=>$("endR").click(),2600);return;}ps[k].classList.add("on");VO.play(17+k,()=>{k++;setTimeout(nx,350);});};
  setTimeout(()=>VO.play(16,()=>setTimeout(nx,350)),1600);}
 const EPI=[
  {img:"ep/1.png",lines:["그는 소녀들을 죽이고, 그 몸에 밴 향을 하나씩 병에 모았다.", "스물다섯 번째 병은 로르의 향이었다.", "그는 그 향들을 섞어 단 하나의 향수를 완성했다."]},
@@ -1179,6 +1179,7 @@ $("epi").addEventListener("click",e=>{if(e.target.id==="epiR"){location.reload()
 addEventListener("keydown",e=>{if($("epi").classList.contains("on")&&!epDone&&(e.code==="Space"||e.code==="Enter")){e.preventDefault();e.stopImmediatePropagation();epiNext();}},true);
 if(/[?&]epi/.test(location.search))setTimeout(()=>{ended=true;S.overlay=true;epiStart();},500);
 if(/[?&]end/.test(location.search))setTimeout(showEnd,500);
+if(/[?&]inn/.test(location.search))setTimeout(()=>{ended=true;S.overlay=true;innRoom();},500);
 
 /* ---------- 첫 진입 안내: 실제 화면 위에서 하나씩 짚어 준다 ---------- */
 const GT={
@@ -1186,7 +1187,8 @@ const GT={
  cross:{el:["cross"],pad:34,side:"r",h:"조사하기",k:"mouse",p:["조준점을 물건에 맞추고 클릭하십시오."]},
  book:{el:["book"],pad:0,sc:.7,side:"t",h:"수첩",k:"q",p:["Q를 누르면 수첩을 들고 내립니다."]},
  docBtn:{el:["docBtn"],pad:10,side:"r",h:"수사 보고서",k:"e",p:["E를 누르면 보고서가 열립니다."]},
- portrait:{el:["portrait"],pad:8,side:"b",h:"마지막 소녀의 초상",p:["단서가 모일수록 선명해집니다."]}};
+ portrait:{el:["portrait"],pad:8,side:"b",h:"마지막 소녀의 초상",p:["단서가 모일수록 선명해집니다."]},
+ gearBtn:{el:["gearBtn"],pad:10,side:"t",h:"설정",p:["톱니바퀴를 누르면 설정이 열립니다."]}};
 const GUIDE=[
  {t:["place"],h:"현재 장소",p:["다른 장소로 옮기면 이곳의 이름이 바뀝니다."]},
  {t:[],row:1,h:"이동과 시점",p:["W A S D로 걸어서 이동합니다.","마우스를 움직여 시점을 돌립니다."]},
@@ -1231,7 +1233,7 @@ const PRO=[
  {img:"pro/4.png",lines:["그날 아침, 길바닥에서 낡은 장부 하나를 주웠다."]},
  {img:"pro/5.png",lines:["장부에는 향의 이름만이 빼곡했다.","장부를 들어 올리자, 보이지 않던 향들이 점처럼 떠올랐다.","이 장부는 소녀들을 죽인 자를 찾는 데 반드시 도움이 될 것이다.","그리고 그 길 끝에서, 다음 소녀에게 닿을 수 있을지도 모른다."]},
  {img:"pro/6.png",lines:["종이에는 꽃 기름 냄새가 배어 있었다.","그라스에서 이 냄새가 나는 곳은 향수 공방뿐이다.","나는 그곳부터 가 보기로 했다.","단서가 하나 모일 때마다, 아직 이름 모를 그 소녀의 모습이 흐릿하게 떠오르기 시작했다."]}];
-let proI=-1,proL=0,proFlip=false;const SKIP=/[?&](skip|clean|end|epi|go=)/.test(location.search);
+let proI=-1,proL=0,proFlip=false;const SKIP=/[?&](skip|clean|end|epi|inn|go=)/.test(location.search);
 const VO={a:null,play(i,cb){this.stop();const a=new Audio("vo/"+String(i).padStart(2,"0")+".mp3");a.volume=.95;this.a=a;SFX.duck(1);const fin=()=>{if(this.a===a){this.a=null;SFX.duck(0);}cb&&cb();};a.onended=fin;a.play().catch(fin);},
  stop(){const a=this.a;if(!a)return;this.a=null;a.onended=null;let v=a.volume;const iv=setInterval(()=>{v-=.12;if(v<=0){a.pause();clearInterval(iv);}else a.volume=v;},30);SFX.duck(0);}};
 const voOff=(L,i)=>L.slice(0,i).reduce((n,x)=>n+x.lines.length,0);
