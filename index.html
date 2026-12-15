@@ -503,6 +503,12 @@ body:has(#nar.on) #aim,body:has(#noteV.on) #aim,body:has(#repV.on) #aim,body:has
 #toast.big{top:32%;bottom:auto;font-size:21px;font-weight:700;padding:16px 34px;line-height:1.8;white-space:nowrap;z-index:120}
 body::after{content:"";position:fixed;inset:0;background:rgba(8,6,4,.62);z-index:96;opacity:0;pointer-events:none;transition:opacity .5s}
 body:has(#nar.on)::after{opacity:1}
+#theEnd{position:fixed;inset:0;z-index:220;background:#0b0906;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;cursor:pointer;transition:opacity 2s}
+#theEnd.on{display:flex}#theEnd.out{opacity:0}
+#theEnd p{margin:0 0 42px;font:600 22px/1.7 "Nanum Myeongjo",serif;color:#ddd6c7;white-space:nowrap;opacity:0;transition:opacity 1.6s}
+#theEnd p.on{opacity:1}
+#theEnd p.last{margin-top:44px;margin-bottom:22px;font-size:30px;font-weight:800;color:#c9675d}
+#theEnd p.te{margin:0;font:500 13px "EB Garamond",serif;letter-spacing:.35em;color:#8f826e}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/addons/","@sparkjsdev/spark":"./lib/spark.module.js"}}</script>
 </head>
@@ -1176,9 +1182,15 @@ const EPI=[
  {img:"ep/5.png",lines:["그르누이는 풀려났다.", "이듬해, 그는 자신이 태어난 파리로 돌아갔다.", "그는 남은 향수를 모두 머리 위로 쏟았다.", "향에 취한 사람들이 몰려들었고, 그는 그 속으로 사라졌다.", "아침에는 빈 병 하나만 남았다."]},
  {img:"ep/6.png",lines:["그가 만든 향수에서는 그녀의 냄새가 났다.", "내가 만든 초상은 그녀를 닮았다.", "아버지가 그 향을 딸이라 믿었듯, 나도 이 초상을 그녀라 믿을 뻔했다.", "그러나 나는 끝내 그녀를 만나지 못했다."]}];
 let epI=-1,epL=0,epF=false,epDone=false;
+const FRAMEIMG=new Image();FRAMEIMG.src="img_frame.png";
+function theEnd(done){let d=$("theEnd");if(!d){d=document.createElement("div");d.id="theEnd";d.innerHTML='<p>나는 단서를 모아<br>그녀의 초상을 완성했다.</p><p>그는 향을 모아<br>그녀의 향수를 완성했다.</p><p class="last">그러나 둘 중 어디에도, 그녀는 없다.</p><p class="te">- THE END -</p>';document.body.appendChild(d);}
+ $("fade").classList.remove("on");d.classList.add("on");const ps=d.querySelectorAll("p");ps.forEach((x,k)=>setTimeout(()=>x.classList.add("on"),900+k*(k===2?2600:1900)));
+ const ready=900+2*1900+2600+2200;let ok=false;setTimeout(()=>ok=true,ready);
+ const fin=e=>{if(!ok)return;e.preventDefault();e.stopPropagation();removeEventListener("pointerdown",fin,true);removeEventListener("keydown",fin,true);d.classList.add("out");setTimeout(()=>{d.remove();done();},2000);};
+ addEventListener("pointerdown",fin,true);addEventListener("keydown",fin,true);}
 function epiEnd(){if(epDone)return;epDone=true;VO.stop();$("epiCap").innerHTML="";$("fade").classList.add("on");
  setTimeout(()=>{$("eA").classList.remove("on");$("eB").classList.remove("on");$("epi").classList.add("noBar");const e=$("end");e.classList.add("on","fin");drawPortrait($("endC"),1);e.querySelector(".bottle").classList.add("on");requestAnimationFrame(()=>e.classList.add("show"));$("fade").classList.remove("on");
-  setTimeout(()=>shatter(()=>{e.classList.remove("on","show","fin");$("epiFin").classList.add("on");setTimeout(()=>$("fade").classList.remove("on"),300);setTimeout(()=>$("epiR").focus(),2000);}),5200);},2200);}
+  setTimeout(()=>shatter(()=>{e.classList.remove("on","show","fin");theEnd(()=>{$("epiFin").classList.add("on");});setTimeout(()=>$("fade").classList.remove("on"),300);setTimeout(()=>$("epiR").focus(),2000);}),5200);},2200);}
 function epiNext(){if(epDone)return;const EL=epList||EPI,P0=EL[epI];
  if(P0&&epL<P0.lines.length){if(!epList)VO.play(20+voOff(EPI,epI)+epL);else if(epList===INN)VO.play("i"+(voOff(INN,epI)+epL));else if(epList===INN2)VO.play("j"+(voOff(INN2,epI)+epL));else if(epList===INN3)VO.play("j"+(4+voOff(INN3,epI)+epL));else VO.stop();const p=document.createElement("p");p.textContent=P0.lines[epL];$("epiCap").appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add("on")));epL++;return;}
  epI++;if(epI>=EL.length){if(epAfter){const f=epAfter;epAfter=null;epDone=true;f();return;}epiEnd();return;}
@@ -1196,16 +1208,24 @@ function shatter(done){document.querySelectorAll("#end .lab").forEach(l=>l.class
    const px=rect.left+X*cw,py=rect.top+y*ch,u=X/sw;
    const v=y/sh,delay=letters?t0+(1-u)*1800+v*500+Math.random()*700:t0+(1-v)*1600+Math.random()*500;
    P.push({x:px,y:py,c:`rgb(${d[k]},${d[k+1]},${d[k+2]})`,s:Math.max(cw,ch)*step,t:delay,vx:letters?20+Math.random()*60:(Math.random()-.5)*14,vy:letters?-(10+Math.random()*30):Math.random()*20,l:letters&&Math.random()<.12?names[ni++%names.length]:null});}}
- grab(C,C.width,C.height,R,1,true,300);
+ const PH=C.parentElement,PR=PH.getBoundingClientRect(),pad=12,GR={left:PR.left-pad,top:PR.top-pad,width:PR.width+pad*2,height:PR.height+pad*2};
+ const comp=document.createElement("canvas");comp.width=Math.round(GR.width);comp.height=Math.round(GR.height);const cx=comp.getContext("2d");cx.imageSmoothingEnabled=false;
+ const rot=el=>{const m=new DOMMatrix(getComputedStyle(el).transform==="none"?undefined:getComputedStyle(el).transform);return Math.atan2(m.b,m.a);};
+ const pw=PH.offsetWidth,phh=PH.offsetHeight;cx.save();cx.translate(PR.left+PR.width/2-GR.left,PR.top+PR.height/2-GR.top);cx.rotate(rot(PH));cx.translate(-pw/2,-phh/2);
+ const cw0=C.offsetWidth,ch0=C.offsetHeight;cx.save();cx.translate(C.offsetLeft+cw0/2,C.offsetTop+ch0/2);cx.rotate(rot(C));cx.drawImage(C,-cw0/2,-ch0/2,cw0,ch0);cx.restore();
+ if(FRAMEIMG.complete&&FRAMEIMG.naturalWidth)cx.drawImage(FRAMEIMG,0,0,pw,phh);
+ const cap=PH.querySelector(".cap");if(cap){cx.fillStyle="#1c1611";cx.font='16px "EB Garamond","Nanum Myeongjo",serif';cx.textBaseline="alphabetic";const cs=cap.querySelectorAll("span,b");cx.textAlign="left";cx.fillText(cs[0]?cs[0].textContent:"",pw*.14,phh*.94);cx.textAlign="right";cx.fillText(cs[1]?cs[1].textContent:"",pw*.86,phh*.94);}
+ cx.restore();
+ grab(comp,comp.width>>1,comp.height>>1,GR,1,true,300);
  const bw=Math.max(24,Math.round(BR.width/2)),bh=Math.round(bw*BR.height/BR.width);grab(B,bw,bh,BR,1,false,900);
- C.style.visibility="hidden";B.style.visibility="hidden";
+ PH.style.visibility="hidden";B.style.visibility="hidden";
  const T0=performance.now();let last=T0,q5=0;
  (function f(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=now-T0;g.clearRect(0,0,innerWidth,innerHeight);let alive=0;
   for(const q of P){let a=1,x=q.x,y=q.y;
    if(t>q.t){const e=(t-q.t)/1000;q.vy+=260*dt;q.vx*=.995;q.x+=q.vx*dt;q.y+=q.vy*dt;x=q.x;y=q.y;a=Math.max(0,1-e/2.4);}
    if(a<=0)continue;alive++;g.globalAlpha=a;g.fillStyle=q.c;
    if(q.l&&t>q.t){g.font=`700 ${Math.max(9,q.s*3)}px "Nanum Myeongjo",serif`;g.fillText(q.l,x,y);}else g.fillRect(x,y,q.s+.3,q.s+.3);}
-  g.globalAlpha=1;if(alive&&t<9000)requestAnimationFrame(f);else{cv.remove();C.style.visibility="";B.style.visibility="";done();}
+  g.globalAlpha=1;if(alive&&t<9000)requestAnimationFrame(f);else{cv.remove();PH.style.visibility="";B.style.visibility="";done();}
   if(t>4800&&!q5){q5=1;$("fade").classList.add("on");setTimeout(()=>$("end").classList.remove("show"),2000);}
  })(T0);}
 $("endR").addEventListener("click",()=>{$("endR").disabled=true;$("endR").classList.remove("on");$("fade").classList.add("on");setTimeout(epiStart,2200);});
