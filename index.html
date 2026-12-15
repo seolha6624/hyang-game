@@ -491,7 +491,7 @@ body.clean #portrait .plb{display:none}
 #end.fin .bottle{transition:opacity 1.2s}
 #irCur{width:36.8px;height:37.4px;margin:-12.2px 0 0 -12.1px;background:url(img_mag.png) 0 0/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none;image-rendering:pixelated;pointer-events:none}#irCur::after{content:none}
 #lcap{display:flex;flex-direction:column;align-items:center;gap:16px;color:#ddd6c7;opacity:0;transition:opacity 1.2s ease .3s;text-align:center;padding:0 8vw}#lcap.on{opacity:1}#lcap b{font-size:26px;letter-spacing:.3em;font-weight:700}#lcap p{margin:0;font-size:16px;letter-spacing:.04em;opacity:.8}
-#bigStamp{position:fixed;left:50%;top:44%;width:min(300px,26vw);aspect-ratio:420/230;margin-left:calc(min(300px,26vw)/-2);background:url(img_stamp.png) center/contain no-repeat;z-index:150;pointer-events:none;opacity:0;transform:translateY(-50%) rotate(-8deg) scale(2.4)}
+#bigStamp{position:fixed;left:50%;top:44%;width:min(280px,24vw);aspect-ratio:420/402;margin-left:calc(min(280px,24vw)/-2);background:url(img_approved.png) center/contain no-repeat;z-index:150;pointer-events:none;opacity:0;transform:translateY(-50%) rotate(-8deg) scale(2.4)}
 #bigStamp.on{animation:bigStamp 2.2s ease forwards}
 @keyframes bigStamp{0%{opacity:0;transform:translateY(-50%) rotate(-8deg) scale(2.4)}14%{opacity:.95;transform:translateY(-50%) rotate(-8deg) scale(.96)}20%{transform:translateY(-50%) rotate(-8deg) scale(1)}75%{opacity:.95}100%{opacity:0;transform:translateY(-50%) rotate(-8deg) scale(1)}}
 #report .rphoto.glow{animation:porGlow 2.4s ease}#portrait.glow{animation:porGlow2 2.4s ease}@keyframes porGlow2{0%{filter:drop-shadow(0 4px 6px rgba(22,19,17,.85))}25%{filter:brightness(1.45) drop-shadow(0 0 14px rgba(232,223,205,.75));transform:rotate(2.5deg) scale(1.1)}100%{transform:rotate(2.5deg)}}
@@ -650,8 +650,8 @@ function stampFx(){try{const a=new Audio("snd/stamp.mp3");a.volume=Math.min(1,OP
 function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
  const okN=P.ans.filter((a,k)=>a.includes(S.fill[P.id+":"+k])).length;if(okN<P.ans.length){SFX.wrong();S.miss=S.miss||{};const mN=S.miss[P.id]=(S.miss[P.id]||0)+1;if(mN>=2)setTimeout(()=>missHint(P,mN),60);if(mN>=3)return;const KN=["한","두","세","네","다섯"];toast((okN?KN[P.ans.length-1]+" 칸 중 "+KN[okN-1]+" 칸만 맞는 것 같다.":(P.ans.length===2?"두 칸 모두":KN[P.ans.length-1]+" 칸 모두")+" 맞지 않는 것 같다.")+" 다시 한 번 단서들을 확인해보자.");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
  S.done[P.id]=true;SFX.right();renderReport();stampFx();const nx=pi+1;
- if(nx<PLACES.length){if(!S.open[nx]){S.open[nx]=true;renderReport();setTimeout(()=>narrate(P.nar,"보고서에서 '"+(({workshop:"공방",lab:"실험실",cave:"동굴",baldini:"발디니",marais:"마레",exec:"광장"})[PLACES[nx].id]||PLACES[nx].name)+"' 탭을 열면 "+PLACES[nx].name+"(으)로 이동할 수 있다"),300);}}
- else if(!ended){if(P.nar&&P.id!=="exec"){setTimeout(()=>{narrate(P.nar,"");narDone=()=>{if(!ended)setTimeout(showEnd,700);};},300);}else setTimeout(showEnd,900);}}
+ if(nx<PLACES.length){S.open[nx]=true;renderReport();setTimeout(()=>{closeAll();narrate(P.nar,"");narDone=()=>{if(S.place!==nx)go(nx);};},1800);}
+ else if(!ended){setTimeout(showEnd,2300);}}
 /* ---------- 소리와 음악: 파일 없이 브라우저에서 직접 만든다 ---------- */
 let _o={};try{_o=JSON.parse(localStorage.getItem("hyangOpt3")||"{}");}catch(e){}
 const OPT=Object.assign({music:.18,sfx:.4,sens:1,bright:1},_o);
@@ -854,7 +854,16 @@ const trailMat=new THREE.ShaderMaterial({transparent:true,depthTest:false,
 let trail=null,amb=null;const ambMat=new THREE.ShaderMaterial({transparent:true,depthTest:false,uniforms:{time:{value:0},alpha:{value:0},px:{value:3}},
  vertexShader:`attribute vec3 seed;uniform float time,px;varying float a;varying float sd;void main(){vec3 p=position+vec3(sin(time*.5+seed.x*9.)*.012,sin(time*.6+seed.y*7.)*.012,cos(time*.4+seed.z*8.)*.012);a=.75+.25*sin(time*1.3+seed.z*20.);sd=seed.y*.5;vec4 mv=modelViewMatrix*vec4(p,1.);gl_PointSize=px*1.1*clamp(1.6/max(-mv.z,.3),.6,2.2);gl_Position=projectionMatrix*mv;}`,
  fragmentShader:`uniform float alpha;varying float a;varying float sd;void main(){if(a*alpha<sd+.05)discard;gl_FragColor=vec4(.95,.92,.85,1.);}`});
-const INNP={id:"inn",name:"라 나풀 여관",desc:"바닷가 마을 라 나풀 · 바다 쪽 길 끝의 여관"};function PLX(){return PLACES.concat([INNP]);}
+const INNP={id:"inn",name:"라 나풀 여관",desc:"바닷가 마을 라 나풀 · 바다 쪽 길 끝의 여관"};const FAKEP={
+ workshop:[{id:"f_tan",name:"그리말의 무두질 공장",desc:"파리 · 가죽을 무두질하는 공장"},{id:"f_cath",name:"그라스 대성당",desc:"그라스 · 언덕 위의 성당"}],
+ lab:[{id:"f_mont",name:"몽펠리에 시장 거리",desc:"몽펠리에 · 사람이 붐비는 시장"},{id:"f_port",name:"마르세유 항구",desc:"마르세유 · 배가 드나드는 항구"}],
+ cave:[{id:"f_tan",name:"그리말의 무두질 공장",desc:"파리 · 가죽을 무두질하는 공장"},{id:"f_inno",name:"이노상 묘지 앞 생선 시장",desc:"파리 · 묘지 옆의 생선 시장"}],
+ baldini:[{id:"f_inno",name:"이노상 묘지 앞 생선 시장",desc:"파리 · 묘지 옆의 생선 시장"},{id:"f_quay",name:"센 강변 부두",desc:"파리 · 짐배가 닿는 강변"}],
+ marais:[{id:"f_cath",name:"그라스 대성당",desc:"그라스 · 언덕 위의 성당"},{id:"f_gate",name:"파리 생제르맹 성문",desc:"파리 · 도시 서쪽의 성문"}],
+ exec:[{id:"f_gren",name:"그르노블로 가는 북쪽 길",desc:"그라스 북쪽 성문 너머의 길"},{id:"f_cath",name:"그라스 대성당",desc:"그라스 · 언덕 위의 성당"}]};
+const FAKES=[...new Map(Object.values(FAKEP).flat().map(x=>[x.id,x])).values()];
+function PLX(){return PLACES.concat([INNP],FAKES);}
+function placeOpts(P){const k=P.ans.length-1,right=(P.ans[k][0]||"").slice(1);const r=PLX().find(x=>x.id===right);return [r,...(FAKEP[P.id]||[])].filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name,"ko"));}
 function bodySDF(u,v){const cap=(ax,ay,bx,by,r)=>{const px=u-ax,py=v-ay,dx=bx-ax,dy=by-ay,h=Math.max(0,Math.min(1,(px*dx+py*dy)/(dx*dx+dy*dy)));return Math.hypot(px-dx*h,py-dy*h)-r;};
  return Math.min(Math.hypot(u+.98,v+.02)-.12,cap(-.84,0,-.78,0,.045),cap(-.72,0,-.2,0,.16),cap(-.2,0,-.05,0,.13),cap(-.66,.15,-1.0,.42,.045),cap(-1.0,.42,-1.2,.62,.04),cap(-.66,-.15,-.38,-.42,.045),cap(-.38,-.42,-.12,-.6,.04),cap(-.02,.08,.45,.2,.07),cap(.45,.2,.86,.34,.055),cap(-.02,-.08,.45,-.16,.07),cap(.45,-.16,.88,-.2,.055));}
 function buildAmb(P){if(amb){dotScene.remove(amb);amb.geometry.dispose();amb=null;}const A=P.amb;if(!A)return;
@@ -1053,7 +1062,7 @@ function renderReport(){
    else R+=esc(part);}
   const allFilled=P.ans.every((a,k)=>S.fill[P.id+":"+k]);
   R+=`</div>`+(S.done[P.id]?`<div class="okd typed">확인됨</div>`:(allFilled?`<button type="button" class="okb" data-ok="${pi}">이대로 확인</button>`:`<div class="okh">빈칸을 모두 채우면 확인할 수 있다</div>`));
-  if(P.need.includes("p")&&!S.done[P.id])R+=`<div class="slips">`+PLX().filter(x=>x.id!==P.id).map(x=>{const id="@"+x.id;return `<button type="button" class="slip place ${S.sel===id?"sel":""} ${Object.values(S.fill).includes(id)?"used":""}" draggable="true" data-id="${id}" title="${esc(x.desc)}"><i>장소</i>${esc(x.name)}</button>`;}).join("")+`</div>`;
+  if(P.need.includes("p")&&!S.done[P.id])R+=`<div class="slips">`+placeOpts(P).map(x=>{const id="@"+x.id;return `<button type="button" class="slip place ${S.sel===id?"sel":""} ${Object.values(S.fill).includes(id)?"used":""}" draggable="true" data-id="${id}" title="${esc(x.desc)}"><i>장소</i>${esc(x.name)}</button>`;}).join("")+`</div>`;
   R+=`<div class="slips">`+(got.length?got.map(c=>{const used=Object.values(S.fill).includes(c.id);
     return `<button type="button" class="slip ${c.kind==="s"?"scent":""} ${used?"used":""} ${S.sel===c.id?"sel":""}" draggable="true" data-id="${c.id}"><i>${c.kind==="s"?"향":"물건"}</i>${esc(c.name)}</button>`;}).join(""):`<span class="none">아직 찾은 것 없음</span>`)+`</div></div>`;});
  if(S.tab==="go")R=`<div class="pl"><h3>다른 곳으로</h3><div class="travel">`+PLACES.map((P,i)=>S.open[i]?`<button type="button" class="btn" data-go="${i}" aria-current="${i===S.place}">${esc(P.name)}</button>`:"").join("")+`</div></div>`;
