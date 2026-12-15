@@ -630,8 +630,8 @@ const PLACES = [
  ]}
 ];
 const TOTAL = PLACES.reduce((n,p)=>n+p.clues.length,0);
-let narAt=0,narDone=null,narQ=[],narSub="";function narShow(){const t=narQ.shift();$("narT").textContent=t;$("narS").textContent=narQ.length?"":narSub;$("nar").classList.add("on");narAt=performance.now();}
-function narrate(t,sub){narQ=String(t).split(/(?<=[.!?]["”’]?)\s+/).filter(x=>x.trim());narSub=sub||"";narShow();}
+let narAt=0,narDone=null,narQ=[],narSub="";let narVo=[];const NVO={workshop:0,lab:3,cave:4,baldini:5,marais:7,exec:11};function narShow(){const t=narQ.shift();if(narVo.length)VO.play(narVo.shift());$("narT").textContent=t;$("narS").textContent=narQ.length?"":narSub;$("nar").classList.add("on");narAt=performance.now();}
+function narrate(t,sub,vo){narQ=String(t).split(/(?<=[.!?]["”’]?)\s+/).filter(x=>x.trim());narVo=vo!=null?narQ.map((_,k)=>"n"+(vo+k)):[];narSub=sub||"";narShow();}
 function narOff(e){if(!$("nar").classList.contains("on")||performance.now()-narAt<900)return;if(narQ.length){e.preventDefault();e.stopImmediatePropagation();SFX.card();narShow();return;}$("nar").classList.remove("on");e.preventDefault();e.stopImmediatePropagation();if(narDone){const f=narDone;narDone=null;f();}}
 addEventListener("pointerdown",narOff,true);addEventListener("keydown",narOff,true);
 function unlockCheck(){}
@@ -650,8 +650,8 @@ function stampFx(){try{const a=new Audio("snd/stamp.mp3");a.volume=Math.min(1,OP
 function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
  const okN=P.ans.filter((a,k)=>a.includes(S.fill[P.id+":"+k])).length;if(okN<P.ans.length){SFX.wrong();S.miss=S.miss||{};const mN=S.miss[P.id]=(S.miss[P.id]||0)+1;if(mN>=2)setTimeout(()=>missHint(P,mN),60);if(mN>=3)return;const KN=["한","두","세","네","다섯"];toast((okN?KN[P.ans.length-1]+" 칸 중 "+KN[okN-1]+" 칸만 맞는 것 같다.":(P.ans.length===2?"두 칸 모두":KN[P.ans.length-1]+" 칸 모두")+" 맞지 않는 것 같다.")+" 다시 한 번 단서들을 확인해보자.");const el=$("spread").querySelector(`[data-ok="${pi}"]`);if(el){el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),300);}return;}
  S.done[P.id]=true;SFX.right();renderReport();stampFx();const nx=pi+1;
- if(nx<PLACES.length){S.open[nx]=true;renderReport();setTimeout(()=>{closeAll();narrate(P.nar,"");narDone=()=>{if(S.place!==nx)go(nx);};},1800);}
- else if(!ended){setTimeout(()=>{closeAll();if(P.nar){narrate(P.nar,"");narDone=()=>{if(!ended)setTimeout(showEnd,500);};}else showEnd();},1800);}}
+ if(nx<PLACES.length){S.open[nx]=true;renderReport();setTimeout(()=>{closeAll();narrate(P.nar,"",NVO[P.id]??null);narDone=()=>{if(S.place!==nx)go(nx);};},1800);}
+ else if(!ended){setTimeout(()=>{closeAll();if(P.nar){narrate(P.nar,"",NVO[P.id]??null);narDone=()=>{if(!ended)setTimeout(showEnd,500);};}else showEnd();},1800);}}
 /* ---------- 소리와 음악: 파일 없이 브라우저에서 직접 만든다 ---------- */
 let _o={};try{_o=JSON.parse(localStorage.getItem("hyangOpt3")||"{}");}catch(e){}
 const OPT=Object.assign({music:.18,sfx:.4,sens:1,bright:1},_o);
