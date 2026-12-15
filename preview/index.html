@@ -691,9 +691,9 @@ function confirmPlace(pi){const P=PLACES[pi];if(S.done[P.id])return;
  if(nx<PLACES.length){S.open[nx]=true;renderReport();setTimeout(()=>{closeAll();narrate(P.nar,"",NVO[P.id]??null);narDone=()=>{if(S.place!==nx)go(nx);};},1800);}
  else if(!ended){setTimeout(()=>{closeAll();if(P.nar){narrate(P.nar,"",NVO[P.id]??null);narDone=()=>{if(!ended)setTimeout(showEnd,500);};}else showEnd();},1800);}}
 /* ---------- 소리와 음악: 파일 없이 브라우저에서 직접 만든다 ---------- */
-let _o={};try{_o=JSON.parse(localStorage.getItem("hyangOpt3")||"{}");}catch(e){}
-const OPT=Object.assign({music:.18,sfx:.4,sens:1,bright:1},_o);
-function saveOpt(){try{localStorage.setItem("hyangOpt3",JSON.stringify(OPT));}catch(e){}}
+let _o={};try{_o=JSON.parse(localStorage.getItem("hyangOpt4")||"{}");}catch(e){}
+const OPT=Object.assign({music:.18,sfx:.4,sens:.75,bright:1},_o);
+function saveOpt(){try{localStorage.setItem("hyangOpt4",JSON.stringify(OPT));}catch(e){}}
 const SFX=(()=>{let ac=null,master,sfxB,musB,verb,amb=null,nb=null,mus=null;const BUF={},BUFSRC={wood:"snd/step_wood.mp3",stone:"snd/step_stone.mp3",stairs:"snd/stairs.mp3",square:"snd/amb_square.mp3",card:"snd/card.mp3"};
  const MFILE={prologue:"snd/m_prologue.mp3",workshop:"snd/m_workshop.mp3",baldini:"snd/m_baldini.mp3",marais:"snd/m_marais.mp3",epilogue:"snd/m_epilogue.mp3"};
  const SURF={workshop:"wood",lab:"wood",baldini:"wood",cave:"stone",marais:"stone",exec:"plaza"};
