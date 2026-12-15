@@ -504,8 +504,8 @@ body.clean #portrait .plb{display:none}
 
 body.mob canvas{touch-action:none}body.mob{overscroll-behavior:none;-webkit-user-select:none;user-select:none}
 #joy,#mBtns,#rotHint{display:none}
-body.mob #joy{display:block;position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:200px;height:200px;border-radius:50%;background:url(img_joy.png) center/100% 100% no-repeat;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:.6;z-index:9;touch-action:none}
-#joy i{position:absolute;left:50%;top:50%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:radial-gradient(circle,#2a201a 0%,#17110e 100%);border:2px solid #b08a5c;box-shadow:inset 0 0 0 5px #17110e,inset 0 0 0 6.5px #b08a5c99,0 3px 8px #000a}
+body.mob #joy{display:block;position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:200px;height:200px;border-radius:50%;background:url(img_joy.png) center/100% 100% no-repeat;z-index:9;touch-action:none}
+#joy i{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;border-radius:50%;background:url(img_joy_k.png) center/100% 100% no-repeat;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 
 
 body.mob #mBtns{display:flex;flex-direction:column;gap:16px;position:fixed;right:calc(24px + env(safe-area-inset-right));bottom:calc(110px + env(safe-area-inset-bottom));z-index:9}
@@ -1146,7 +1146,7 @@ const JOY={x:0,y:0};
 const MOB=/[?&]mobile/.test(location.search)||matchMedia("(pointer:coarse)").matches;
 if(MOB){document.body.classList.add("mob");
  const J=$("joy"),N=J.querySelector("i");let jid=null,cx=0,cy=0;
- const set=(x,y)=>{const R=80;let dx=x-cx,dy=y-cy;const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d;}N.style.transform=`translate(${dx}px,${dy}px)`;JOY.x=dx/R;JOY.y=-dy/R;};
+ const set=(x,y)=>{const R=34;let dx=x-cx,dy=y-cy;const d=Math.hypot(dx,dy);if(d>R){dx*=R/d;dy*=R/d;}N.style.transform=`translate(${dx}px,${dy}px)`;JOY.x=dx/R;JOY.y=-dy/R;};
  J.addEventListener("pointerdown",e=>{e.preventDefault();e.stopPropagation();jid=e.pointerId;try{J.setPointerCapture(jid);}catch(_){}const r=J.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;set(e.clientX,e.clientY);});
  J.addEventListener("pointermove",e=>{if(e.pointerId===jid)set(e.clientX,e.clientY);});
  const end=e=>{if(e.pointerId!==jid)return;jid=null;JOY.x=JOY.y=0;N.style.transform="";};J.addEventListener("pointerup",end);J.addEventListener("pointercancel",end);
