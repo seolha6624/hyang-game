@@ -1024,7 +1024,12 @@ const BOOK_UP=BOOK_DEFS.replace("</defs>",`<linearGradient id="skin" x1="0" y1="
  <path d="M84 266 C80 240 92 228 108 230 C126 224 144 220 158 224 C168 227 168 238 158 242 C144 246 132 250 122 258 C114 268 100 280 84 266 Z" fill="url(#skin)"/>
  <path d="M150 226 C156 225 162 228 162 234" stroke="#433b33" stroke-width="1.6" fill="none"/>
  <path d="M124 238 C132 236 140 237 146 239" stroke="#50483d" stroke-width="1.2" fill="none" opacity=".7"/>`;
-function drawBook(){$("bk").style.display="none";$("bkImg").src=S.up?"img_hand_open.png":"img_hand_closed.png";$("bkImg").classList.toggle("open",S.up);}
+const HFR=[1,2,3,4,5].map(i=>"img_hand_o"+i+".png");HFR.forEach(s=>{const i=new Image();i.src=s;});let bkT=0;
+function drawBook(){$("bk").style.display="none";const im=$("bkImg"),up=!!S.up,was=im.dataset.up==="1";im.dataset.up=up?"1":"0";
+const fin=()=>{im.src=up?"img_hand_open.png":"img_hand_closed.png";im.classList.toggle("open",up);};
+if(up===was||im.dataset.init!=="1"){im.dataset.init="1";clearTimeout(bkT);fin();return;}
+clearTimeout(bkT);const fr=up?HFR:HFR.slice().reverse();let k=0;im.classList.add("open");
+(function st(){if(k<fr.length){im.src=fr[k++];bkT=setTimeout(st,up?60:40);}else fin();})();}
 
 /* ---------- 초상 (진행도). 임시 그림: 실루엣을 그린 뒤 찾은 만큼 점이 드러남 ---------- */
 const PW=96,PH=120;/* 로르 초상 (밝기만, 96x120) */
